@@ -1,6 +1,6 @@
 {
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-11-23T14:27:24Z",
+  "generated_at": "2026-11-30T14:26:42Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/tools",
@@ -170,7 +170,7 @@
       },
       "name": "stall-row",
       "network": "eip155:8453",
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "priced_route_count": 51,
       "priced_routes": [
         {
@@ -180,7 +180,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values.",
@@ -195,7 +195,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Audit one Base wallet's ERC-20 approvals against a curated list of major spenders (Permit2, Uniswap, Aerodrome, aggregators): active approvals are listed and unlimited ones flagged high risk. Use this when an agent or its owner wants to know what a wallet has already authorized before it holds or moves funds. When the explorer cannot supply the held-token list, the token-dependent fields come back marked unknown rather than the call failing.",
@@ -210,7 +210,7 @@
               "amount_units": "2000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it.",
@@ -225,7 +225,7 @@
               "amount_units": "1000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges.",
@@ -240,7 +240,7 @@
               "amount_units": "20000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from.",
@@ -255,7 +255,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo with no prior payment history.",
@@ -270,7 +270,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.1",
@@ -292,7 +292,7 @@
               "amount_units": "250000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.25",
@@ -314,7 +314,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Counterparty Watch \u2014 one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed.",
@@ -329,7 +329,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address.",
@@ -344,7 +344,7 @@
               "amount_units": "1000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Wallet Ping \u2014 the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict.",
@@ -359,7 +359,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it.",
@@ -374,7 +374,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Pre-Trade Pack \u2014 one call for one planned trade: a token verdict from this service's own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet's approvals relevant to the token, plus one combined go, caution, or no-go line computed by a stated rule from the sections' own risk outputs. Use this when an agent wants the whole pre-trade screen in a single payment instead of three calls.",
@@ -389,7 +389,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Due Diligence Pack \u2014 one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch baseline, plus one combined go, caution, or no-go line with a risk level computed by a stated rule. Use this when an agent needs the full diligence file on a wallet in a single call.",
@@ -404,7 +404,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it.",
@@ -419,7 +419,7 @@
               "amount_units": "2000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only.",
@@ -434,7 +434,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call.",
@@ -449,7 +449,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Agent-Card Verifier \u2014 an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do.",
@@ -464,7 +464,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "YouTube search results as clean JSON: title, video id, URL, channel, duration, views, publish age, and thumbnail for each result, scraped from the public results page with no API key. Optional duration, upload-recency, and channel filters; max_results up to 50 digs past page one. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to find a video mid-task without a browser or a Google API key.",
@@ -479,7 +479,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and loopback targets are refused. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate.",
@@ -494,7 +494,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Full details for one YouTube video in one call: title, channel, duration, view count, description, keywords, thumbnail, and caption-track availability (which languages have captions), read from the video's own player data with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent found a video with /v1/tube-search and needs the full record before using it.",
@@ -509,7 +509,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says \u2014 to summarize, quote, or index it \u2014 not just that it exists.",
@@ -524,7 +524,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching.",
@@ -539,7 +539,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "One RSS or Atom feed digested in one call: the feed's title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a ready-to-read Markdown digest of the same items. Pays per call or with one Toolkit Pack credit. Use this when an agent monitors a feed inside a workflow and wants the items, not a parser project.",
@@ -554,7 +554,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "The full redirect chain of one URL, walked server-side: every hop's URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery \u2014 a final 404 still resolves honestly. Use this when an agent needs to know where a short or wrapped link really goes before trusting or fetching it.",
@@ -569,7 +569,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search.",
@@ -584,7 +584,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the batch only fails when every URL does. Pack credits are not accepted on batch routes. Use this when an agent reads pages in bulk instead of paying settlement overhead on every fetch.",
@@ -599,7 +599,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one.",
@@ -614,7 +614,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "One GitHub repository's README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes 'owner/name' or a github.com URL. Use this when Repo Vitals scored a repo and the agent needs to read what the project says it does, not just how it scores.",
@@ -629,7 +629,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price.",
@@ -644,7 +644,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card and itemizes its defects. Use this when you are registering an agent and want the card right the first time.",
@@ -659,7 +659,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work.",
@@ -674,7 +674,7 @@
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? A pack option exists \u2014 POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds.",
@@ -689,7 +689,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.",
@@ -704,7 +704,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff.",
@@ -719,7 +719,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "One combined fleet report for $0.10: Token Verdict's verdict on a token, RouteVerdict's delivery check and LockSmith's security audit summary on a service URL, and ListSmith's grade on a listing URL \u2014 four fleet services in one call. A failed leg is marked in the report, not hidden; only a total failure returns 502 and charges nothing. Use this when an agent is about to trust a token and a stall in the same workflow and wants one receipt instead of four payments.",
@@ -734,7 +734,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Recheck watch pack \u2014 the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id \u2014 spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance, and an exhausted pack returns 402 rather than charging per call. Use this when anything checks the same endpoint more than ~3 times a week.",
@@ -749,7 +749,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.03",
@@ -771,7 +771,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.1",
@@ -793,7 +793,7 @@
               "amount_units": "5000000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Fleet Pass \u2014 one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a loop calls more than one fleet service and wants one budget, not a payment per call.",
@@ -808,7 +808,7 @@
               "amount_units": "20000000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Fleet Pass v2 \u2014 the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price \u2014 no holder discounts (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a framework loop calls the fleet often enough that a $5 pass would run dry mid-run.",
@@ -823,7 +823,7 @@
               "amount_units": "9000000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Prepaid Entitlement (30 days) \u2014 one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop calls the row steadily for a month and wants one payment, not eighteen hundred.",
@@ -838,7 +838,7 @@
               "amount_units": "5000000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Prepaid Entitlement (credit pack) \u2014 one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop wants a bulk credit bundle without a time-boxed pass.",
@@ -853,7 +853,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Sign Reader \u2014 read one x402 endpoint's 402 challenge: both wire formats (v2 PAYMENT-REQUIRED header, v1 JSON body) parsed and normalized (network, asset, amount atomic and exact decimal, payTo, scheme), malformed fields named, declared-vs-live mismatches (method included) when you pass your catalogue entry, and a compatibility verdict for the official Python and TypeScript x402 SDKs. Probe is unpaid. Use this when a checker's parser keeps choking on sellers' signs.",
@@ -868,7 +868,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Score Book \u2014 an x402 target's track record: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign.",
@@ -883,7 +883,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Guard \u2014 one pay / caution / avoid verdict for one x402 endpoint, composed from the row's inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus rotation/vanishing flags, evidence attached), and the resource's recorded history \u2014 unknown history caps the verdict at CAUTION. Every verdict carries its reasons; the one probe inside is unpaid. Use this when your agent is about to pay an endpoint it does not know.",
@@ -898,7 +898,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it.",
@@ -913,7 +913,7 @@
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters.",
@@ -928,7 +928,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Toolkit Pack \u2014 one $0.10 payment buys 125 prepaid calls ($0.0008 each instead of the $0.01 singles) spendable on Sign Reader, Score Book, Guard, Tube Search, Page to Markdown, or Video Details in any mix, good for 90 days. Spend via pack_id (body or X-Toolkit-Pack header) on those routes; read the balance free at POST /v1/toolkit/pack-balance. An exhausted pack returns 402 rather than charging per call. Use this when your agent runs these tools regularly.",
@@ -943,7 +943,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Ledger Dataset (summary) \u2014 per-origin rollup of the fleet's x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open defects and recoveries by class, last-seen times, provenance. Observation data only \u2014 no operator contacts. Use this when you want the town-wide state of the x402 catalogue before buying the full per-route pull.",
@@ -958,7 +958,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Ledger Dataset (full) \u2014 every route in the fleet's x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck history, held CDP + patrol snapshots; observation data only. Use this when you need route-level state for monitoring, grading, or dataset work.",
@@ -1040,7 +1040,7 @@
       },
       "name": "route-verdict",
       "network": "eip155:8453",
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "priced_route_count": 1,
       "priced_routes": [
         {
@@ -1050,7 +1050,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Trust & liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it.",
@@ -1128,7 +1128,7 @@
       },
       "name": "token-verdict",
       "network": "eip155:8453",
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "priced_route_count": 4,
       "priced_routes": [
         {
@@ -1138,7 +1138,7 @@
               "amount_units": "20000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.02",
@@ -1160,7 +1160,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.03",
@@ -1182,7 +1182,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.1",
@@ -1204,7 +1204,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             },
             {
               "amount_decimal": "0.03",
@@ -1289,7 +1289,7 @@
       },
       "name": "list-smith",
       "network": "eip155:8453",
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "priced_route_count": 2,
       "priced_routes": [
         {
@@ -1299,7 +1299,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix.",
@@ -1314,7 +1314,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Repair one x402 route's discovery metadata: a Bazaar extension with a full output schema inferred from your sample, a sub-500-char description with a use-when sentence, OpenAPI and well-known snippets, and paste-in snippets. Send mode 'compact' for the repaired fields only (description, extension info, changes) in a smaller response. Ships only if it passes both x402 SDK validators. Use this when your listing is hollow, invalid, or invisible.",
@@ -1388,7 +1388,7 @@
       },
       "name": "lock-smith",
       "network": "eip155:8453",
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "priced_route_count": 3,
       "priced_routes": [
         {
@@ -1398,7 +1398,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Security-audit one x402 endpoint: eight automated, non-destructive, unpaid checks (paywall, challenge sanity, garbage/forged payment rejection, exposure surface, error hygiene, body cap, discovery consistency) with a SECURE / FINDINGS / EXPOSED verdict and a fix note per finding. Automated security checks, not a penetration test.",
@@ -1413,7 +1413,7 @@
               "amount_units": "30000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response.",
@@ -1428,7 +1428,7 @@
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "network": "eip155:8453",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
           "description": "Structural risk report for one Base contract: EIP-1967 proxy implementation/admin/beacon slots, owner presence, Blockscout source-verification status, and contract age, with a plain risk summary. Reports only signals actually read on-chain or from the explorer; it does not simulate trades or audit contract logic.",
