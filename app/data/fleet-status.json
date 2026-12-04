@@ -2,7 +2,7 @@
   "checker_last_run": "2026-12-04T21:56:17.722337+00:00",
   "checker_summary": "61/61 routes OK, 5/5 services OK",
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-04T21:58:55Z",
+  "generated_at": "2026-12-04T23:58:33Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/status",
@@ -18,7 +18,7 @@
   "kind": "verdict-row-fleet-status/v1",
   "near_workers": [
     {
-      "checked_at": "2026-12-04T21:58:55Z",
+      "checked_at": "2026-12-04T23:58:33Z",
       "detail": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8080/health",
       "http_status": 0,
@@ -27,8 +27,8 @@
       "worker": "verdict-row"
     },
     {
-      "checked_at": "2026-12-04T21:58:55Z",
-      "detail": "curl: (7) Failed to connect to localhost port 8081 after 0 ms: Couldn't connect to server",
+      "checked_at": "2026-12-04T23:58:33Z",
+      "detail": "curl: (7) Failed to connect to localhost port 8081 after 2 ms: Couldn't connect to server",
       "health_url": "http://localhost:8081/health",
       "http_status": 0,
       "name": "Route Auditor (NEAR)",
@@ -36,7 +36,7 @@
       "worker": "route-auditor"
     },
     {
-      "checked_at": "2026-12-04T21:58:55Z",
+      "checked_at": "2026-12-04T23:58:33Z",
       "detail": "curl: (7) Failed to connect to localhost port 8082 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8082/health",
       "http_status": 0,
