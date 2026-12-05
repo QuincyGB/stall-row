@@ -2,7 +2,7 @@
   "checker_last_run": "2026-12-05T19:58:50.566126+00:00",
   "checker_summary": "61/61 routes OK, 5/5 services OK",
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-05T20:02:49Z",
+  "generated_at": "2026-12-05T21:58:35Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/status",
@@ -19,18 +19,18 @@
   "monitoring": {
     "feeds": {
       "catalogue": {
-        "age_hours": 1.64,
+        "age_hours": 3.57,
         "last_complete_at": "2026-12-05T18:24:38.476196+00:00",
         "stale": false
       },
       "delivery_ledger": {
-        "age_hours": 0.49,
-        "last_complete_at": "2026-12-05T19:33:12.806339+00:00",
+        "age_hours": 0.43,
+        "last_complete_at": "2026-12-05T21:32:50.593128+00:00",
         "stale": false
       },
       "payer_scan": {
-        "age_hours": 0.51,
-        "last_complete_at": "2026-12-05T19:32:07.163153+00:00",
+        "age_hours": 0.45,
+        "last_complete_at": "2026-12-05T21:31:52.589320+00:00",
         "stale": false
       }
     },
@@ -39,7 +39,7 @@
   },
   "near_workers": [
     {
-      "checked_at": "2026-12-05T20:02:49Z",
+      "checked_at": "2026-12-05T21:58:35Z",
       "detail": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8080/health",
       "http_status": 0,
@@ -48,7 +48,7 @@
       "worker": "verdict-row"
     },
     {
-      "checked_at": "2026-12-05T20:02:49Z",
+      "checked_at": "2026-12-05T21:58:35Z",
       "detail": "curl: (7) Failed to connect to localhost port 8081 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8081/health",
       "http_status": 0,
@@ -57,7 +57,7 @@
       "worker": "route-auditor"
     },
     {
-      "checked_at": "2026-12-05T20:02:49Z",
+      "checked_at": "2026-12-05T21:58:35Z",
       "detail": "curl: (7) Failed to connect to localhost port 8082 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8082/health",
       "http_status": 0,
