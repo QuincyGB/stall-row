@@ -2,7 +2,7 @@
   "checker_last_run": "2026-12-05T17:56:18.053602+00:00",
   "checker_summary": "61/61 routes OK, 5/5 services OK",
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-05T17:58:32Z",
+  "generated_at": "2026-12-05T18:12:59Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/status",
@@ -16,9 +16,30 @@
     "total_recorded": 74
   },
   "kind": "verdict-row-fleet-status/v1",
+  "monitoring": {
+    "feeds": {
+      "catalogue": {
+        "age_hours": 0.42,
+        "last_complete_at": "2026-12-05T17:48:00.947379+00:00",
+        "stale": false
+      },
+      "delivery_ledger": {
+        "age_hours": 0.32,
+        "last_complete_at": "2026-12-05T17:53:38.018816+00:00",
+        "stale": false
+      },
+      "payer_scan": {
+        "age_hours": 0.59,
+        "last_complete_at": "2026-12-05T17:37:52.430922+00:00",
+        "stale": false
+      }
+    },
+    "note": "Hours since the last COMPLETE run of each fleet watch feed, from the watch's own state files at status-build time. stale=true past 24h \u2014 the Nov\u2013Dec 2026 blindness window is what this indicator exists to make visible.",
+    "stale_after_hours": 24.0
+  },
   "near_workers": [
     {
-      "checked_at": "2026-12-05T17:58:32Z",
+      "checked_at": "2026-12-05T18:12:59Z",
       "detail": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8080/health",
       "http_status": 0,
@@ -27,7 +48,7 @@
       "worker": "verdict-row"
     },
     {
-      "checked_at": "2026-12-05T17:58:32Z",
+      "checked_at": "2026-12-05T18:12:59Z",
       "detail": "curl: (7) Failed to connect to localhost port 8081 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8081/health",
       "http_status": 0,
@@ -36,7 +57,7 @@
       "worker": "route-auditor"
     },
     {
-      "checked_at": "2026-12-05T17:58:32Z",
+      "checked_at": "2026-12-05T18:12:59Z",
       "detail": "curl: (7) Failed to connect to localhost port 8082 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8082/health",
       "http_status": 0,
