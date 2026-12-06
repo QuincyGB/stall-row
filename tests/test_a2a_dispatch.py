@@ -65,6 +65,15 @@ def stubbed_server(monkeypatch):
     server.register("eip155:8453", ExactEvmServerScheme())
     server.initialize()
     monkeypatch.setattr(main_module, "resource_server", server)
+
+    # A2A deliveries now record in the fleet delivery ledger
+    # (final pass): stub the hub write at write_record so no test
+    # delivery touches the real store or chain.
+    async def fake_write_record(store, payload, *, rpc_url, pay_to):
+        return {"id": 1, **payload}
+
+    monkeypatch.setattr(
+        main_module.deliveryledger_svc, "write_record", fake_write_record)
     monkeypatch.setattr(main_module, "_clients", lambda: (_DummyClient(), None, None))
 
     async def fake_ping(rpc, scout, address):
