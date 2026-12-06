@@ -201,6 +201,10 @@ from .services import indexsub as indexsub_svc
 from .services import nudge as nudge_svc
 from .services import paymentrail as paymentrail_svc
 from .services import orchestrate as orchestrate_svc
+from .services import orchestrate_deep as orchestrate_deep_svc
+from .services import recheck_plus as recheck_plus_svc
+from .services import report_purchases as report_purchases_svc
+from .services import alertpacks as alertpacks_svc
 from .services import paytopin as paytopin_svc
 from .services import pretrade as pretrade_svc
 from .services import probe as probe_svc
@@ -489,7 +493,7 @@ TOOLKIT_PACK_HEADER = "x-toolkit-pack"
 TOOLKIT_PATHS = frozenset(recheck_svc.TOOLKIT_PACK_ROUTES)
 # Batch routes (buyer analysis 2026-11-05): priced, Fleet-Pass
 # eligible, but never pack-funded — see the middleware refusal below.
-BATCH_PATHS = frozenset({"/v1/tube-search/batch", "/v1/page-to-markdown/batch"})
+BATCH_PATHS = frozenset({"/v1/tube-search/batch", "/v1/page-to-markdown/batch", "/v1/counterparty-report/batch"})
 
 
 async def _request_toolkit_pack_id(request: Request) -> str:
@@ -525,6 +529,9 @@ _PASS_EXEMPT = {
     # braces, mirroring the pack buys above).
     "/v1/entitlement-pass",
     "/v1/entitlement-pack",
+    # Alert packs are a prepaid product too (Next-20 rebuild #15):
+    # a pass cannot buy one, exactly like the pack buys above.
+    "/v1/alert-pack",
 }
 
 ENTITLEMENT_HEADER = entitlement_svc.ENTITLEMENT_HEADER
@@ -1931,8 +1938,38 @@ class CounterpartyReportRequest(BaseModel):
     )
 
 
+# --- Counterparty Report purchase memory (Next-20 rebuild #1) -----
+# The refresh tier's eligibility ledger: one row per (payer, pay_to)
+# in the same store file as everything else (see
+# services/report_purchases.py). Lazy per-path, like the watch store.
+_report_purchase_stores: dict[str, report_purchases_svc.ReportPurchaseStore] = {}
+
+
+def _report_purchase_store() -> report_purchases_svc.ReportPurchaseStore:
+    path = _recheck_store._path
+    store = _report_purchase_stores.get(path)
+    if store is None:
+        store = report_purchases_svc.ReportPurchaseStore(path)
+        _report_purchase_stores[path] = store
+    return store
+
+
+def _record_report_purchase(request: Request, pay_to: str, route: str) -> None:
+    """Record one delivered report purchase for refresh-tier
+    eligibility. Additive only: an unidentifiable payer (Solana
+    rail) records nothing, and a store failure never breaks a
+    paid delivery."""
+    payer = _payer_wallet(request)
+    if payer is None:
+        return
+    try:
+        _report_purchase_store().record(payer, pay_to, route)
+    except Exception:  # noqa: BLE001 — memory is additive, never fatal
+        log.exception("report purchase record failed")
+
+
 @app.post("/v1/counterparty-report")
-async def counterparty_report(req: CounterpartyReportRequest):
+async def counterparty_report(req: CounterpartyReportRequest, request: Request):
     """Counterparty Report: everything the fleet can say about one
     seller in one call — wallet snapshot, sanctions screen, and
     Index history locally; Token Verdict / LockSmith / ListSmith
@@ -1949,7 +1986,7 @@ async def counterparty_report(req: CounterpartyReportRequest):
     async def go():
         client, rpc, scout = _clients()
         async with client:
-            return await counterparty_svc.run_counterparty(
+            result = await counterparty_svc.run_counterparty(
                 client,
                 rpc,
                 scout,
@@ -1961,6 +1998,8 @@ async def counterparty_report(req: CounterpartyReportRequest):
                 listing_url=(req.listing_url or "").strip() or None,
                 resource=(req.resource or "").strip() or None,
             )
+        _record_report_purchase(request, req.pay_to.strip(), "/v1/counterparty-report")
+        return result
 
     return await _run(go)
 
@@ -1982,7 +2021,7 @@ def _watch_store() -> counterparty_watch_svc.CounterpartyWatchStore:
 
 
 @app.post("/v1/counterparty-report/deep")
-async def counterparty_report_deep(req: CounterpartyReportRequest):
+async def counterparty_report_deep(req: CounterpartyReportRequest, request: Request):
     """Counterparty Report, full tier ($0.25): everything the
     standard report has, plus wallet age, funding sources,
     OFAC-flagged counterparty links, and rug-history signals —
@@ -1998,7 +2037,7 @@ async def counterparty_report_deep(req: CounterpartyReportRequest):
     async def go():
         client, rpc, scout = _clients()
         async with client:
-            return await counterparty_deep_svc.run_counterparty_deep(
+            result = await counterparty_deep_svc.run_counterparty_deep(
                 client,
                 rpc,
                 scout,
@@ -2010,6 +2049,10 @@ async def counterparty_report_deep(req: CounterpartyReportRequest):
                 listing_url=(req.listing_url or "").strip() or None,
                 resource=(req.resource or "").strip() or None,
             )
+        _record_report_purchase(
+            request, req.pay_to.strip(), "/v1/counterparty-report/deep"
+        )
+        return result
 
     return await _run(go)
 
@@ -2027,6 +2070,228 @@ async def counterparty_watch(req: AddressRequest):
         async with client:
             return await counterparty_watch_svc.run_watch(
                 client, rpc, scout, _index_store, _watch_store(), req.address.strip()
+            )
+
+    return await _run(go)
+
+
+@app.post("/v1/counterparty-report/refresh")
+async def counterparty_report_refresh(req: CounterpartyReportRequest, request: Request):
+    """Counterparty Report refresh ($0.05): the standard report at
+    half price for a buyer who already bought a counterparty
+    report (standard or deep) for the SAME pay_to within the last
+    7 days. Eligibility is read from the purchase ledger the
+    report handlers record into, keyed by the payer wallet behind
+    this call's verified payment. Ineligible → 403 and the payment
+    does not settle; a payer that cannot be identified (Solana
+    rail) → 422. A delivered refresh is itself a report purchase,
+    so the 7-day window slides."""
+    if not is_address(req.pay_to):
+        return JSONResponse({"error": "pay_to must be a 0x EVM address"}, status_code=422)
+    if req.token_address is not None and not is_address(req.token_address):
+        return JSONResponse(
+            {"error": "token_address must be a 0x EVM address"}, status_code=422
+        )
+    payer = _payer_wallet(request)
+    if payer is None:
+        return JSONResponse(
+            {
+                "error": (
+                    "refresh eligibility needs the EVM payer wallet "
+                    "behind the payment; this payment carries none "
+                    "(e.g. a Solana-railed payment)"
+                ),
+                "code": "refresh_payer_unidentifiable",
+            },
+            status_code=422,
+        )
+    eligibility = _report_purchase_store().eligibility(payer, req.pay_to.strip())
+    if not eligibility["eligible"]:
+        return JSONResponse(
+            {
+                "error": (
+                    "no counterparty report purchase for this pay_to "
+                    "by this payer within the last 7 days — buy the "
+                    "standard report first"
+                ),
+                "code": "refresh_not_eligible",
+                "eligibility": eligibility,
+            },
+            status_code=403,
+        )
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            result = await counterparty_svc.run_counterparty(
+                client,
+                rpc,
+                scout,
+                _index_store,
+                pay_to=req.pay_to.strip(),
+                token_address=(req.token_address or "").strip() or None,
+                chain=(req.chain or "base").strip(),
+                service_url=(req.service_url or "").strip() or None,
+                listing_url=(req.listing_url or "").strip() or None,
+                resource=(req.resource or "").strip() or None,
+            )
+        _record_report_purchase(
+            request, req.pay_to.strip(), "/v1/counterparty-report/refresh"
+        )
+        return {
+            **result,
+            "tier": "refresh",
+            "refresh": {
+                "price_units": report_purchases_svc.REFRESH_PRICE_UNITS,
+                "eligibility": eligibility,
+            },
+        }
+
+    return await _run(go)
+
+
+class CounterpartyBatchRequest(BaseModel):
+    pay_tos: list[str] = Field(
+        description="Up to 10 seller payTo addresses, 0x… (duplicates are reported once)"
+    )
+    token_address: str | None = Field(
+        default=None, description="Optional token contract applied to every report's Token Verdict leg"
+    )
+    chain: str = Field(default="base", description="Chain for the Token Verdict leg")
+    service_url: str | None = Field(
+        default=None, description="Optional service endpoint URL applied to every report's LockSmith leg"
+    )
+    listing_url: str | None = Field(
+        default=None, description="Optional listing/manifest URL applied to every report's ListSmith leg"
+    )
+
+
+@app.post("/v1/counterparty-report/batch")
+async def counterparty_report_batch(req: CounterpartyBatchRequest, request: Request):
+    """Batch Counterparty Report ($0.50 flat): one standard
+    Counterparty Report per wallet for up to 10 wallets in one
+    call — the documented volume price, $0.05 per report against
+    the $0.10 single. Reports run concurrently; a wallet whose
+    report totally fails is marked failed in its slot and the rest
+    still deliver; only a total failure (every wallet) 502s
+    unsettled. Toolkit pack ids never fund a batch (the middleware
+    bypass exists only so this handler can refuse them cleanly)."""
+    pack_id = await _request_toolkit_pack_id(request)
+    if pack_id:
+        return _batch_pack_refusal(pack_id, "/v1/counterparty-report/batch")
+    raw = [p.strip() for p in (req.pay_tos or []) if isinstance(p, str) and p.strip()]
+    if not raw:
+        return JSONResponse({"error": "pay_tos must name at least one address"}, status_code=422)
+    if len(raw) > 10:
+        return JSONResponse(
+            {"error": "pay_tos accepts at most 10 addresses per batch"}, status_code=422
+        )
+    for p in raw:
+        if not is_address(p):
+            return JSONResponse(
+                {"error": f"pay_tos entry {p!r} is not a 0x EVM address"}, status_code=422
+            )
+    if req.token_address is not None and not is_address(req.token_address):
+        return JSONResponse(
+            {"error": "token_address must be a 0x EVM address"}, status_code=422
+        )
+    pay_tos = list(dict.fromkeys(raw))
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            async def _one(pay_to: str) -> dict:
+                try:
+                    report = await counterparty_svc.run_counterparty(
+                        client,
+                        rpc,
+                        scout,
+                        _index_store,
+                        pay_to=pay_to,
+                        token_address=(req.token_address or "").strip() or None,
+                        chain=(req.chain or "base").strip(),
+                        service_url=(req.service_url or "").strip() or None,
+                        listing_url=(req.listing_url or "").strip() or None,
+                    )
+                    return {"pay_to": pay_to, "status": "ok", "report": report}
+                except Exception as e:  # noqa: BLE001 — one wallet's failure is its slot
+                    return {
+                        "pay_to": pay_to,
+                        "status": "failed",
+                        "error": f"{type(e).__name__}: {e}"[:200],
+                    }
+
+            reports = await asyncio.gather(*(_one(p) for p in pay_tos))
+        delivered = [r for r in reports if r["status"] == "ok"]
+        if not delivered:
+            raise UpstreamError(
+                "batch counterparty report: every wallet's report failed"
+            )
+        payer = _payer_wallet(request)
+        if payer is not None:
+            for r in delivered:
+                _record_report_purchase(
+                    request, r["pay_to"], "/v1/counterparty-report/batch"
+                )
+        return {
+            "batch": True,
+            "price_units": PRICE_UNITS["/v1/counterparty-report/batch"],
+            "wallets_requested": len(raw),
+            "wallets_reported": len(pay_tos),
+            "reports_ok": len(delivered),
+            "reports_failed": len(reports) - len(delivered),
+            "reports": reports,
+            "limits": (
+                "One flat $0.50 price covers up to 10 wallets "
+                "($0.05 per report vs the $0.10 single). Each "
+                "report is the standard Counterparty Report with "
+                "its own legs and limits."
+            ),
+        }
+
+    return await _run(go)
+
+
+class OrchestrateDeepRequest(BaseModel):
+    address: str = Field(description="Token contract address for the Token Verdict leg")
+    chain: str = Field(default="base", description="Chain for the Token Verdict leg")
+    service_url: str = Field(
+        description="The service endpoint URL: RouteVerdict checks it, LockSmith audits it"
+    )
+    listing_url: str = Field(description="The listing/manifest URL ListSmith grades")
+    pay_to: str | None = Field(
+        default=None,
+        description="Counterparty wallet for the Counterparty Report leg (defaults to the token address)",
+    )
+
+
+@app.post("/v1/orchestrate/deep")
+async def orchestrate_deep(req: OrchestrateDeepRequest):
+    """Orchestrate Deep ($0.25): every stall's check on one target
+    — Token Verdict, RouteVerdict, LockSmith audit and ListSmith
+    grade via the fleet-internal paths, plus the full local
+    Counterparty Report on the counterparty wallet — returned as
+    ONE combined answer with a deterministic overall verdict
+    (AVOID / CAUTION / PROCEED, reasons listed). Only a total
+    failure 502s unsettled."""
+    if not is_address(req.address):
+        return JSONResponse({"error": "address must be a 0x EVM address"}, status_code=422)
+    if req.pay_to is not None and not is_address(req.pay_to):
+        return JSONResponse({"error": "pay_to must be a 0x EVM address"}, status_code=422)
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            return await orchestrate_deep_svc.run_orchestrate_deep(
+                client,
+                rpc,
+                scout,
+                _index_store,
+                address=req.address.strip(),
+                chain=(req.chain or "base").strip(),
+                service_url=req.service_url.strip(),
+                listing_url=req.listing_url.strip(),
+                pay_to=(req.pay_to or "").strip() or None,
             )
 
     return await _run(go)
@@ -2713,6 +2978,30 @@ async def recheck(req: RecheckRequest, request: Request):
             _fetch_client(), _recheck_store, req.url, req.watch_id,
             index_store=_index_store,
         )
+
+    result = await _run(go)
+    return loop_offer_svc.attach_loop_offer(result)
+
+
+@app.post("/v1/recheck/plus")
+async def recheck_plus(req: RecheckRequest):
+    """Recheck Plus ($0.03): everything Recheck does — probe the
+    target without paying it, diff against the watch's stored
+    baseline — PLUS a funding-source trace for the wallet behind
+    the target: the payTo from the check's own fingerprint, traced
+    through the deep counterparty profile's sampled inbound
+    transfers (first funders + major inbound sources, both flag
+    sources cited). A non-x402 target's trace answers
+    not_applicable; the check itself always delivers. Per-call
+    payment only — pack credits fund plain Recheck, not Plus."""
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            return await recheck_plus_svc.run_recheck_plus(
+                client, rpc, scout, _recheck_store, _index_store,
+                req.url, req.watch_id,
+            )
 
     result = await _run(go)
     return loop_offer_svc.attach_loop_offer(result)
@@ -3723,6 +4012,13 @@ async def _run_rotation_alerts() -> None:
             )
         except Exception:  # noqa: BLE001 — one subscription must not kill the loop
             log.exception("index subscription evaluation failed for %s", reg["reg_id"])
+    for pack in _recheck_store.alert_packs_to_eval(newest):
+        try:
+            await alertpacks_svc.evaluate(
+                _fetch_client(), _recheck_store, _index_store, pack
+            )
+        except Exception:  # noqa: BLE001 — one alert pack must not kill the loop
+            log.exception("alert pack evaluation failed for %s", pack["pack_id"])
     for reg in _recheck_store.active_defect_subs():
         try:
             await defectwatch_svc.evaluate(
@@ -3987,6 +4283,93 @@ async def index_subscribe(req: IndexSubRegisterRequest, request: Request):
         )
     except indexsub_svc.IndexSubError as e:
         return JSONResponse({"error": e.message}, status_code=e.http_status)
+
+
+class AlertPackBuyRequest(BaseModel):
+    target_kind: str = Field(description="'wallet' (a payTo address) or 'token' (a token contract address)")
+    target: str = Field(description="The watched wallet or token contract address, 0x…")
+    webhook_url: str | None = Field(default=None, description="Optional public http(s) URL that receives alert pushes")
+    email: str | None = Field(default=None, description="Optional contact email (stored only — the webhook and the balance read are the live channels)")
+    payer: str | None = Field(default=None, description="Item 5 rider: payer identity pre-bound by a ?payer= deep link (or this field); recorded as the pack's payer_hint")
+
+
+class AlertPackIdRequest(BaseModel):
+    pack_id: str = Field(description="Pack id returned by POST /v1/alert-pack")
+
+
+@app.post("/v1/alert-pack")
+async def alert_pack_buy(req: AlertPackBuyRequest, request: Request):
+    """Buy an Alert Pack ($0.10 = 10 change alerts on one watched
+    wallet or token). Runs only after the x402 middleware has
+    verified the payment; minting is idempotent on the payment's
+    identity, so a re-presented payment returns the pack it
+    already bought. Alerts are generated by the index-subscription
+    evaluation machinery on each new catalog snapshot: the first
+    evaluation is a silent baseline, each later change event in
+    the pack's filtered diff consumes one alert, pushed to the
+    webhook when one is registered and always recorded for the
+    free balance read."""
+    try:
+        kind, target, webhook_url, email = await alertpacks_svc.validate_buy(
+            req.target_kind, req.target, req.webhook_url, req.email
+        )
+    except alertpacks_svc.AlertPackError as e:
+        return JSONResponse({"error": e.message}, status_code=e.http_status)
+    payment_key = _payment_key(request)
+    if payment_key is None:
+        return JSONResponse(
+            {"error": "payment identity unavailable; pack cannot be minted safely"},
+            status_code=502,
+        )
+    pack, created = _recheck_store.mint_alert_pack(
+        payment_key,
+        kind,
+        target,
+        webhook_url,
+        email,
+        alertpacks_svc.ALERTS_PER_PACK,
+        alertpacks_svc.PACK_TTL_DAYS,
+        payer_hint=_payer_of(request, req.payer),
+    )
+    return {
+        **pack,
+        "price_units": alertpacks_svc.PACK_PRICE_UNITS,
+        "expiry_days": alertpacks_svc.PACK_TTL_DAYS,
+        "note": (
+            "Alerts are generated when new Verdict Index catalog "
+            "snapshots land (about every 6 hours): the first "
+            "evaluation sets a silent baseline, then each change "
+            "event for this target consumes one alert from the "
+            "pack — pushed to your webhook if you registered one, "
+            "and always readable free at POST /v1/alert-pack/balance."
+            + ("" if created else " This payment already minted this pack; returning it.")
+        ),
+    }
+
+
+@app.post("/v1/alert-pack/balance")
+async def alert_pack_balance(req: AlertPackIdRequest):
+    """Free balance + alert-history read: alerts remaining, expiry,
+    and every alert generated so far (the poll shape for buyers
+    with no webhook). Spends nothing; an unknown pack is a 404."""
+    pack = _recheck_store.get_alert_pack(req.pack_id.strip())
+    if pack is None:
+        return JSONResponse({"error": "unknown pack_id"}, status_code=404)
+    pack["alerts"] = _recheck_store.alert_pack_alerts(req.pack_id.strip())
+    return pack
+
+
+@app.post("/v1/alert-pack/run")
+async def alert_pack_run(req: AlertPackIdRequest):
+    """Free: evaluate one alert pack against the newest snapshot
+    pair right now (the snapshot loop runs the same evaluation
+    when new snapshots land)."""
+    pack = _recheck_store.get_alert_pack(req.pack_id.strip())
+    if pack is None:
+        return JSONResponse({"error": "unknown pack_id"}, status_code=404)
+    return await alertpacks_svc.evaluate(
+        _fetch_client(), _recheck_store, _index_store, pack
+    )
 
 
 @app.post("/v1/index/subscription/status")

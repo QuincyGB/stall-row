@@ -87,11 +87,16 @@ PRICE_UNITS: dict[str, int] = {
     "/v1/card-smith": 30_000,          # $0.03
     "/v1/job-scout": 30_000,           # $0.03
     "/v1/recheck": 5_000,              # $0.005
+    "/v1/recheck/plus": 30_000,        # $0.03 — Recheck Plus: recheck + funding-source trace (Next-20 rebuild #10)
     "/v1/index/changes": 30_000,       # $0.03 — Verdict Index catalog changelog diff
     "/v1/index/history": 10_000,       # $0.01 — Verdict Index History API: time series across all retained snapshots (Next-20 #6)
     "/v1/orchestrate": 100_000,        # $0.10 — one combined fleet report (4 legs)
+    "/v1/orchestrate/deep": 250_000,   # $0.25 — Orchestrate Deep: every stall's check + counterparty screen, one verdict (Next-20 rebuild #11)
     "/v1/counterparty-report": 100_000,   # $0.10 — one bundled report on one seller
     "/v1/counterparty-report/deep": 250_000,  # $0.25 — Counterparty Report, full tier (W2)
+    "/v1/counterparty-report/refresh": 50_000,  # $0.05 — repeat-buyer re-run ≤7d after a report purchase (Next-20 rebuild #1)
+    "/v1/counterparty-report/batch": 500_000,   # $0.50 — up to 10 wallet reports, $0.05/report volume price (Next-20 rebuild #2)
+    "/v1/alert-pack": 100_000,         # $0.10 — 10 change alerts on one wallet/token via the index-subscription machinery (Next-20 rebuild #15)
     "/v1/counterparty-watch": 30_000,     # $0.03 — stored-baseline delta watch (W2)
     "/v1/sanctions-check": 30_000,        # $0.03 — OFAC SDN exact-match screen (W2)
     "/v1/wallet-ping": 1_000,             # $0.001 — wallet existence/activity ping (W2)

@@ -21,6 +21,7 @@ never reported as absent — it is reported as not covered.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from datetime import datetime, timezone
 
@@ -29,6 +30,7 @@ import httpx
 from ..blockscout import Blockscout
 from ..rpc import Rpc
 from . import counterparty as counterparty_svc
+from . import flaglist as flaglist_svc
 from . import reads as reads_svc
 from . import verdict as verdict_svc
 from .indexfeed import IndexStore
@@ -138,17 +140,57 @@ async def profile_snapshot(
                 except (TypeError, ValueError):
                     pass
 
+    # --- second flagged-list source (Next-20 #5): GoPlus ---------
+    # Every screened address — the subject AND each counterparty in
+    # the sample — is also screened against the independent GoPlus
+    # address-security dataset, so the profile cites both sources
+    # per address (flagged_ofac + flagged_goplus). A GoPlus failure
+    # records None (not covered), never False.
+    screened = [me, *counterparties.keys()]
+    goplus_results = await asyncio.gather(
+        *(flaglist_svc.address_check(client, a) for a in screened)
+    )
+    goplus_by_addr = dict(zip(screened, goplus_results))
+    subject_goplus = goplus_by_addr.get(me) or {}
+    for cp in counterparties.values():
+        g = goplus_by_addr.get(cp["address"]) or {}
+        cp["flagged_goplus"] = (
+            bool(g["matched"]) if g.get("status") != "unavailable" else None
+        )
+        cp["goplus_flags"] = g.get("flags") or []
+    for f in funding.values():
+        g = goplus_by_addr.get(f["address"]) or {}
+        f["flagged_goplus"] = (
+            bool(g["matched"]) if g.get("status") != "unavailable" else None
+        )
+
     flags: list[dict] = []
     if sanctions.get("matched"):
         flags.append(
             {"type": "ofac_sdn_match", "address": me,
              "detail": "Wallet appears verbatim on the OFAC SDN digital-currency list."}
         )
+    if subject_goplus.get("matched"):
+        flags.append(
+            {"type": "goplus_flagged", "address": me,
+             "detail": (
+                 "Wallet is flagged by the GoPlus address-security "
+                 f"dataset ({', '.join(subject_goplus.get('flags') or [])})."
+             )}
+        )
     for cp in counterparties.values():
         if cp["flagged_ofac"]:
             flags.append(
                 {"type": "ofac_flagged_counterparty", "address": cp["address"],
                  "detail": "Counterparty appears verbatim on the OFAC SDN digital-currency list."}
+            )
+        if cp.get("flagged_goplus"):
+            flags.append(
+                {"type": "goplus_flagged_counterparty", "address": cp["address"],
+                 "detail": (
+                     "Counterparty is flagged by the GoPlus "
+                     f"address-security dataset ({', '.join(cp.get('goplus_flags') or [])})."
+                 )}
             )
 
     return {
@@ -165,6 +207,7 @@ async def profile_snapshot(
              if isinstance(t, dict) and t.get("symbol")}
         ) if isinstance(snap.get("token_balances"), list) else [],
         "sanctions": sanctions,
+        "second_source": subject_goplus,
         "counterparties": counterparties,
         "funding_sources": sorted(funding.values(), key=lambda f: f["address"]),
         "flags": flags,
@@ -179,6 +222,11 @@ async def profile_snapshot(
             ),
             "sanctions_snapshot_date": verdict_svc.SNAPSHOT["snapshot_date"],
             "sanctions_source": verdict_svc.SNAPSHOT["source_url"],
+            "second_source": flaglist_svc.SOURCE_NAME,
+            "second_source_status": subject_goplus.get("status"),
+            "second_source_screened": len(
+                [g for g in goplus_by_addr.values() if g.get("status") != "unavailable"]
+            ),
             "wallet_snapshot_sources": snap.get("sources"),
         },
     }
@@ -222,6 +270,16 @@ async def run_counterparty_deep(
                 "signal": "transacts_with_ofac_flagged_address",
                 "detail": f"Sampled transfers touch OFAC-listed address {f['address']}.",
             })
+        if f["type"] == "goplus_flagged":
+            rug_signals.append({
+                "signal": "goplus_flagged_wallet",
+                "detail": "Wallet is flagged by the GoPlus address-security dataset.",
+            })
+        if f["type"] == "goplus_flagged_counterparty":
+            rug_signals.append({
+                "signal": "transacts_with_goplus_flagged_address",
+                "detail": f"Sampled transfers touch GoPlus-flagged address {f['address']}.",
+            })
     rotations_out = index_result.get("rotations_out") or []
     if rotations_out:
         rug_signals.append({
@@ -260,6 +318,10 @@ async def run_counterparty_deep(
         "flagged_counterparty_links": [
             cp for cp in profile["counterparties"].values() if cp["flagged_ofac"]
         ],
+        "flagged_counterparty_links_second_source": [
+            cp for cp in profile["counterparties"].values() if cp.get("flagged_goplus")
+        ],
+        "second_source": profile.get("second_source"),
         "counterparties": sorted(
             profile["counterparties"].values(), key=lambda c: c["address"]
         ),
@@ -276,9 +338,11 @@ async def run_counterparty_deep(
             + " Deep legs: funding sources and counterparty links cover "
             f"only the newest {TRANSFER_SAMPLE_LIMIT} ERC-20 transfers "
             "Blockscout returns (stated in deep.coverage); flagged links "
-            "are exact matches against the bundled OFAC SDN snapshot "
-            "only — no other drainer/scam list is bundled in this "
-            "service, so no link to one is claimed. Rug-history signals "
-            "are derived only from the legs actually read above."
+            "cite both sources per screened address — exact matches "
+            "against the bundled OFAC SDN snapshot (flagged_ofac) and "
+            "the GoPlus address-security dataset consulted live "
+            "(flagged_goplus; null when GoPlus could not be reached, "
+            "never read as a clean screen). Rug-history signals are "
+            "derived only from the legs actually read above."
         ),
     }

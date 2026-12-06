@@ -1,9 +1,9 @@
 {
   "kind": "verdict-row-samples/v1",
   "service": "stall-row",
-  "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
+  "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
   "generator": "stall-row/scripts/gen_samples.py",
-  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example \u2014 not a recorded result. Every sample body carries sample=true + live=false in-band.",
+  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example — not a recorded result. Every sample body carries sample=true + live=false in-band.",
   "samples": [
     {
       "route": "/v1/agent-card-verify",
@@ -13,6 +13,14 @@
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
       "shadowed_body_field_source": "erc8004_registry"
+    },
+    {
+      "route": "/v1/alert-pack",
+      "slug": "alert-pack",
+      "source": "schema-example",
+      "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
     {
       "route": "/v1/allowance-audit",
@@ -39,10 +47,26 @@
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
     {
+      "route": "/v1/counterparty-report/batch",
+      "slug": "counterparty-report-batch",
+      "source": "schema-example",
+      "target": "POST /v1/counterparty-report/batch on this stall (fleet's own service as subject)",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+    },
+    {
       "route": "/v1/counterparty-report/deep",
       "slug": "counterparty-report-deep",
       "source": "schema-example",
       "target": "POST /v1/counterparty-report/deep on this stall (fleet's own service as subject)",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+    },
+    {
+      "route": "/v1/counterparty-report/refresh",
+      "slug": "counterparty-report-refresh",
+      "source": "schema-example",
+      "target": "POST /v1/counterparty-report/refresh on this stall (fleet's own service as subject)",
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
@@ -207,6 +231,14 @@
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
     {
+      "route": "/v1/orchestrate/deep",
+      "slug": "orchestrate-deep",
+      "source": "schema-example",
+      "target": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+    },
+    {
       "route": "/v1/page-metadata",
       "slug": "page-metadata",
       "source": "schema-example",
@@ -289,6 +321,14 @@
     {
       "route": "/v1/recheck/pack",
       "slug": "recheck-pack",
+      "source": "schema-example",
+      "target": "https://token-verdict-production.up.railway.app/v1/verdict",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+    },
+    {
+      "route": "/v1/recheck/plus",
+      "slug": "recheck-plus",
       "source": "schema-example",
       "target": "https://token-verdict-production.up.railway.app/v1/verdict",
       "recorded_at": null,

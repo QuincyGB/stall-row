@@ -38,6 +38,7 @@ import httpx
 
 from ..blockscout import Blockscout
 from ..rpc import Rpc, UpstreamError
+from . import flaglist as flaglist_svc
 from . import orchestrate as orchestrate_svc
 from . import pretrade as pretrade_svc
 from . import reads as reads_svc
@@ -49,10 +50,47 @@ LIMITS = (
     "Legs marked failed or unavailable delivered nothing — the rest "
     "of the report stands on its own. Index history covers only the "
     "catalog snapshots this service holds (the newest 3, refreshed "
-    "about every 6 hours). Sanctions matching is exact-address only "
-    "against the bundled snapshot. This is an automated report, not "
-    "a guarantee about the counterparty."
+    "about every 6 hours). Sanctions/flag screening cites TWO "
+    "independent sources per screened address: the bundled OFAC SDN "
+    "snapshot (exact-address match) and the GoPlus Security "
+    "address-security dataset consulted live (flag-based; a source "
+    "that cannot be reached reports unavailable, never no_match). "
+    "This is an automated report, not a guarantee about the "
+    "counterparty."
 )
+
+
+def dual_source_screen(ofac_raw: dict, goplus_raw: dict) -> dict:
+    """The sanctions leg's result: the OFAC record's own fields
+    (unchanged shape — existing readers keep working) plus BOTH
+    sources cited side by side and the list of sources that
+    flagged the address."""
+    sources = [
+        {
+            "source": "ofac_sdn",
+            "source_label": (
+                "OFAC SDN digital-currency address list (bundled "
+                "snapshot of the official Treasury SDN data)"
+            ),
+            "source_url": ofac_raw.get("snapshot_source"),
+            "status": ofac_raw.get("status"),
+            "matched": ofac_raw.get("matched"),
+            "snapshot_date": ofac_raw.get("snapshot_date"),
+        },
+        goplus_raw,
+    ]
+    flagged_by = []
+    if ofac_raw.get("matched"):
+        flagged_by.append("ofac_sdn")
+    if goplus_raw.get("matched"):
+        flagged_by.append(flaglist_svc.SOURCE_NAME)
+    return {
+        **ofac_raw,
+        "sources": sources,
+        "second_source": goplus_raw,
+        "flagged_by": flagged_by,
+        "flagged": bool(flagged_by),
+    }
 
 
 def _now_iso() -> str:
@@ -82,10 +120,21 @@ async def run_counterparty(
     secret: str | None = None,
 ) -> dict:
     # --- local legs (no network beyond the wallet leg's chain reads) ---
+    # Dual-source screen (Next-20 #5): the bundled OFAC SDN snapshot
+    # AND the independent GoPlus address-security dataset, cited per
+    # screened address in the leg's `sources` list. The leg is
+    # unavailable only when BOTH sources are.
     sanctions_raw = verdict_svc.sanctions_check(pay_to)
+    goplus_raw = await flaglist_svc.address_check(client, pay_to)
+    sanctions_result = dual_source_screen(sanctions_raw, goplus_raw)
     sanctions_leg = {
-        "status": "unavailable" if sanctions_raw["status"] == "unknown" else "ok",
-        "result": sanctions_raw,
+        "status": (
+            "unavailable"
+            if sanctions_raw["status"] == "unknown"
+            and goplus_raw["status"] == "unavailable"
+            else "ok"
+        ),
+        "result": sanctions_result,
     }
     index_raw = pretrade_svc.index_history(store, pay_to, resource or listing_url)
     index_leg = {

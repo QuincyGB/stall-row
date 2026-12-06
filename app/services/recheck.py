@@ -505,6 +505,37 @@ class WatchStore:
             )
             self._conn.execute(
                 """
+                CREATE TABLE IF NOT EXISTS alert_packs (
+                    pack_id TEXT PRIMARY KEY,
+                    target_kind TEXT NOT NULL,
+                    target TEXT NOT NULL,
+                    webhook_url TEXT,
+                    email TEXT,
+                    alerts_total INTEGER NOT NULL,
+                    alerts_remaining INTEGER NOT NULL,
+                    created_epoch REAL NOT NULL,
+                    expires_epoch REAL NOT NULL,
+                    payment_key TEXT NOT NULL UNIQUE,
+                    last_eval_snapshot_id INTEGER,
+                    last_status TEXT,
+                    payer_hint TEXT
+                )
+                """
+            )
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS alert_pack_alerts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    pack_id TEXT NOT NULL,
+                    snapshot_id INTEGER,
+                    generated_epoch REAL NOT NULL,
+                    event_json TEXT NOT NULL,
+                    delivered INTEGER NOT NULL DEFAULT 0
+                )
+                """
+            )
+            self._conn.execute(
+                """
                 CREATE TABLE IF NOT EXISTS toolkit_packs (
                     pack_id TEXT PRIMARY KEY,
                     credits_total INTEGER NOT NULL,
@@ -4689,6 +4720,182 @@ class WatchStore:
                     (snapshot_id, status, reg_id),
                 )
             self._conn.commit()
+
+    # --- Alert packs (Next-20 rebuild #15, services/alertpacks.py) --
+    # Pay-once packs of change alerts standing on the Index
+    # Subscription machinery: one $0.10 payment mints a pack of 10
+    # alerts bound to ONE watched wallet (pay_to filter) or token
+    # (resource_contains filter). Evaluation rides the same
+    # snapshot watermark discipline as index_subs: the first
+    # evaluation is a silent baseline; each later evaluation's
+    # filtered diff events consume one alert credit each, are
+    # recorded in alert_pack_alerts, and are pushed to the pack's
+    # webhook when one was registered. Same store, same idempotent
+    # mint on the payment identity as the recheck packs.
+
+    _ALERT_PACK_COLS = (
+        "pack_id, target_kind, target, webhook_url, email, "
+        "alerts_total, alerts_remaining, created_epoch, "
+        "expires_epoch, last_eval_snapshot_id, last_status, payer_hint"
+    )
+
+    def _alert_pack_row(self, where: str, params: tuple) -> dict | None:
+        row = self._conn.execute(
+            f"SELECT {self._ALERT_PACK_COLS} FROM alert_packs WHERE {where}",
+            params,
+        ).fetchone()
+        if row is None:
+            return None
+        keys = [c.strip() for c in self._ALERT_PACK_COLS.split(",")]
+        return dict(zip(keys, row))
+
+    def _alert_pack_view(self, row: dict, now_epoch: float | None = None) -> dict:
+        now = time.time() if now_epoch is None else now_epoch
+        return {
+            "pack_id": row["pack_id"],
+            "kind": "alert_pack",
+            "target_kind": row["target_kind"],
+            "target": row["target"],
+            "webhook_url": row["webhook_url"],
+            "email": row["email"],
+            "alerts_total": row["alerts_total"],
+            "alerts_remaining": row["alerts_remaining"],
+            "alerts_delivered": row["alerts_total"] - row["alerts_remaining"],
+            "created_at": _iso_of(row["created_epoch"]),
+            "expires_at": _iso_of(row["expires_epoch"]),
+            "expired": now >= row["expires_epoch"],
+            "last_eval_snapshot_id": row["last_eval_snapshot_id"],
+            "last_status": row["last_status"],
+            "payer_hint": row.get("payer_hint"),
+        }
+
+    def mint_alert_pack(
+        self,
+        payment_key: str,
+        target_kind: str,
+        target: str,
+        webhook_url: str | None,
+        email: str | None,
+        alerts_total: int,
+        ttl_days: int,
+        now_epoch: float | None = None,
+        payer_hint: str | None = None,
+    ) -> tuple[dict, bool]:
+        """Create an alert pack for one settled payment. Idempotent
+        on payment_key, exactly like mint_pack. (view, created)."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            for _attempt in range(3):
+                pack_id = "alertpack_" + secrets.token_hex(16)
+                cur = self._conn.execute(
+                    "INSERT OR IGNORE INTO alert_packs "
+                    "(pack_id, target_kind, target, webhook_url, email, "
+                    "alerts_total, alerts_remaining, created_epoch, "
+                    "expires_epoch, payment_key, payer_hint) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        pack_id,
+                        target_kind,
+                        target,
+                        webhook_url,
+                        email,
+                        alerts_total,
+                        alerts_total,
+                        now,
+                        now + ttl_days * 86_400,
+                        payment_key,
+                        payer_hint,
+                    ),
+                )
+                self._conn.commit()
+                if cur.rowcount == 1:
+                    row = self._alert_pack_row("pack_id = ?", (pack_id,))
+                    assert row is not None
+                    return self._alert_pack_view(row, now), True
+                existing = self._alert_pack_row(
+                    "payment_key = ?", (payment_key,)
+                )
+                if existing is not None:
+                    return self._alert_pack_view(existing, now), False
+            raise RuntimeError("could not mint a unique alert pack id")
+
+    def get_alert_pack(self, pack_id: str) -> dict | None:
+        with self._lock:
+            row = self._alert_pack_row("pack_id = ?", (pack_id,))
+        return self._alert_pack_view(row) if row is not None else None
+
+    def alert_pack_alerts(self, pack_id: str) -> list[dict]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT snapshot_id, generated_epoch, event_json, delivered "
+                "FROM alert_pack_alerts WHERE pack_id = ? ORDER BY id ASC",
+                (pack_id,),
+            ).fetchall()
+        return [
+            {
+                "snapshot_id": r[0],
+                "generated_at": _iso_of(r[1]),
+                "event": json.loads(r[2]),
+                "webhook_delivered": bool(r[3]),
+            }
+            for r in rows
+        ]
+
+    def alert_packs_to_eval(self, newest_snapshot_id: int) -> list[dict]:
+        now = time.time()
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT pack_id FROM alert_packs WHERE alerts_remaining > 0 "
+                "AND expires_epoch > ? AND (last_eval_snapshot_id IS NULL "
+                "OR last_eval_snapshot_id < ?)",
+                (now, newest_snapshot_id),
+            ).fetchall()
+        return [
+            pack
+            for r in rows
+            if (pack := self.get_alert_pack(r[0])) is not None
+        ]
+
+    def record_alert_pack_eval(
+        self,
+        pack_id: str,
+        snapshot_id: int | None,
+        status: str,
+        alerts: list[dict],
+        delivered: bool,
+        now_epoch: float | None = None,
+    ) -> dict | None:
+        """Atomically record one evaluation: spend one credit per
+        alert (never below zero — excess events are dropped by the
+        caller, which caps alerts at alerts_remaining), store the
+        alert rows, and advance the watermark."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            row = self._alert_pack_row("pack_id = ?", (pack_id,))
+            if row is None:
+                return None
+            spent = min(len(alerts), row["alerts_remaining"])
+            for event in alerts[:spent]:
+                self._conn.execute(
+                    "INSERT INTO alert_pack_alerts "
+                    "(pack_id, snapshot_id, generated_epoch, event_json, delivered) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (
+                        pack_id,
+                        snapshot_id,
+                        now,
+                        json.dumps(event, sort_keys=True),
+                        1 if delivered else 0,
+                    ),
+                )
+            self._conn.execute(
+                "UPDATE alert_packs SET alerts_remaining = ?, "
+                "last_eval_snapshot_id = ?, last_status = ? WHERE pack_id = ?",
+                (row["alerts_remaining"] - spent, snapshot_id, status, pack_id),
+            )
+            self._conn.commit()
+            row = self._alert_pack_row("pack_id = ?", (pack_id,))
+        return self._alert_pack_view(row, now) if row is not None else None
 
     # --- Watch cluster (Next-20 #9/#10/#11/#12) + digest queue (#20) -----
     # One section for the four new registration families and the

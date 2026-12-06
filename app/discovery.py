@@ -471,6 +471,114 @@ ROUTES: dict[str, dict] = {
             "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
         },
     },
+    "/v1/counterparty-report/refresh": {
+        "description": (
+            "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment."
+        ),
+        "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "refresh", "repeat-buyer"],
+        "input_schema": _obj(
+            {
+                "pay_to": _S,
+                "token_address": _N,
+                "chain": _S,
+                "service_url": _N,
+                "listing_url": _N,
+                "resource": _N,
+            },
+            ["pay_to"],
+        ),
+        "input_example": {
+            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+        },
+        "output_schema": _obj(
+            {
+                "pay_to": _S,
+                "token_address": _N,
+                "service_url": _N,
+                "listing_url": _N,
+                "generated_at": _S,
+                "tier": _S,
+                "refresh": {"type": "object"},
+                "legs_ok": {"type": "array", "items": _S},
+                "legs_failed": {"type": "array", "items": _S},
+                "legs_unavailable": {"type": "array", "items": _S},
+                "legs_not_requested": {"type": "array", "items": _S},
+                "legs": {"type": "object"},
+                "limits": _S,
+            },
+            ["pay_to", "generated_at", "tier", "refresh", "legs_ok", "legs"],
+        ),
+        "output_example": {
+            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "token_address": None,
+            "service_url": None,
+            "listing_url": None,
+            "generated_at": "2026-12-05T12:00:00Z",
+            "tier": "refresh",
+            "refresh": {
+                "price_units": 50000,
+                "eligibility": {
+                    "eligible": True,
+                    "reason": "prior_purchase_within_window",
+                    "window_days": 7,
+                },
+            },
+            "legs_ok": ["wallet", "index"],
+            "legs_failed": [],
+            "legs_unavailable": [],
+            "legs_not_requested": ["token_verdict", "locksmith", "listsmith"],
+            "legs": {"wallet": {"status": "ok"}},
+            "limits": "Legs marked not_requested were not asked for and were not run.",
+        },
+    },
+    "/v1/counterparty-report/batch": {
+        "description": (
+            "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay."
+        ),
+        "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "batch", "due-diligence"],
+        "input_schema": _obj(
+            {
+                "pay_tos": {"type": "array", "items": _S},
+                "token_address": _N,
+                "chain": _S,
+                "service_url": _N,
+                "listing_url": _N,
+            },
+            ["pay_tos"],
+        ),
+        "input_example": {
+            "pay_tos": [
+                "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                "0x1111111111111111111111111111111111111111",
+            ],
+        },
+        "output_schema": _obj(
+            {
+                "batch": _B,
+                "price_units": _I,
+                "wallets_requested": _I,
+                "wallets_reported": _I,
+                "reports_ok": _I,
+                "reports_failed": _I,
+                "reports": {"type": "array", "items": {"type": "object"}},
+                "limits": _S,
+            },
+            ["batch", "price_units", "wallets_requested", "wallets_reported", "reports_ok", "reports_failed", "reports", "limits"],
+        ),
+        "output_example": {
+            "batch": True,
+            "price_units": 500000,
+            "wallets_requested": 2,
+            "wallets_reported": 2,
+            "reports_ok": 2,
+            "reports_failed": 0,
+            "reports": [
+                {"pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "status": "ok", "report": {"pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "legs_ok": ["wallet", "index"]}},
+                {"pay_to": "0x1111111111111111111111111111111111111111", "status": "ok", "report": {"pay_to": "0x1111111111111111111111111111111111111111", "legs_ok": ["wallet"]}},
+            ],
+            "limits": "One flat $0.50 price covers up to 10 wallets ($0.05 per report vs the $0.10 single).",
+        },
+    },
     "/v1/counterparty-watch": {
         "description": (
             "Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed."
@@ -1616,6 +1724,118 @@ ROUTES: dict[str, dict] = {
             "summary": "Changed since the previous check: amount.",
         },
     },
+    "/v1/recheck/plus": {
+        "description": (
+            "Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call."
+        ),
+        "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "funding-trace", "counterparty", "payto"],
+        "input_schema": _obj({"url": _S, "watch_id": _S}, ["url"]),
+        "input_example": {
+            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "watch_id": "token-verdict-main",
+        },
+        "output_schema": _obj(
+            {
+                "watch_id": _S,
+                "url": _S,
+                "kind": {"type": "string", "enum": ["x402", "web"]},
+                "status": {
+                    "type": "string",
+                    "enum": ["BASELINE", "UNCHANGED", "CHANGED"],
+                },
+                "changes": {"type": "array", "items": {"type": "object"}},
+                "current": {"type": "object"},
+                "checked_at": _S,
+                "summary": _S,
+                "tier": _S,
+                "plus": {"type": "object"},
+            },
+            ["watch_id", "url", "kind", "status", "changes", "current", "checked_at", "summary", "tier", "plus"],
+        ),
+        "output_example": {
+            "watch_id": "token-verdict-main",
+            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "kind": "x402",
+            "status": "BASELINE",
+            "changes": [],
+            "current": {
+                "status_code": 402,
+                "amount": "20000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "network": "eip155:8453",
+                "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            },
+            "checked_at": "2026-12-05T12:00:00Z",
+            "summary": "Baseline recorded for this x402 target; the next call for this watch reports what changed against it.",
+            "tier": "plus",
+            "plus": {
+                "funding_trace": {
+                    "status": "ok",
+                    "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                    "first_funders": [],
+                    "major_inbound_sources": [],
+                    "funding_source_count_in_sample": 0,
+                }
+            },
+        },
+    },
+    "/v1/alert-pack": {
+        "description": (
+            "Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert — pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget."
+        ),
+        "tags": ["x402", "monitoring", "alerts", "prepaid", "agents", "index", "counterparty", "watch"],
+        "input_schema": _obj(
+            {
+                "target_kind": _S,
+                "target": _S,
+                "webhook_url": _N,
+                "email": _N,
+                "payer": _N,
+            },
+            ["target_kind", "target"],
+        ),
+        "input_example": {
+            "target_kind": "wallet",
+            "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+        },
+        "output_schema": _obj(
+            {
+                "pack_id": _S,
+                "kind": _S,
+                "target_kind": _S,
+                "target": _S,
+                "webhook_url": _N,
+                "email": _N,
+                "alerts_total": _I,
+                "alerts_remaining": _I,
+                "alerts_delivered": _I,
+                "created_at": _S,
+                "expires_at": _S,
+                "expired": _B,
+                "price_units": _I,
+                "expiry_days": _I,
+                "note": _S,
+            },
+            ["pack_id", "kind", "target_kind", "target", "alerts_total", "alerts_remaining", "expires_at"],
+        ),
+        "output_example": {
+            "pack_id": "alertpack_9c73fa7ea40a6411b6517bd8cb3465a6",
+            "kind": "alert_pack",
+            "target_kind": "wallet",
+            "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "webhook_url": None,
+            "email": None,
+            "alerts_total": 10,
+            "alerts_remaining": 10,
+            "alerts_delivered": 0,
+            "created_at": "2026-12-05T12:00:00Z",
+            "expires_at": "2027-03-05T12:00:00Z",
+            "expired": False,
+            "price_units": 100000,
+            "expiry_days": 90,
+            "note": "Alerts are generated when new Verdict Index catalog snapshots land (about every 6 hours).",
+        },
+    },
     "/v1/index/changes": {
         "description": (
             "Verdict Index — the CDP Bazaar catalog changelog: the diff "
@@ -1810,6 +2030,52 @@ ROUTES: dict[str, dict] = {
                 "token_verdict": {"status": "ok", "headline": "SOLID (risk 12.0)"},
                 "locksmith": {"status": "ok", "headline": "SECURE"},
             },
+        },
+    },
+    "/v1/orchestrate/deep": {
+        "description": (
+            "Orchestrate Deep — the premium combined answer ($0.25): every stall's check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) — composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt."
+        ),
+        "tags": ["bundle", "x402", "verdict", "audit", "agents", "fleet", "counterparty", "deep", "preflight"],
+        "input_schema": _obj(
+            {"address": _S, "chain": _S, "service_url": _S, "listing_url": _S, "pay_to": _N},
+            ["address", "service_url", "listing_url"],
+        ),
+        "input_example": {
+            "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
+            "chain": "base",
+            "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
+            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+        },
+        "output_schema": _obj(
+            {
+                "tier": _S,
+                "token": _obj({"address": _S, "chain": _S}, ["address", "chain"]),
+                "service_url": _S,
+                "listing_url": _S,
+                "counterparty_wallet": _S,
+                "overall_verdict": {"type": "string", "enum": ["AVOID", "CAUTION", "PROCEED"]},
+                "verdict_reasons": {"type": "array", "items": _S},
+                "legs_ok": {"type": "array", "items": _S},
+                "legs_failed": {"type": "array", "items": _S},
+                "legs": {"type": "object"},
+                "limits": _S,
+            },
+            ["tier", "token", "service_url", "listing_url", "counterparty_wallet", "overall_verdict", "verdict_reasons", "legs_ok", "legs_failed", "legs", "limits"],
+        ),
+        "output_example": {
+            "tier": "deep",
+            "token": {"address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "chain": "base"},
+            "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
+            "counterparty_wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "overall_verdict": "CAUTION",
+            "verdict_reasons": ["listsmith leg failed"],
+            "legs_ok": ["token_verdict", "route_verdict", "locksmith", "counterparty"],
+            "legs_failed": ["listsmith"],
+            "legs": {"token_verdict": {"status": "ok", "headline": "SOLID (risk 9.0)"}},
+            "limits": "The overall verdict is a deterministic composition of the legs in this response.",
         },
     },
     "/v1/recheck/pack": {
@@ -3245,6 +3511,35 @@ def skill_md(settings: Settings, base_url: str) -> str:
         "catalogue, webhook_url, email — a named field set to null "
         "clears it). v1 registrations keep working unchanged.",
         "",
+        "Alert Pack: buy POST /v1/alert-pack once ($0.10 = 10 change "
+        "alerts on ONE wallet or token, 90-day expiry) — the prepaid, "
+        "finite form of an Index Subscription. Evaluations ride the "
+        "same snapshot machinery: first evaluation is a silent "
+        "baseline, each later change event for the target consumes "
+        "one alert, pushed to the pack's webhook when registered "
+        "and always recorded. Read the balance + full alert history "
+        "free at POST /v1/alert-pack/balance; run one evaluation "
+        "now via POST /v1/alert-pack/run.",
+        "",
+        "Counterparty Report tiers: the standard report ($0.10) "
+        "screens its subject against TWO independent flag sources "
+        "(the bundled OFAC SDN snapshot and the GoPlus "
+        "address-security dataset, cited per address). A buyer who "
+        "bought a report for the same payTo within 7 days re-runs "
+        "it for $0.05 at POST /v1/counterparty-report/refresh "
+        "(ineligible calls answer 403 and do not settle). Screening "
+        "a shortlist costs a flat $0.50 for up to 10 wallets at "
+        "POST /v1/counterparty-report/batch ($0.05/report volume "
+        "price).",
+        "",
+        "Recheck Plus: POST /v1/recheck/plus ($0.03) is Recheck "
+        "plus a funding-source trace — the target's payTo, its "
+        "first funders and major inbound sources from sampled "
+        "transfers. Orchestrate Deep: POST /v1/orchestrate/deep "
+        "($0.25) runs every stall's check plus the Counterparty "
+        "Report on one target and returns one overall verdict "
+        "(AVOID / CAUTION / PROCEED) with reasons.",
+        "",
         "Index History: POST /v1/index/history ($0.01, or funded "
         "from a Fleet Pass at the same price) reads the Index as a "
         "time series across ALL retained snapshots — first-seen, "
@@ -3413,6 +3708,7 @@ def llms_txt(settings: Settings, base_url: str) -> str:
         "- Verdict Row Catalogue Echo: https://stall-row-production.up.railway.app/echo — per-catalogue (CDP / PayAI / Settled / x402scan) proof that each listing's price, payTo, description and tags still echo the live route, compared against the canonical route registry (snapshot from a fresh catalogue read, timestamps on the page; JSON twin: https://stall-row-production.up.railway.app/echo.json)",
         f"- Free samples: `GET {base_url}/samples` — one sample response per priced route on this stall (recorded responses and schema-examples, labelled in-band: sample=true, live=false); `GET {base_url}/sample/<route-slug>` for a single route",
         f"- Sandbox twins (free): `GET {base_url}/sandbox` lists a free sandbox twin of every priced route on this stall — POST to {base_url}/sandbox plus the priced route's path (same request schema and validation, no payment leg, deterministic fixture delivery marked sandbox=true, never a real delivery); edge-case scenarios normal / rotated_payto / drifted_schema / flagged_wallet via the X-Sandbox-Scenario header",
+        f"- POST {base_url}/v1/alert-pack/balance — free Alert Pack balance + full generated-alert history (pack id required); POST {base_url}/v1/alert-pack/run — free single evaluation of one pack against the newest snapshot pair",
         f"- POST {base_url}/v1/recheck/pack-balance — free pack balance (pack id required)",
         f"- POST {base_url}/v1/toolkit/pack-balance — free toolkit pack balance (pack id required)",
         f"- POST {base_url}/v1/fleet-pass/balance — free Fleet Pass holder read (pass id required): balance (units + exact decimal), tier/original credit, expiry (expired passes still read, expired=true; unknown ids 404), debit totals, debit history (persisted ledger rows, newest first, latest 100, total count stated; refunded debits marked refunded)",
