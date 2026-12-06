@@ -1785,6 +1785,7 @@ async def _record_delivery_or_raise(
         price_units=PRICE_UNITS,
         credential=credential,
         debit_id=debit_id,
+        facilitator=deliveryledger_svc.facilitator_label(settings),
     )
     if payload is None:
         return

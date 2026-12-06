@@ -74,6 +74,61 @@ _REF_TABLES = {
 }
 
 
+_SOURCE_VALUE_LIMIT = 512
+
+
+def _source_value(request, name: str) -> str | None:
+    """One attribution header value, trimmed and length-capped."""
+    value = (request.headers.get(name) or "").strip()
+    return value[:_SOURCE_VALUE_LIMIT] or None
+
+
+def source_fields(request, facilitator: str | None = None) -> dict:
+    """Attribution source fields for a delivery record (2026-12-05):
+    who called (User-Agent), who vouches for the caller
+    (X-Verified-By — directory scouts such as nohumans announce
+    themselves there), and which facilitator settled the payment.
+    Best-effort by design: absent headers record as None, never a
+    failed delivery."""
+    return {
+        "user_agent": _source_value(request, "user-agent"),
+        "x_verified_by": _source_value(request, "x-verified-by"),
+        "facilitator": facilitator or None,
+    }
+
+
+def facilitator_label(settings) -> str | None:
+    """Short label for the facilitator a stall's settings settle
+    through ('cdp' / 'payai' / the facilitator host otherwise) —
+    recorded on every delivery so buyer discovery can be split by
+    settlement rail."""
+    if settings is None:
+        return None
+    if getattr(settings, "use_cdp", False):
+        return "cdp"
+    if getattr(settings, "use_payai", False):
+        return "payai"
+    url = (getattr(settings, "facilitator_url", "") or "").strip()
+    if "facilitator.payai.network" in url:
+        return "payai"
+    if "api.cdp.coinbase.com" in url:
+        return "cdp"
+    if not url:
+        return None
+    from urllib.parse import urlparse
+
+    return urlparse(url).netloc or url
+
+
+def _clean_source(value) -> str | None:
+    """A stored source field from a record payload: stripped,
+    length-capped, empty -> None."""
+    if value is None:
+        return None
+    value = str(value).strip()
+    return value[:_SOURCE_VALUE_LIMIT] or None
+
+
 class RecordRejected(Exception):
     """The record could not be verified — refuse it (and with it,
     loudly, the delivery it belongs to)."""
@@ -116,6 +171,20 @@ class DeliveryLedgerStore:
                 "CREATE UNIQUE INDEX IF NOT EXISTS delivery_records_tx "
                 "ON delivery_records(tx) WHERE tx IS NOT NULL"
             )
+            # Attribution source fields (2026-12-05): additive-only
+            # migration — existing DBs gain the columns, old rows
+            # keep NULL (history stays honestly unattributed).
+            existing = {
+                row[1]
+                for row in self._conn.execute(
+                    "PRAGMA table_info(delivery_records)"
+                )
+            }
+            for column in ("user_agent", "x_verified_by", "facilitator"):
+                if column not in existing:
+                    self._conn.execute(
+                        f"ALTER TABLE delivery_records ADD COLUMN {column} TEXT"
+                    )
             self._conn.commit()
 
     def insert(self, record: dict) -> tuple[int, bool]:
@@ -134,8 +203,9 @@ class DeliveryLedgerStore:
                 """
                 INSERT INTO delivery_records
                     (ts, service, route, payer, amount_units, tx,
-                     network, funding, ref, verified)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     network, funding, ref, verified,
+                     user_agent, x_verified_by, facilitator)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     record["ts"],
@@ -148,6 +218,9 @@ class DeliveryLedgerStore:
                     record["funding"],
                     record.get("ref"),
                     int(record.get("verified") or 0),
+                    record.get("user_agent"),
+                    record.get("x_verified_by"),
+                    record.get("facilitator"),
                 ),
             )
             self._conn.commit()
@@ -250,6 +323,9 @@ async def write_record(
         "funding": funding,
         "ref": (payload.get("ref") or None),
         "verified": 0,
+        "user_agent": _clean_source(payload.get("user_agent")),
+        "x_verified_by": _clean_source(payload.get("x_verified_by")),
+        "facilitator": _clean_source(payload.get("facilitator")),
     }
     if not record["service"] or not record["route"] or not record["payer"]:
         raise RecordRejected("record is missing service, route, or payer")
@@ -300,6 +376,7 @@ def build_payload(
     price_units: dict,
     credential: tuple[str, str] | None = None,
     debit_id: str | None = None,
+    facilitator: str | None = None,
 ) -> dict | None:
     """The delivery-record payload for a response, or None when the
     response is not a paid delivery (unpaid, error, unpriced path).
@@ -318,6 +395,7 @@ def build_payload(
         "service": service,
         "route": request.url.path,
         "amount_units": int(price_units[request.url.path]),
+        **source_fields(request, facilitator),
     }
     if credential is not None:
         kind, ref = credential

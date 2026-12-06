@@ -209,3 +209,106 @@ def test_hub_delivery_glue_raises_on_record_failure(monkeypatch):
     )
     with pytest.raises(dl.RecordRejected):
         asyncio.run(main._record_delivery_or_raise(request, response))
+
+def test_source_fields_are_stored(tmp_path, monkeypatch):
+    """Attribution (2026-12-05): user_agent / x_verified_by /
+    facilitator land in the record and read back from the store."""
+    monkeypatch.setattr(dl, "Rpc", _FakeRpc)
+    _FakeRpc.receipt, _FakeRpc.raises = _receipt(), False
+    store = _store(tmp_path)
+    rec = _write(
+        store,
+        _payload(
+            user_agent="nohumans-census/1.0",
+            x_verified_by="nohumans.directory",
+            facilitator="cdp",
+        ),
+    )
+    assert rec["user_agent"] == "nohumans-census/1.0"
+    assert rec["x_verified_by"] == "nohumans.directory"
+    assert rec["facilitator"] == "cdp"
+    row = store.recent()[0]
+    assert row["user_agent"] == "nohumans-census/1.0"
+    assert row["x_verified_by"] == "nohumans.directory"
+    assert row["facilitator"] == "cdp"
+
+
+def test_source_fields_default_to_none(tmp_path, monkeypatch):
+    """Records from older clients (no source fields in the payload)
+    store NULL — never a guessed attribution."""
+    monkeypatch.setattr(dl, "Rpc", _FakeRpc)
+    _FakeRpc.receipt, _FakeRpc.raises = _receipt(), False
+    rec = _write(_store(tmp_path), _payload())
+    assert rec["user_agent"] is None
+    assert rec["x_verified_by"] is None
+    assert rec["facilitator"] is None
+
+
+def test_store_migrates_pre_attribution_db(tmp_path, monkeypatch):
+    """A delivery_records table created before the source columns
+    existed gains them additively; old rows stay NULL."""
+    import sqlite3
+
+    path = str(tmp_path / "old.db")
+    conn = sqlite3.connect(path)
+    conn.execute(
+        "CREATE TABLE delivery_records ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, "
+        "service TEXT NOT NULL, route TEXT NOT NULL, payer TEXT NOT NULL, "
+        "amount_units INTEGER NOT NULL, tx TEXT, network TEXT, "
+        "funding TEXT NOT NULL, ref TEXT, "
+        "verified INTEGER NOT NULL DEFAULT 0)"
+    )
+    conn.execute(
+        "INSERT INTO delivery_records (ts, service, route, payer, "
+        "amount_units, funding) VALUES ('2026-11-01T00:00:00Z', "
+        "'stall-row', '/v1/recheck', '0xabc', 5000, 'per_call')"
+    )
+    conn.commit()
+    conn.close()
+    store = dl.DeliveryLedgerStore(path)
+    rows = store.recent()
+    assert len(rows) == 1
+    assert rows[0]["user_agent"] is None
+    assert rows[0]["x_verified_by"] is None
+    assert rows[0]["facilitator"] is None
+    monkeypatch.setattr(dl, "Rpc", _FakeRpc)
+    _FakeRpc.receipt, _FakeRpc.raises = _receipt(), False
+    rec = _write(store, _payload(facilitator="payai"))
+    assert rec["facilitator"] == "payai"
+    assert len(store.recent()) == 2
+
+
+def test_build_payload_carries_source_fields():
+    """The hub's own delivery glue stamps the same fields from the
+    live request's headers + the facilitator it is told about."""
+    import base64
+    import json as _json
+
+    receipt = {"payer": PAYER, "transaction": TX, "network": "eip155:8453"}
+    receipt_b64 = base64.b64encode(_json.dumps(receipt).encode()).decode()
+    request = SimpleNamespace(
+        method="POST",
+        url=SimpleNamespace(path="/v1/tube-search"),
+        headers={
+            "user-agent": "hub-test/2.0",
+            "x-verified-by": "settled.tools",
+        },
+    )
+    response = SimpleNamespace(
+        status_code=200,
+        headers={
+            "content-type": "application/json",
+            "payment-response": receipt_b64,
+        },
+    )
+    payload = dl.build_payload(
+        request,
+        response,
+        service="stall-row",
+        price_units={"/v1/tube-search": AMOUNT},
+        facilitator="cdp",
+    )
+    assert payload["user_agent"] == "hub-test/2.0"
+    assert payload["x_verified_by"] == "settled.tools"
+    assert payload["facilitator"] == "cdp"
