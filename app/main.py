@@ -6075,5 +6075,43 @@ def main() -> None:
     uvicorn.run("app.main:app", host="0.0.0.0", port=settings.port, reload=False)
 
 
+
+# --- x402 browser-agent CORS (fleet upgrade 2026-12-05, item 8) -------------
+# Browser-based agents can only pay a route if the 402 challenge is
+# readable cross-origin and the payment retry is preflightable: the 402
+# must expose PAYMENT-REQUIRED and preflight must allow PAYMENT-SIGNATURE
+# (x402 v2) / X-PAYMENT (v1). Before this block, paid routes carried no
+# CORS headers at all and OPTIONS returned 405. Payment remains the only
+# auth; CORS here grants no data access. Registered last = outermost.
+_X402_CORS_ALLOW_HEADERS = "Content-Type, PAYMENT-SIGNATURE, PAYMENT-REQUIRED, X-PAYMENT, Authorization"
+_X402_CORS_EXPOSE_HEADERS = "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE"
+
+
+@app.middleware("http")
+async def _x402_browser_cors(request: Request, call_next):
+    # Priced routes only: the probe/claim surfaces keep their own
+    # deliberately scoped CORS (see _probe_cors above) and free routes
+    # stay header-free, as their tests pin.
+    if request.url.path not in PRICE_UNITS:
+        return await call_next(request)
+    if request.method == "OPTIONS":
+        return JSONResponse(
+            {},
+            status_code=204,
+            headers={
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "POST, OPTIONS",
+                "Access-Control-Allow-Headers": _X402_CORS_ALLOW_HEADERS,
+                "Access-Control-Expose-Headers": _X402_CORS_EXPOSE_HEADERS,
+                "Access-Control-Max-Age": "600",
+                "Vary": "Origin",
+            },
+        )
+    response = await call_next(request)
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Expose-Headers"] = _X402_CORS_EXPOSE_HEADERS
+    response.headers["Vary"] = "Origin"
+    return response
+
 if __name__ == "__main__":
     main()
