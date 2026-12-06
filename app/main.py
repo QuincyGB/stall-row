@@ -5802,6 +5802,12 @@ async def index402_verify():
     return "601fe28b27d1c454c6d900b5d52007d86743b77de9452f7fbd9ec7e86766e4ef"
 
 
+@app.get("/.well-known/aipaygen-x402.txt", response_class=PlainTextResponse)
+async def aipaygen_verify():
+    # AIPayGen domain-ownership verification: serves the payTo wallet address.
+    return "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+
+
 @app.get("/.well-known/agent-card.json")
 async def agent_card_document(request: Request):
     return JSONResponse(agent_card(settings, _public_base(request)))
