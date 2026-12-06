@@ -40,6 +40,14 @@ FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("lock-smith", "/v1/audit"): 100_000,
     ("lock-smith", "/v1/approval-check"): 30_000,
     ("lock-smith", "/v1/contract-check"): 100_000,
+    # Next-20 W-B routes (2026-12-05): pass-eligible in lock-smith's
+    # client from day one but missing here, so the ledger refused
+    # their debits (price None). Added 2026-12-06 (W-P, item 13) at
+    # lock-smith's list prices so the challenge's Fleet Pass line is
+    # true for them.
+    ("lock-smith", "/v1/re-audit"): 50_000,
+    ("lock-smith", "/v1/contract-watch"): 30_000,
+    ("lock-smith", "/v1/approval-watch"): 30_000,
     ("stall-row", "/v1/wallet-snapshot"): 5_000,
     ("stall-row", "/v1/allowance-audit"): 5_000,
     ("stall-row", "/v1/tx-decoder"): 2_000,
@@ -70,6 +78,11 @@ FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("stall-row", "/v1/counterparty-watch"): 30_000,
     ("stall-row", "/v1/sanctions-check"): 30_000,
     ("stall-row", "/v1/wallet-ping"): 1_000,
+    # StallRow per-call routes that were missing from the table
+    # (added 2026-12-06, W-P item 13, at config.PRICE_UNITS prices):
+    ("stall-row", "/v1/video-details"): 5_000,
+    ("stall-row", "/v1/tube-search/batch"): 30_000,
+    ("stall-row", "/v1/page-to-markdown/batch"): 30_000,
     ("stall-row", "/v1/liquidity-check"): 30_000,
     ("stall-row", "/v1/pre-trade-pack"): 100_000,
     ("stall-row", "/v1/due-diligence-pack"): 100_000,

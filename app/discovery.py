@@ -3090,6 +3090,65 @@ for _path, _r in ROUTES.items():
     assert "Use this when" in _r["description"] or "Use this when" in _r["description"], _path
 
 
+# a2a-x402 v0.1 extension declaration (spec §2/§3: canonical URI,
+# description, required) — declared in capabilities.extensions of the
+# app-served agent card, mirroring route-verdict's card exactly
+# (Next-20 item 16: the generated a2a-agent-card.json already carried
+# it fleet-wide; the app-served agent-card.json did not).
+A2A_X402_EXTENSION = {
+    "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
+    "description": "Supports payments using the x402 protocol for on-chain settlement.",
+    "required": True,
+}
+
+
+def fleet_pass_extension(price_units: int, price_display: str) -> dict:
+    """Fleet Pass value line for the 402 challenge (Next-20 item 13).
+
+    Fleet Pass is the prepaid USDC balance sold HERE
+    (POST /v1/fleet-pass $5 / /v1/fleet-pass-20 $20, 90-day expiry)
+    that spends at list price on every per-call route across all
+    five fleet stalls, debited per call from the pass balance when
+    the buyer presents the pass id in the x-fleet-pass header.
+    StallRow routes additionally honor entitlement credits (one
+    credit per call): /v1/entitlement-pack $5 = 1,000 credits / 90
+    days, /v1/entitlement-pass $9 = 1,800 credits / 30 days. The
+    line lives in its own challenge extension (the x402 v2
+    extensions map is the protocol's extensibility point) rather
+    than in resource.description, which CDP caps at 500 chars.
+    Prepaid products (pass/entitlement/pack buys) are exempt — a
+    pass cannot buy a pass — and their challenges carry no line.
+    """
+    calls_5 = 5_000_000 // price_units if price_units else 0
+    calls_20 = 20_000_000 // price_units if price_units else 0
+    line = (
+        "Fleet Pass: this call is free with a Fleet Pass \u2014 $5 of "
+        "prepaid credit (POST /v1/fleet-pass here, 90-day expiry) "
+        "spends at list price on every per-call route across all five "
+        f"fleet stalls; at this route's {price_display} list price a "
+        f"$5 pass covers {calls_5} calls and a $20 pass covers "
+        f"{calls_20}. Present the pass id in the x-fleet-pass header "
+        "instead of paying per call. On StallRow, entitlement credits "
+        "also pay 1 credit per call: $5 pack = 1,000 credits / 90 days "
+        "(POST /v1/entitlement-pack), $9 pass = 1,800 credits / 30 "
+        "days (POST /v1/entitlement-pass)."
+    )
+    return {
+        "info": {
+            "description": line,
+            "product": "Fleet Pass",
+            "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
+            "pass_price_usd": "5.00",
+            "pass_credit_usd": "5.00",
+            "working_pass_price_usd": "20.00",
+            "expiry_days": 90,
+            "debit": "list price per call, from pass balance",
+            "header": "x-fleet-pass",
+            "entitlement": "StallRow also honors entitlement credits, 1 per call: pack $5 = 1,000 credits / 90 days; pass $9 = 1,800 credits / 30 days",
+        }
+    }
+
+
 def route_extension(path: str) -> dict:
     """Canonical v2 Bazaar discovery extension for one route (same shape
     the sibling services ship — `info` carries values, `schema` is the
@@ -3386,6 +3445,7 @@ def agent_card(settings: Settings, base_url: str) -> dict:
             "streaming": False,
             "pushNotifications": False,
             "stateTransitionHistory": False,
+            "extensions": [dict(A2A_X402_EXTENSION)],
         },
         "defaultInputModes": ["application/json"],
         "defaultOutputModes": ["application/json"],

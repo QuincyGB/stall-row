@@ -170,7 +170,7 @@ from x402.server import x402ResourceServer
 from .blockscout import Blockscout
 from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
 from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
-from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, llms_txt, route_extension, skill_md, x402_manifest
+from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, llms_txt, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
 from . import samples as samples_svc
 from .openapi_examples import add_payment_info, add_worked_examples
@@ -348,6 +348,31 @@ def _accepts_for(path: str) -> list[PaymentOption]:
     return options
 
 
+# Next-20 item 13: every per-call route's 402 challenge carries the
+# Fleet Pass value line in a `fleet-pass` extension. Prepaid products
+# are exempt (mirrors _PASS_EXEMPT below — a pass cannot buy a pass,
+# a pack, or an alert pack), so their challenges carry no line.
+_CHALLENGE_PASS_EXEMPT = {
+    "/v1/recheck/pack",
+    "/v1/toolkit/pack",
+    "/v1/fleet-check/pack",
+    "/v1/fleet-pass",
+    "/v1/fleet-pass-20",
+    "/v1/entitlement-pass",
+    "/v1/entitlement-pack",
+    "/v1/alert-pack",
+}
+
+
+def _route_extensions(path: str) -> dict:
+    extensions = {"bazaar": route_extension(path)}
+    if path not in _CHALLENGE_PASS_EXEMPT:
+        extensions["fleet-pass"] = fleet_pass_extension(
+            PRICE_UNITS[path], settings.prices[path]
+        )
+    return extensions
+
+
 routes = {
     f"POST {path}": RouteConfig(
         accepts=_accepts_for(path),
@@ -355,7 +380,7 @@ routes = {
         mime_type="application/json",
         service_name=settings.service_name,  # ≤32 chars, forwarded to Bazaar
         tags=r["tags"],
-        extensions={"bazaar": route_extension(path)},
+        extensions=_route_extensions(path),
     )
     for path, r in ROUTES.items()
 }
