@@ -172,6 +172,7 @@ from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
 from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
 from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, llms_txt, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
+from .evidence_bundle import attach_evidence_bundle
 from . import samples as samples_svc
 from .openapi_examples import add_payment_info, add_worked_examples
 from .rpc import Rpc, UpstreamError, is_address, is_tx_hash
@@ -1965,6 +1966,10 @@ async def pre_trade_guard(req: PreTradeGuardRequest):
 
 
 class CounterpartyReportRequest(BaseModel):
+    evidence_bundle: bool = Field(
+        default=False,
+        description="Opt-in (Next-20 item 12): attach an evidence_bundle {report, report_hash, signature} wrapping the delivered report. Default off — responses are byte-identical to before.",
+    )
     pay_to: str = Field(
         description="The seller's payTo address: 0x… on base/ethereum, base58 on solana"
     )
@@ -2118,6 +2123,37 @@ def _record_report_purchase(request: Request, pay_to: str, route: str) -> None:
         log.exception("report purchase record failed")
 
 
+def _bundle_sign(digest_hex: str):
+    """Ed25519-sign a bundle's report_hash with the entitlement
+    signing key — the only private key this app holds (env-only;
+    app/services/entitlement.py). Returns the signature fields for
+    the bundle, or None when no key is configured (the bundle then
+    ships unsigned with its note — see app/evidence_bundle.py)."""
+    import base64 as _b64
+
+    try:
+        key = entitlement_svc.load_private_key()
+    except entitlement_svc.EntitlementError:
+        return None
+    if key is None:
+        return None
+    signature = key.sign(bytes.fromhex(digest_hex))
+    public = key.public_key().public_bytes_raw()
+    return {
+        "signature": _b64.b64encode(signature).decode(),
+        "signature_scheme": "ed25519",
+        "signer_public_key": _b64.b64encode(public).decode(),
+        "signed_payload": "raw bytes of report_hash (SHA-256 hex of the canonical JSON of report)",
+    }
+
+
+def _maybe_bundle(result, route: str, enabled: bool):
+    if not enabled:
+        return result
+    return attach_evidence_bundle(
+        result, stall=settings.service_name, route=route, sign=_bundle_sign
+    )
+
 @app.post("/v1/counterparty-report")
 async def counterparty_report(req: CounterpartyReportRequest, request: Request):
     """Counterparty Report: everything the fleet can say about one
@@ -2149,7 +2185,8 @@ async def counterparty_report(req: CounterpartyReportRequest, request: Request):
         _record_report_purchase(request, req.pay_to.strip(), "/v1/counterparty-report")
         return result
 
-    return await _run(go)
+    result = await _run(go)
+    return _maybe_bundle(result, "/v1/counterparty-report", req.evidence_bundle)
 
 
 # --- W2 counterparty family: deep / watch / sanctions / ping --------
@@ -2200,7 +2237,8 @@ async def counterparty_report_deep(req: CounterpartyReportRequest, request: Requ
         )
         return result
 
-    return await _run(go)
+    result = await _run(go)
+    return _maybe_bundle(result, "/v1/counterparty-report/deep", req.evidence_bundle)
 
 
 @app.post("/v1/counterparty-watch")
@@ -2288,10 +2326,15 @@ async def counterparty_report_refresh(req: CounterpartyReportRequest, request: R
             },
         }
 
-    return await _run(go)
+    result = await _run(go)
+    return _maybe_bundle(result, "/v1/counterparty-report/refresh", req.evidence_bundle)
 
 
 class CounterpartyBatchRequest(BaseModel):
+    evidence_bundle: bool = Field(
+        default=False,
+        description="Opt-in (Next-20 item 12): attach an evidence_bundle {report, report_hash, signature} wrapping the delivered batch report. Default off — responses are byte-identical to before.",
+    )
     pay_tos: list[str] = Field(
         description="Up to 10 seller payTo addresses on the batch's chain (0x… on base/ethereum, base58 on solana; duplicates are reported once)"
     )
@@ -2443,7 +2486,8 @@ async def counterparty_report_batch(req: CounterpartyBatchRequest, request: Requ
             ),
         }
 
-    return await _run(go)
+    result = await _run(go)
+    return _maybe_bundle(result, "/v1/counterparty-report/batch", req.evidence_bundle)
 
 
 class OrchestrateDeepRequest(BaseModel):
@@ -6361,6 +6405,15 @@ async def _a2a_dispatch(request: Request):
     if not isinstance(payload, dict) or "method" not in payload:
         return Response(status_code=405)
     card = agent_card(settings, _public_base(request))
+    method = payload.get("method") or ""
+    if method in ("message/send", "SendMessage", "message/stream",
+                  "SendStreamingMessage"):
+        # Payment-gated skill dispatch (Next-20 item 17): a message
+        # that names a paid skill is handled there; anything else
+        # returns None and keeps the free probe behaviour below.
+        handled = await _a2a_skill_dispatch(payload, request)
+        if handled is not None:
+            return JSONResponse(handled)
     body = a2a_svc.handle_rpc(
         payload,
         name=card["name"],
@@ -6380,6 +6433,201 @@ async def root_a2a(request: Request):
 @app.post("/a2a")
 async def a2a_endpoint(request: Request):
     return await _a2a_dispatch(request)
+
+
+# --- A2A payment-gated skill dispatch (Next-20 item 17) ---------------------
+# message/send requests that name one of this stall's paid skills are
+# bought through the a2a-x402 extension (app/a2a.py holds the wire
+# conventions): unpaid -> input-required Task carrying the route's
+# payment requirements (built by the SAME x402 resource server that
+# serves the HTTP 402); paid -> verified + settled through that same
+# resource server/facilitator, then dispatched INTERNALLY to the
+# route's own handler; Fleet Pass -> debited via the StallRow ledger
+# exactly as the HTTP middleware debits it, refunded on failure.
+# Plain probe messages never reach here (parse returns None) and keep
+# the free intro behaviour in handle_rpc.
+
+from pydantic import ValidationError
+from x402.schemas import PaymentPayload, ResourceInfo
+from x402.schemas.config import ResourceConfig
+
+A2A_SKILLS = {
+    "counterparty-report": {"route": "/v1/counterparty-report", "price": settings.prices["/v1/counterparty-report"],
+                            "model": CounterpartyReportRequest, "handler": counterparty_report, "needs_request": True},
+    "recheck": {"route": "/v1/recheck", "price": settings.prices["/v1/recheck"],
+                "model": RecheckRequest, "handler": recheck, "needs_request": True},
+    "recheck-plus": {"route": "/v1/recheck/plus", "price": settings.prices["/v1/recheck/plus"],
+                     "model": RecheckRequest, "handler": recheck_plus},
+    "wallet-ping": {"route": "/v1/wallet-ping", "price": settings.prices["/v1/wallet-ping"],
+                    "model": AddressRequest, "handler": wallet_ping},
+}
+
+
+def _a2a_requirements(entry):
+    """PaymentRequirements for a route, from the same accepts builder
+    the HTTP RouteConfigs use (_accepts_for: Base always, Solana on
+    the SOLANA_ACCEPT_PATHS routes)."""
+    reqs = []
+    for opt in _accepts_for(entry["route"]):
+        reqs.extend(resource_server.build_payment_requirements(
+            ResourceConfig(scheme=opt.scheme, network=opt.network,
+                           pay_to=opt.pay_to, price=opt.price)))
+    return reqs
+
+
+async def _a2a_run_handler(entry, req_obj, request=None):
+    """Invoke the route handler internally; normalize to (body, status)."""
+    if entry.get("needs_request"):
+        result = await entry["handler"](req_obj, request)
+    else:
+        result = await entry["handler"](req_obj)
+    if isinstance(result, JSONResponse):
+        try:
+            body = json.loads(result.body.decode()) if result.body else {}
+        except Exception:  # noqa: BLE001 — a non-JSON error body still fails the task
+            body = {"error": "handler returned a non-JSON error body"}
+        return body, result.status_code
+    if isinstance(result, dict):
+        return result, 200
+    return {"error": "unexpected handler result"}, 502
+
+
+def _a2a_reply(req_id, task):
+    return {"jsonrpc": "2.0", "id": req_id, "result": task}
+
+
+async def _a2a_payment_required(entry, parsed, v1, request, req_id, note=None):
+    reqs = _a2a_requirements(entry)
+    pr = await resource_server.create_payment_required_response(
+        requirements=reqs,
+        resource=ResourceInfo(
+            url=f"{_public_base(request)}{entry['route']}",
+            description=f"A2A skill dispatch for {entry['route']}",
+            mime_type="application/json",
+        ),
+    )
+    task = a2a_svc.payment_required_task(
+        skill=parsed["skill"],
+        skill_params=parsed["params"],
+        payment_required=pr.model_dump(mode="json", by_alias=True),
+        v1=v1,
+        note=note,
+    )
+    return _a2a_reply(req_id, task)
+
+
+async def _a2a_pass_dispatch(entry, parsed, req_obj, v1, req_id, request=None):
+    """Fleet Pass funding, local form: stall-row IS the pass ledger,
+    so the debit is the store's own debit_pass at the fleet price
+    table's price for this route — the identical debit the HTTP
+    middleware and the /v1/fleet-pass/debit endpoint perform —
+    refunded on any delivery failure."""
+    pass_id = parsed["fleet_pass"]
+    price = fleetpass_svc.price_for("stall-row", entry["route"])
+    if price is None:
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"route {entry['route']} is not Fleet-Pass eligible", v1))
+    try:
+        debit = _recheck_store.debit_pass(pass_id, "stall-row", entry["route"], price)
+    except recheck_svc.PackError as e:
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"fleet pass refused: {e.message}", v1))
+    debit_id = debit["debit_id"]
+    try:
+        result, status = await _a2a_run_handler(entry, req_obj, request)
+    except Exception:  # noqa: BLE001 — refund, then fail the task
+        _recheck_store.refund_debit(debit_id)
+        log.exception("a2a pass-funded dispatch failed for %s", entry["route"])
+        return _a2a_reply(req_id, a2a_svc.failed_task("check failed", v1))
+    if status >= 400:
+        _recheck_store.refund_debit(debit_id)
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"check failed ({status}): {result.get('error', 'error')}", v1))
+    return _a2a_reply(req_id, a2a_svc.completed_task(
+        skill=parsed["skill"], result=result, v1=v1,
+        settlement={"funding": "fleet-pass", "debit_id": debit_id}))
+
+
+async def _a2a_paid_dispatch(entry, parsed, req_obj, v1, request, req_id):
+    """x402 funding: verify + settle through the stall's own resource
+    server (the facilitator machinery behind the HTTP paywall). The
+    check runs between verify and settle, mirroring the HTTP flow —
+    a failed check never settles."""
+    reqs = _a2a_requirements(entry)
+    try:
+        payload_obj = PaymentPayload.model_validate(parsed["payment"])
+    except ValidationError:
+        return await _a2a_payment_required(
+            entry, parsed, v1, request, req_id,
+            note="payment payload was malformed; pay this fresh challenge instead")
+    accepted = payload_obj.accepted
+    match = None
+    for r in reqs:
+        if accepted is None:
+            break
+        if (accepted.scheme == r.scheme and accepted.network == r.network
+                and str(accepted.amount) == str(r.amount)
+                and (accepted.pay_to == r.pay_to
+                     or (str(accepted.pay_to).startswith("0x")
+                         and str(accepted.pay_to).lower() == str(r.pay_to).lower()))):
+            match = r
+            break
+    if match is None:
+        return await _a2a_payment_required(
+            entry, parsed, v1, request, req_id,
+            note="payment does not match this skill's accepts (scheme/network/amount/payTo); pay this challenge instead")
+    vres = await resource_server.verify_payment(payload_obj, match)
+    if not vres.verify.is_valid:
+        return await _a2a_payment_required(
+            entry, parsed, v1, request, req_id,
+            note=f"payment failed verification ({vres.verify.invalid_reason or 'invalid'}); pay this challenge instead")
+    result, status = await _a2a_run_handler(entry, req_obj, request)
+    if status >= 400:
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"check failed ({status}): {result.get('error', 'error')} — payment NOT settled", v1))
+    sres = await resource_server.settle_payment(payload_obj, match)
+    if not sres.success:
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"settlement failed ({sres.error_reason or 'unknown'}) after a successful check; re-send to retry", v1))
+    settlement = {"transaction": sres.transaction, "network": match.network,
+                  "payer": sres.payer, "amount": str(match.amount)}
+    return _a2a_reply(req_id, a2a_svc.completed_task(
+        skill=parsed["skill"], result=result, v1=v1, settlement=settlement))
+
+
+async def _a2a_skill_dispatch(payload: dict, request: Request):
+    """Handle a message/send that requests a paid skill, or return
+    None (no skill intent — the caller falls back to the free probe
+    response in handle_rpc)."""
+    params = payload.get("params") or {}
+    method = payload.get("method") or ""
+    v1 = method[:1].isupper() or (request.headers.get("a2a-version") or "").startswith("1.")
+    parsed = a2a_svc.parse_skill_request(params)
+    if parsed is None:
+        return None
+    req_id = payload.get("id")
+    skill_key = parsed["skill"].lower().lstrip("/").removeprefix("v1/")
+    entry = A2A_SKILLS.get(skill_key)
+    if entry is None:
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"unknown skill '{parsed['skill']}'; available: {', '.join(sorted(A2A_SKILLS))}", v1))
+    if not parsed["fleet_pass"]:
+        header_pass = (request.headers.get("x-fleet-pass") or "").strip()
+        if header_pass:
+            parsed["fleet_pass"] = header_pass
+    try:
+        req_obj = entry["model"](**parsed["params"])
+    except ValidationError as e:
+        first = e.errors()[0] if e.errors() else {}
+        field = ".".join(str(p) for p in first.get("loc", ())) or "params"
+        return _a2a_reply(req_id, a2a_svc.failed_task(
+            f"invalid parameters for skill '{skill_key}': '{field}': {first.get('msg', 'invalid value')}", v1))
+    if parsed["fleet_pass"]:
+        return await _a2a_pass_dispatch(entry, parsed, req_obj, v1, req_id, request)
+    if parsed["payment"]:
+        return await _a2a_paid_dispatch(entry, parsed, req_obj, v1, request, req_id)
+    return await _a2a_payment_required(entry, parsed, v1, request, req_id)
+
 
 
 @app.get("/health")
