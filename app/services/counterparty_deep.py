@@ -67,6 +67,8 @@ async def profile_snapshot(
     scout: Blockscout,
     store: IndexStore,
     address: str,
+    *,
+    goplus_chain_id: str = flaglist_svc.BASE_CHAIN_ID,
 ) -> dict:
     """The machine-readable counterparty profile of one wallet.
     This is the unit counterparty-watch stores and diffs, and the
@@ -148,7 +150,10 @@ async def profile_snapshot(
     # records None (not covered), never False.
     screened = [me, *counterparties.keys()]
     goplus_results = await asyncio.gather(
-        *(flaglist_svc.address_check(client, a) for a in screened)
+        *(
+            flaglist_svc.address_check(client, a, chain_id=goplus_chain_id)
+            for a in screened
+        )
     )
     goplus_by_addr = dict(zip(screened, goplus_results))
     subject_goplus = goplus_by_addr.get(me) or {}
@@ -254,7 +259,12 @@ async def run_counterparty_deep(
         service_url=service_url, listing_url=listing_url,
         resource=resource, secret=secret,
     )
-    profile = await profile_snapshot(client, rpc, scout, store, pay_to)
+    chain_norm = counterparty_svc.normalize_chain(chain) or "base"
+    profile = await profile_snapshot(
+        client, rpc, scout, store, pay_to,
+        goplus_chain_id=counterparty_svc.CHAINS[chain_norm]["goplus_chain_id"]
+        or flaglist_svc.BASE_CHAIN_ID,
+    )
 
     index_leg = (base.get("legs") or {}).get("index") or {}
     index_result = index_leg.get("result") or {}

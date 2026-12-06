@@ -169,7 +169,7 @@ from x402.server import x402ResourceServer
 
 from .blockscout import Blockscout
 from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
-from .solana_rail import SvmReplayGuard, make_after_settle_hook, make_before_verify_hook
+from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
 from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, llms_txt, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
 from . import samples as samples_svc
@@ -181,6 +181,7 @@ from .services import hosted_inbox as hosted_svc
 from .services import hosted_mcp as hosted_mcp_svc
 from .services import counterparty as counterparty_svc
 from .services import counterparty_deep as counterparty_deep_svc
+from .services import counterparty_solana as counterparty_solana_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -1068,6 +1069,23 @@ def _clients() -> tuple[httpx.AsyncClient, Rpc, Blockscout]:
     return client, Rpc(client, settings.rpc_url), Blockscout(client, settings.blockscout_base_url)
 
 
+def _eth_clients() -> tuple[httpx.AsyncClient, Rpc, Blockscout]:
+    """Ethereum mainnet clients for the Counterparty Report's
+    multichain extension (Next-20 #3): public mainnet RPC +
+    eth.blockscout.com. The eth Blockscout runs a newer version that
+    rejects the page_size parameter, hence page_size_param=False."""
+    client = httpx.AsyncClient(timeout=settings.fetch_timeout_s, follow_redirects=True)
+    return client, Rpc(client, settings.eth_rpc_url), Blockscout(
+        client, settings.eth_blockscout_base_url, page_size_param=False
+    )
+
+
+def _solana_rpc(client: httpx.AsyncClient) -> Rpc:
+    """The Solana data RPC (Next-20 #4) over a caller-owned client —
+    app/rpc.py's generic JSON-RPC caller serves Solana methods too."""
+    return Rpc(client, settings.solana_data_rpc_url)
+
+
 _shared_fetch_client: httpx.AsyncClient | None = None
 
 
@@ -1922,11 +1940,20 @@ async def pre_trade_guard(req: PreTradeGuardRequest):
 
 
 class CounterpartyReportRequest(BaseModel):
-    pay_to: str = Field(description="The seller's payTo address, 0x…")
+    pay_to: str = Field(
+        description="The seller's payTo address: 0x… on base/ethereum, base58 on solana"
+    )
     token_address: str | None = Field(
         default=None, description="Optional token contract for the Token Verdict leg"
     )
-    chain: str = Field(default="base", description="Chain for the Token Verdict leg")
+    chain: str = Field(
+        default="base",
+        description=(
+            "Chain the report reads: base (default) | ethereum | solana. "
+            "The wallet, transfer and screening legs read this chain, and "
+            "pay_to / token_address must be addresses on it"
+        ),
+    )
     service_url: str | None = Field(
         default=None, description="Optional service endpoint URL for the LockSmith audit leg"
     )
@@ -1937,6 +1964,103 @@ class CounterpartyReportRequest(BaseModel):
         default=None,
         description="Optional resource URL for the Index history leg (defaults to listing_url)",
     )
+
+
+# --- Counterparty Report multichain dispatch (Next-20 #3/#4) -----
+# One shared validation + builder dispatch for the four report
+# routes (standard / deep / refresh / batch): the `chain` selector
+# picks the data sources, the subject address is validated against
+# that chain's address format, and the report that comes back names
+# its chain + network unambiguously. Base behaviour is unchanged.
+
+
+def _report_chain_or_422(
+    raw_chain: str | None,
+    pay_to: str,
+    token_address: str | None,
+) -> tuple[str | None, JSONResponse | None]:
+    """(chain, None) when the selector + subject validate, else
+    (None, 422 response). Solana subjects are base58 — an EVM-format
+    check would reject every real Solana wallet (and the refresh
+    route's Solana-rail payer caveat is a separate concern, handled
+    by the refresh handler itself)."""
+    chain = counterparty_svc.normalize_chain(raw_chain)
+    if chain is None:
+        return None, JSONResponse(
+            {
+                "error": "chain must be one of: base, ethereum, solana",
+                "code": "unsupported_chain",
+            },
+            status_code=422,
+        )
+    if chain == "solana":
+        if not is_valid_solana_address(pay_to):
+            return None, JSONResponse(
+                {"error": "pay_to must be a Solana (base58) address when chain=solana"},
+                status_code=422,
+            )
+        if token_address is not None and not is_valid_solana_address(token_address):
+            return None, JSONResponse(
+                {"error": "token_address must be a Solana (base58) address when chain=solana"},
+                status_code=422,
+            )
+    else:
+        if not is_address(pay_to):
+            return None, JSONResponse(
+                {"error": "pay_to must be a 0x EVM address"}, status_code=422
+            )
+        if token_address is not None and not is_address(token_address):
+            return None, JSONResponse(
+                {"error": "token_address must be a 0x EVM address"}, status_code=422
+            )
+    return chain, None
+
+
+async def _run_report_for_chain(
+    chain: str,
+    *,
+    deep: bool = False,
+    pay_to: str,
+    token_address: str | None = None,
+    service_url: str | None = None,
+    listing_url: str | None = None,
+    resource: str | None = None,
+) -> dict:
+    """Run one standard or deep Counterparty Report on `chain` with
+    that chain's clients/builders. Owns its httpx client."""
+    if chain == "solana":
+        client = httpx.AsyncClient(
+            timeout=settings.fetch_timeout_s, follow_redirects=True
+        )
+        async with client:
+            if deep:
+                return await counterparty_solana_svc.run_counterparty_solana_deep(
+                    client, _solana_rpc(client), _index_store,
+                    pay_to=pay_to, token_address=token_address,
+                    service_url=service_url, listing_url=listing_url,
+                    resource=resource,
+                )
+            return await counterparty_solana_svc.run_counterparty_solana(
+                client, _solana_rpc(client), _index_store,
+                pay_to=pay_to, token_address=token_address,
+                service_url=service_url, listing_url=listing_url,
+                resource=resource,
+            )
+    client, rpc, scout = _eth_clients() if chain == "ethereum" else _clients()
+    async with client:
+        if deep:
+            return await counterparty_deep_svc.run_counterparty_deep(
+                client, rpc, scout, _index_store,
+                pay_to=pay_to, token_address=token_address, chain=chain,
+                service_url=service_url, listing_url=listing_url,
+                resource=resource,
+            )
+        return await counterparty_svc.run_counterparty(
+            client, rpc, scout, _index_store,
+            pay_to=pay_to, token_address=token_address, chain=chain,
+            service_url=service_url, listing_url=listing_url,
+            resource=resource,
+        )
 
 
 # --- Counterparty Report purchase memory (Next-20 rebuild #1) -----
@@ -1976,29 +2100,27 @@ async def counterparty_report(req: CounterpartyReportRequest, request: Request):
     Index history locally; Token Verdict / LockSmith / ListSmith
     legs via the fleet-internal paths when the buyer names a token,
     a service URL, or a listing URL. Legs that cannot run are
-    marked in the report; only a total failure 502s unsettled."""
-    if not is_address(req.pay_to):
-        return JSONResponse({"error": "pay_to must be a 0x EVM address"}, status_code=422)
-    if req.token_address is not None and not is_address(req.token_address):
-        return JSONResponse(
-            {"error": "token_address must be a 0x EVM address"}, status_code=422
-        )
+    marked in the report; only a total failure 502s unsettled.
+    Multichain (Next-20 #3/#4): chain=ethereum reads Ethereum
+    mainnet for the wallet/transfer/screening legs; chain=solana
+    reports on a base58 Solana subject from Solana RPC data (its
+    sanctions leg reports unavailable — no held flag source covers
+    Solana-format addresses; see the report's limits)."""
+    chain, err = _report_chain_or_422(
+        req.chain, req.pay_to.strip(), (req.token_address or "").strip() or None
+    )
+    if err is not None:
+        return err
 
     async def go():
-        client, rpc, scout = _clients()
-        async with client:
-            result = await counterparty_svc.run_counterparty(
-                client,
-                rpc,
-                scout,
-                _index_store,
-                pay_to=req.pay_to.strip(),
-                token_address=(req.token_address or "").strip() or None,
-                chain=(req.chain or "base").strip(),
-                service_url=(req.service_url or "").strip() or None,
-                listing_url=(req.listing_url or "").strip() or None,
-                resource=(req.resource or "").strip() or None,
-            )
+        result = await _run_report_for_chain(
+            chain,
+            pay_to=req.pay_to.strip(),
+            token_address=(req.token_address or "").strip() or None,
+            service_url=(req.service_url or "").strip() or None,
+            listing_url=(req.listing_url or "").strip() or None,
+            resource=(req.resource or "").strip() or None,
+        )
         _record_report_purchase(request, req.pay_to.strip(), "/v1/counterparty-report")
         return result
 
@@ -2027,29 +2149,27 @@ async def counterparty_report_deep(req: CounterpartyReportRequest, request: Requ
     standard report has, plus wallet age, funding sources,
     OFAC-flagged counterparty links, and rug-history signals —
     all derived from the legs actually read, with coverage
-    stated in the response."""
-    if not is_address(req.pay_to):
-        return JSONResponse({"error": "pay_to must be a 0x EVM address"}, status_code=422)
-    if req.token_address is not None and not is_address(req.token_address):
-        return JSONResponse(
-            {"error": "token_address must be a 0x EVM address"}, status_code=422
-        )
+    stated in the response. Multichain like the standard report:
+    chain=ethereum profiles the wallet's Ethereum-mainnet
+    transfers; chain=solana derives counterparties/funding from
+    Solana balance deltas (flag screening unavailable there —
+    stated in coverage, never read as clean)."""
+    chain, err = _report_chain_or_422(
+        req.chain, req.pay_to.strip(), (req.token_address or "").strip() or None
+    )
+    if err is not None:
+        return err
 
     async def go():
-        client, rpc, scout = _clients()
-        async with client:
-            result = await counterparty_deep_svc.run_counterparty_deep(
-                client,
-                rpc,
-                scout,
-                _index_store,
-                pay_to=req.pay_to.strip(),
-                token_address=(req.token_address or "").strip() or None,
-                chain=(req.chain or "base").strip(),
-                service_url=(req.service_url or "").strip() or None,
-                listing_url=(req.listing_url or "").strip() or None,
-                resource=(req.resource or "").strip() or None,
-            )
+        result = await _run_report_for_chain(
+            chain,
+            deep=True,
+            pay_to=req.pay_to.strip(),
+            token_address=(req.token_address or "").strip() or None,
+            service_url=(req.service_url or "").strip() or None,
+            listing_url=(req.listing_url or "").strip() or None,
+            resource=(req.resource or "").strip() or None,
+        )
         _record_report_purchase(
             request, req.pay_to.strip(), "/v1/counterparty-report/deep"
         )
@@ -2086,13 +2206,14 @@ async def counterparty_report_refresh(req: CounterpartyReportRequest, request: R
     this call's verified payment. Ineligible → 403 and the payment
     does not settle; a payer that cannot be identified (Solana
     rail) → 422. A delivered refresh is itself a report purchase,
-    so the 7-day window slides."""
-    if not is_address(req.pay_to):
-        return JSONResponse({"error": "pay_to must be a 0x EVM address"}, status_code=422)
-    if req.token_address is not None and not is_address(req.token_address):
-        return JSONResponse(
-            {"error": "token_address must be a 0x EVM address"}, status_code=422
-        )
+    so the 7-day window slides. The subject may be on any report
+    chain (chain=ethereum / chain=solana included); eligibility is
+    about the PAYER, who must still be an identifiable EVM wallet."""
+    chain, err = _report_chain_or_422(
+        req.chain, req.pay_to.strip(), (req.token_address or "").strip() or None
+    )
+    if err is not None:
+        return err
     payer = _payer_wallet(request)
     if payer is None:
         return JSONResponse(
@@ -2122,20 +2243,14 @@ async def counterparty_report_refresh(req: CounterpartyReportRequest, request: R
         )
 
     async def go():
-        client, rpc, scout = _clients()
-        async with client:
-            result = await counterparty_svc.run_counterparty(
-                client,
-                rpc,
-                scout,
-                _index_store,
-                pay_to=req.pay_to.strip(),
-                token_address=(req.token_address or "").strip() or None,
-                chain=(req.chain or "base").strip(),
-                service_url=(req.service_url or "").strip() or None,
-                listing_url=(req.listing_url or "").strip() or None,
-                resource=(req.resource or "").strip() or None,
-            )
+        result = await _run_report_for_chain(
+            chain,
+            pay_to=req.pay_to.strip(),
+            token_address=(req.token_address or "").strip() or None,
+            service_url=(req.service_url or "").strip() or None,
+            listing_url=(req.listing_url or "").strip() or None,
+            resource=(req.resource or "").strip() or None,
+        )
         _record_report_purchase(
             request, req.pay_to.strip(), "/v1/counterparty-report/refresh"
         )
@@ -2153,12 +2268,18 @@ async def counterparty_report_refresh(req: CounterpartyReportRequest, request: R
 
 class CounterpartyBatchRequest(BaseModel):
     pay_tos: list[str] = Field(
-        description="Up to 10 seller payTo addresses, 0x… (duplicates are reported once)"
+        description="Up to 10 seller payTo addresses on the batch's chain (0x… on base/ethereum, base58 on solana; duplicates are reported once)"
     )
     token_address: str | None = Field(
         default=None, description="Optional token contract applied to every report's Token Verdict leg"
     )
-    chain: str = Field(default="base", description="Chain for the Token Verdict leg")
+    chain: str = Field(
+        default="base",
+        description=(
+            "Chain every report in the batch reads: base (default) | "
+            "ethereum | solana — one chain per batch call"
+        ),
+    )
     service_url: str | None = Field(
         default=None, description="Optional service endpoint URL applied to every report's LockSmith leg"
     )
@@ -2176,7 +2297,10 @@ async def counterparty_report_batch(req: CounterpartyBatchRequest, request: Requ
     report totally fails is marked failed in its slot and the rest
     still deliver; only a total failure (every wallet) 502s
     unsettled. Toolkit pack ids never fund a batch (the middleware
-    bypass exists only so this handler can refuse them cleanly)."""
+    bypass exists only so this handler can refuse them cleanly).
+    One chain per batch (chain=ethereum / chain=solana included):
+    every pay_tos entry is validated against that chain's address
+    format and every report reads that chain."""
     pack_id = await _request_toolkit_pack_id(request)
     if pack_id:
         return _batch_pack_refusal(pack_id, "/v1/counterparty-report/batch")
@@ -2187,33 +2311,75 @@ async def counterparty_report_batch(req: CounterpartyBatchRequest, request: Requ
         return JSONResponse(
             {"error": "pay_tos accepts at most 10 addresses per batch"}, status_code=422
         )
-    for p in raw:
-        if not is_address(p):
-            return JSONResponse(
-                {"error": f"pay_tos entry {p!r} is not a 0x EVM address"}, status_code=422
-            )
-    if req.token_address is not None and not is_address(req.token_address):
+    chain = counterparty_svc.normalize_chain(req.chain)
+    if chain is None:
         return JSONResponse(
-            {"error": "token_address must be a 0x EVM address"}, status_code=422
+            {
+                "error": "chain must be one of: base, ethereum, solana",
+                "code": "unsupported_chain",
+            },
+            status_code=422,
+        )
+    valid_subject = (
+        is_valid_solana_address if chain == "solana" else is_address
+    )
+    for p in raw:
+        if not valid_subject(p):
+            return JSONResponse(
+                {
+                    "error": (
+                        f"pay_tos entry {p!r} is not a valid address "
+                        f"for chain={chain}"
+                    )
+                },
+                status_code=422,
+            )
+    if req.token_address is not None and not valid_subject(
+        (req.token_address or "").strip()
+    ):
+        return JSONResponse(
+            {"error": f"token_address must be a valid address for chain={chain}"},
+            status_code=422,
         )
     pay_tos = list(dict.fromkeys(raw))
 
     async def go():
-        client, rpc, scout = _clients()
+        if chain == "solana":
+            client = httpx.AsyncClient(
+                timeout=settings.fetch_timeout_s, follow_redirects=True
+            )
+            rpc = scout = None
+        else:
+            client, rpc, scout = (
+                _eth_clients() if chain == "ethereum" else _clients()
+            )
         async with client:
+            sol_rpc = _solana_rpc(client) if chain == "solana" else None
+
             async def _one(pay_to: str) -> dict:
                 try:
-                    report = await counterparty_svc.run_counterparty(
-                        client,
-                        rpc,
-                        scout,
-                        _index_store,
-                        pay_to=pay_to,
-                        token_address=(req.token_address or "").strip() or None,
-                        chain=(req.chain or "base").strip(),
-                        service_url=(req.service_url or "").strip() or None,
-                        listing_url=(req.listing_url or "").strip() or None,
-                    )
+                    if chain == "solana":
+                        report = await counterparty_solana_svc.run_counterparty_solana(
+                            client,
+                            sol_rpc,
+                            _index_store,
+                            pay_to=pay_to,
+                            token_address=(req.token_address or "").strip() or None,
+                            service_url=(req.service_url or "").strip() or None,
+                            listing_url=(req.listing_url or "").strip() or None,
+                        )
+                    else:
+                        report = await counterparty_svc.run_counterparty(
+                            client,
+                            rpc,
+                            scout,
+                            _index_store,
+                            pay_to=pay_to,
+                            token_address=(req.token_address or "").strip() or None,
+                            chain=chain,
+                            service_url=(req.service_url or "").strip() or None,
+                            listing_url=(req.listing_url or "").strip() or None,
+                        )
                     return {"pay_to": pay_to, "status": "ok", "report": report}
                 except Exception as e:  # noqa: BLE001 — one wallet's failure is its slot
                     return {
@@ -2236,6 +2402,8 @@ async def counterparty_report_batch(req: CounterpartyBatchRequest, request: Requ
                 )
         return {
             "batch": True,
+            "chain": chain,
+            "network": counterparty_svc.CHAINS[chain]["network"],
             "price_units": PRICE_UNITS["/v1/counterparty-report/batch"],
             "wallets_requested": len(raw),
             "wallets_reported": len(pay_tos),

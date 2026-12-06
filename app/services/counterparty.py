@@ -45,6 +45,75 @@ from . import reads as reads_svc
 from . import verdict as verdict_svc
 from .indexfeed import IndexStore
 
+# --- multichain extension (Next-20 #3/#4) -------------------------
+# The report routes accept a `chain` selector. "base" is the original
+# behaviour (Base RPC + base.blockscout.com + GoPlus chain_id 8453).
+# "ethereum" reads Ethereum mainnet instead: the handler builds the
+# wallet/deep legs from the Ethereum RPC + eth.blockscout.com clients
+# (see app/config.py) and the sanctions leg screens GoPlus with
+# chain_id 1; the bundled OFAC snapshot is chain-agnostic exact-match
+# (its entries are EVM addresses, valid on both EVM chains).
+# "solana" is a different builder entirely (base58 subjects, Solana
+# JSON-RPC) — see services/counterparty_solana.py; it is listed here
+# so the routes validate one shared vocabulary.
+CHAINS: dict[str, dict] = {
+    "base": {
+        "chain": "base",
+        "label": "Base",
+        "network": "eip155:8453",
+        "chain_id": 8453,
+        "goplus_chain_id": flaglist_svc.BASE_CHAIN_ID,
+        "family": "evm",
+    },
+    "ethereum": {
+        "chain": "ethereum",
+        "label": "Ethereum mainnet",
+        "network": "eip155:1",
+        "chain_id": 1,
+        "goplus_chain_id": flaglist_svc.ETHEREUM_CHAIN_ID,
+        "family": "evm",
+    },
+    "solana": {
+        "chain": "solana",
+        "label": "Solana mainnet",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "chain_id": None,
+        "goplus_chain_id": None,
+        "family": "solana",
+    },
+}
+
+_CHAIN_ALIASES = {
+    "base": "base",
+    "eip155:8453": "base",
+    "8453": "base",
+    "ethereum": "ethereum",
+    "eth": "ethereum",
+    "mainnet": "ethereum",
+    "eip155:1": "ethereum",
+    "1": "ethereum",
+    "solana": "solana",
+    "sol": "solana",
+    "solana:5eykt4usfv8p8njdtrepy1vzqkqzkvdp": "solana",
+}
+
+
+def normalize_chain(raw: str | None) -> str | None:
+    """Canonical chain name for a buyer-supplied selector, or None
+    when the selector names no chain this report covers. Empty /
+    missing means the historical default, Base."""
+    if raw is None:
+        return "base"
+    key = str(raw).strip().lower()
+    if not key:
+        return "base"
+    return _CHAIN_ALIASES.get(key.replace(" ", ""))
+
+
+def chain_info(chain: str) -> dict:
+    return CHAINS[chain]
+
+
 LIMITS = (
     "Legs marked not_requested were not asked for and were not run. "
     "Legs marked failed or unavailable delivered nothing — the rest "
@@ -119,13 +188,22 @@ async def run_counterparty(
     resource: str | None = None,
     secret: str | None = None,
 ) -> dict:
+    chain = normalize_chain(chain) or "base"
+    info = CHAINS[chain]
+    if info["family"] != "evm":
+        raise ValueError(
+            f"chain {chain!r} is not an EVM chain — use the Solana report builder"
+        )
     # --- local legs (no network beyond the wallet leg's chain reads) ---
     # Dual-source screen (Next-20 #5): the bundled OFAC SDN snapshot
     # AND the independent GoPlus address-security dataset, cited per
     # screened address in the leg's `sources` list. The leg is
-    # unavailable only when BOTH sources are.
+    # unavailable only when BOTH sources are. GoPlus is screened with
+    # THIS chain's id (8453 Base / 1 Ethereum mainnet).
     sanctions_raw = verdict_svc.sanctions_check(pay_to)
-    goplus_raw = await flaglist_svc.address_check(client, pay_to)
+    goplus_raw = await flaglist_svc.address_check(
+        client, pay_to, chain_id=info["goplus_chain_id"]
+    )
     sanctions_result = dual_source_screen(sanctions_raw, goplus_raw)
     sanctions_leg = {
         "status": (
@@ -200,8 +278,22 @@ async def run_counterparty(
             )
             + ")"
         )
+    limits = LIMITS
+    if chain != "base":
+        limits = (
+            f"Chain: {info['label']} ({info['network']}). The wallet, "
+            "transfer and screening legs read Ethereum mainnet data "
+            "(Ethereum RPC + eth.blockscout.com; GoPlus screened with "
+            "chain_id 1); the bundled OFAC snapshot is an exact-match "
+            "address list and applies to EVM addresses on any chain. "
+            "The Index leg reads this service's catalog snapshots, "
+            "which track x402 listings network-wide, not only Base. "
+            + LIMITS
+        )
     return {
         "pay_to": pay_to,
+        "chain": chain,
+        "network": info["network"],
         "token_address": token_address,
         "service_url": service_url,
         "listing_url": listing_url,
@@ -217,5 +309,5 @@ async def run_counterparty(
             n for n, leg in legs.items() if leg["status"] == "not_requested"
         ],
         "legs": legs,
-        "limits": LIMITS,
+        "limits": limits,
     }

@@ -59,6 +59,23 @@ BASE_RPC_URL = "https://mainnet.base.org"
 # to "unknown"/omitted when that happens — see app/blockscout.py.
 BLOCKSCOUT_BASE_URL = "https://base.blockscout.com"
 
+# Ethereum mainnet reads for the Counterparty Report's multichain
+# extension (Next-20 #3): a public mainnet JSON-RPC (PublicNode —
+# verified live 2026-12-05; eth.llamarpc.com answered a TLS error from
+# this network) and Blockscout's Ethereum instance. The eth instance
+# runs a newer Blockscout that REJECTS the page_size query parameter
+# (HTTP 422), so its client is built with page_size_param=False — see
+# app/blockscout.py. Both are free/no-key and env-overridable.
+ETH_RPC_URL = "https://ethereum-rpc.publicnode.com"
+ETH_BLOCKSCOUT_BASE_URL = "https://eth.blockscout.com"
+
+# Solana mainnet data reads for the Counterparty Report's Solana
+# extension (Next-20 #4): the public Solana JSON-RPC (free, no key;
+# rate-limited, so the report samples rather than enumerates).
+# Distinct from SOLANA_RPC_URL above, which only feeds blockhash
+# hints on the payment rail; SOLANA_RPC_URL still wins when set.
+SOLANA_DATA_RPC_URL = "https://api.mainnet-beta.solana.com"
+
 CDP_DISCOVERY_RESOURCES_URL = (
     "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources"
 )
@@ -193,6 +210,11 @@ class Settings:
     rpc_url: str
     blockscout_base_url: str
     fetch_timeout_s: float
+    # Multichain Counterparty Report reads (Next-20 #3/#4). Defaults
+    # are the module constants above; env-overridable like rpc_url.
+    eth_rpc_url: str = ETH_RPC_URL
+    eth_blockscout_base_url: str = ETH_BLOCKSCOUT_BASE_URL
+    solana_data_rpc_url: str = SOLANA_DATA_RPC_URL
     github_token: str | None = None
     prices: dict[str, str] = field(default_factory=dict)  # path -> "$x.xx"
     # Coinbase CDP facilitator credentials (optional). Only used when
@@ -273,6 +295,15 @@ def load_settings() -> Settings:
         blockscout_base_url=os.environ.get(
             "BLOCKSCOUT_BASE_URL", BLOCKSCOUT_BASE_URL
         ).strip(),
+        eth_rpc_url=os.environ.get("ETH_RPC_URL", ETH_RPC_URL).strip(),
+        eth_blockscout_base_url=os.environ.get(
+            "ETH_BLOCKSCOUT_BASE_URL", ETH_BLOCKSCOUT_BASE_URL
+        ).strip(),
+        solana_data_rpc_url=(
+            os.environ.get("SOLANA_DATA_RPC_URL", "").strip()
+            or os.environ.get("SOLANA_RPC_URL", "").strip()
+            or SOLANA_DATA_RPC_URL
+        ),
         fetch_timeout_s=float(os.environ.get("STALLROW_FETCH_TIMEOUT_S", "15")),
         github_token=(os.environ.get("GITHUB_TOKEN", "").strip() or None),
         recheck_db_path=recheck_db[0],

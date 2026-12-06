@@ -35,6 +35,7 @@ import httpx
 
 GOPLUS_BASE_URL = "https://api.gopluslabs.io/api/v1"
 BASE_CHAIN_ID = "8453"
+ETHEREUM_CHAIN_ID = "1"
 SOURCE_NAME = "goplus_address_security"
 SOURCE_LABEL = (
     "GoPlus Security address-security dataset (independent of the "
@@ -74,11 +75,11 @@ def _now_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time()))
 
 
-def _unavailable(address: str, reason: str) -> dict:
+def _unavailable(address: str, reason: str, chain_id: str = BASE_CHAIN_ID) -> dict:
     return {
         "source": SOURCE_NAME,
         "source_label": SOURCE_LABEL,
-        "source_url": f"{GOPLUS_BASE_URL}/address_security/{address}?chain_id={BASE_CHAIN_ID}",
+        "source_url": f"{GOPLUS_BASE_URL}/address_security/{address}?chain_id={chain_id}",
         "status": "unavailable",
         "matched": None,
         "flags": [],
@@ -89,10 +90,10 @@ def _unavailable(address: str, reason: str) -> dict:
     }
 
 
-def parse_goplus(address: str, body: dict) -> dict:
+def parse_goplus(address: str, body: dict, chain_id: str = BASE_CHAIN_ID) -> dict:
     """Shape one GoPlus address_security response body into the
     report's second-source record. Pure — unit-tested offline."""
-    out = _unavailable(address, "unparsed")
+    out = _unavailable(address, "unparsed", chain_id)
     out.pop("error")
     if not isinstance(body, dict) or body.get("code") != 1 or not isinstance(
         body.get("result"), dict
@@ -140,14 +141,14 @@ async def address_check(
             url, params={"chain_id": chain_id}, timeout=_TIMEOUT_S
         )
     except Exception as e:  # noqa: BLE001 — an unreachable source is data
-        return _unavailable(address, f"{type(e).__name__}: {e}")
+        return _unavailable(address, f"{type(e).__name__}: {e}", chain_id)
     if resp.status_code != 200:
-        return _unavailable(address, f"goplus returned HTTP {resp.status_code}")
+        return _unavailable(address, f"goplus returned HTTP {resp.status_code}", chain_id)
     try:
         body = resp.json()
     except ValueError:
-        return _unavailable(address, "goplus returned non-JSON")
-    out = parse_goplus(address, body)
+        return _unavailable(address, "goplus returned non-JSON", chain_id)
+    out = parse_goplus(address, body, chain_id)
     if out["status"] != "unavailable":
         _cache[key] = (time.time(), out)
     return out

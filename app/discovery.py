@@ -359,7 +359,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report": {
         "description": (
-            "Counterparty Report — one bundled report on one seller: the payTo's wallet snapshot, an OFAC SDN exact-match screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that are not requested or cannot run are marked as such, with no padding. Use this when an agent is about to rely on a seller with no prior dealings."
+            "Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that cannot run are marked as such. Use this when an agent is about to rely on a seller with no prior dealings."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "due-diligence", "preflight"],
         "input_schema": _obj(
@@ -381,6 +381,8 @@ ROUTES: dict[str, dict] = {
         "output_schema": _obj(
             {
                 "pay_to": _S,
+                "chain": _S,
+                "network": _S,
                 "token_address": _N,
                 "service_url": _N,
                 "listing_url": _N,
@@ -396,6 +398,8 @@ ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "chain": "base",
+            "network": "eip155:8453",
             "token_address": None,
             "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
             "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
@@ -410,7 +414,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/deep": {
         "description": (
-            "Counterparty Report, full tier — everything the standard report has (wallet snapshot, OFAC SDN exact-match screen, Verdict Index history, plus named fleet legs), plus wallet age and funding sources, links to OFAC-flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment."
+            "Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "due-diligence", "deep"],
         "input_schema": _obj(
@@ -431,6 +435,8 @@ ROUTES: dict[str, dict] = {
         "output_schema": _obj(
             {
                 "pay_to": _S,
+                "chain": _S,
+                "network": _S,
                 "token_address": _N,
                 "service_url": _N,
                 "listing_url": _N,
@@ -449,6 +455,8 @@ ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "chain": "base",
+            "network": "eip155:8453",
             "token_address": None,
             "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
             "listing_url": None,
@@ -473,7 +481,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/refresh": {
         "description": (
-            "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment."
+            "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "refresh", "repeat-buyer"],
         "input_schema": _obj(
@@ -493,6 +501,8 @@ ROUTES: dict[str, dict] = {
         "output_schema": _obj(
             {
                 "pay_to": _S,
+                "chain": _S,
+                "network": _S,
                 "token_address": _N,
                 "service_url": _N,
                 "listing_url": _N,
@@ -510,6 +520,8 @@ ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "chain": "base",
+            "network": "eip155:8453",
             "token_address": None,
             "service_url": None,
             "listing_url": None,
@@ -533,7 +545,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/batch": {
         "description": (
-            "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay."
+            "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "batch", "due-diligence"],
         "input_schema": _obj(
@@ -555,6 +567,8 @@ ROUTES: dict[str, dict] = {
         "output_schema": _obj(
             {
                 "batch": _B,
+                "chain": _S,
+                "network": _S,
                 "price_units": _I,
                 "wallets_requested": _I,
                 "wallets_reported": _I,
@@ -567,6 +581,8 @@ ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "batch": True,
+            "chain": "base",
+            "network": "eip155:8453",
             "price_units": 500000,
             "wallets_requested": 2,
             "wallets_reported": 2,

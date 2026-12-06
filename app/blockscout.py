@@ -26,9 +26,26 @@ _UA = {
 
 
 class Blockscout:
-    def __init__(self, client: httpx.AsyncClient, base_url: str):
+    def __init__(
+        self,
+        client: httpx.AsyncClient,
+        base_url: str,
+        *,
+        page_size_param: bool = True,
+    ):
         self._client = client
         self._base = base_url.rstrip("/")
+        # Newer Blockscout deployments (eth.blockscout.com, verified
+        # live 2026-12-05) reject the page_size query parameter on
+        # the v2 list endpoints with HTTP 422; their default page is
+        # 50 items, which covers this client's limits. Instances
+        # built for such a deployment pass page_size_param=False and
+        # the list methods simply omit the parameter (results are
+        # still truncated to `limit` client-side).
+        self._page_size_param = page_size_param
+
+    def _page_params(self, limit: int) -> dict | None:
+        return {"page_size": limit} if self._page_size_param else None
 
     async def _get_json(self, url: str, params: dict | None = None):
         try:
@@ -126,7 +143,7 @@ class Blockscout:
     ) -> list[dict] | None:
         """[{hash, timestamp}] newest-first for desc, oldest-first for asc."""
         body = await self._v2(
-            f"/addresses/{address}/transactions", {"page_size": limit}
+            f"/addresses/{address}/transactions", self._page_params(limit)
         )
         if isinstance(body, dict) and isinstance(body.get("items"), list):
             items = [
@@ -262,7 +279,7 @@ class Blockscout:
     ) -> list[dict] | None:
         """Recent ERC-20 transfers touching the address (either direction)."""
         body = await self._v2(
-            f"/addresses/{address}/token-transfers", {"page_size": limit}
+            f"/addresses/{address}/token-transfers", self._page_params(limit)
         )
         if isinstance(body, dict) and isinstance(body.get("items"), list):
             out = []
@@ -280,7 +297,7 @@ class Blockscout:
                         "timestamp": it.get("timestamp"),
                     }
                 )
-            return out
+            return out[:limit]
         result = await self._legacy(
             "account", "tokentx", address=address, page=1, offset=limit, sort="desc"
         )
