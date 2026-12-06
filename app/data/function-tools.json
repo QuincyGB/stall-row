@@ -3,7 +3,7 @@
   "version": 1,
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "function_tools.py (fleet-checker), from route_registry.json",
-  "registry_generated_at": "2026-12-04T16:22:48Z",
+  "registry_generated_at": "2026-12-06T06:13:39Z",
   "price_cap": {
     "usd": "0.05",
     "amount_units_base": "50000",
@@ -17,7 +17,7 @@
     "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 44,
+  "tool_count": 50,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -78,6 +78,16 @@
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_counterparty_report_refresh",
+      "stall": "stall-row",
+      "path": "/v1/counterparty-report/refresh",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "price_display": "$0.05",
+      "price_usd": "0.05",
+      "amount_units_base": "50000"
     },
     {
       "name": "stall_row_counterparty_watch",
@@ -310,6 +320,16 @@
       "amount_units_base": "5000"
     },
     {
+      "name": "stall_row_recheck_plus",
+      "stall": "stall-row",
+      "path": "/v1/recheck/plus",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
       "name": "stall_row_index_changes",
       "stall": "stall-row",
       "path": "/v1/index/changes",
@@ -440,6 +460,16 @@
       "amount_units_base": "30000"
     },
     {
+      "name": "token_verdict_verdict_watch",
+      "stall": "token-verdict",
+      "path": "/v1/verdict-watch",
+      "method": "POST",
+      "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
       "name": "list_smith_grade",
       "stall": "list-smith",
       "path": "/v1/grade",
@@ -455,6 +485,36 @@
       "path": "/v1/approval-check",
       "method": "POST",
       "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "lock_smith_re_audit",
+      "stall": "lock-smith",
+      "path": "/v1/re-audit",
+      "method": "POST",
+      "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
+      "price_display": "$0.05",
+      "price_usd": "0.05",
+      "amount_units_base": "50000"
+    },
+    {
+      "name": "lock_smith_contract_watch",
+      "stall": "lock-smith",
+      "path": "/v1/contract-watch",
+      "method": "POST",
+      "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "lock_smith_approval_watch",
+      "stall": "lock-smith",
+      "path": "/v1/approval-watch",
+      "method": "POST",
+      "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -569,6 +629,51 @@
               "type": "string"
             },
             "resource": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "pay_to"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_counterparty_report_refresh",
+        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment. Returns: a JSON object with fields: generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, pay_to, refresh, service_url, tier, token_address.",
+        "parameters": {
+          "properties": {
+            "chain": {
+              "type": "string"
+            },
+            "listing_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pay_to": {
+              "type": "string"
+            },
+            "resource": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "service_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "token_address": {
               "type": [
                 "string",
                 "null"
@@ -1164,6 +1269,27 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_recheck_plus",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Recheck Plus \u2014 everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call. Returns: a JSON object with fields: changes, checked_at, current, kind, plus, status, summary, tier, url, watch_id.",
+        "parameters": {
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "watch_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "stall_row_index_changes",
         "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync. Returns: a JSON object with fields: baseline_at, current_at, events, events_returned, generated_at, summary.",
         "parameters": {
@@ -1546,6 +1672,35 @@
     {
       "type": "function",
       "function": {
+        "name": "token_verdict_verdict_watch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed \u2014 score movement, verdict-band change, per-signal changes, signals newly flagged or cleared \u2014 plus the full current verdict. Use this when you already screened a token and want to pay only for change detection on re-checks. Payable in USDC on Base or Solana. Returns: a JSON object with fields: current, delta, note, status, token.",
+        "parameters": {
+          "properties": {
+            "address": {
+              "description": "Token contract address (0x...)",
+              "type": "string"
+            },
+            "chain": {
+              "default": "base",
+              "description": "Chain label: base | ethereum | solana",
+              "enum": [
+                "base",
+                "ethereum",
+                "solana"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "list_smith_grade",
         "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix. Returns: a JSON object with fields: defects, extension_present, fix_available, graded_at, http_status, reachable, resource_url, schema_quality, score, sdk_validation, terms, x402_valid.",
         "parameters": {
@@ -1574,6 +1729,63 @@
           "properties": {
             "wallet_address": {
               "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+              "type": "string"
+            }
+          },
+          "required": [
+            "wallet_address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lock_smith_re_audit",
+        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Re-audit one x402 endpoint and report ONLY what changed since its last audit: verdict change, observed challenge-term changes (price, payTo, network, asset), and per-check status/severity changes across the same eight checks /v1/audit runs. The baseline is the stored snapshot of the prior audit; with no audit on record this call runs the audit, stores the baseline, and says so. Returns: a JSON object with fields: baseline_at, current, delta, delta_version, evidence, next_check, note, ok, service, status, target.",
+        "parameters": {
+          "properties": {
+            "endpoint_url": {
+              "description": "Full URL of the x402 endpoint (paid route) to re-audit, e.g. https://service.example.com/v1/endpoint \u2014 must match the endpoint a prior /v1/audit (or /v1/re-audit) call audited for a delta to exist",
+              "type": "string"
+            }
+          },
+          "required": [
+            "endpoint_url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lock_smith_contract_watch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Watch one Base contract's mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status \u2014 the signals /v1/contract-check reads. First call stores the baseline snapshot and says so; later calls return only the deltas (implementation / admin / beacon / owner / verification changes) against it. Returns: a JSON object with fields: baseline_at, contract, current, delta, evidence, network, next_check, note, ok, service, status, watch_version.",
+        "parameters": {
+          "properties": {
+            "contract_address": {
+              "description": "Base contract address (0x-prefixed, 20 bytes) to watch, e.g. 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "type": "string"
+            }
+          },
+          "required": [
+            "contract_address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lock_smith_approval_watch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Watch one Base wallet's ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a stored baseline. First call stores the baseline and says so; later calls return only NEW or CHANGED approvals since it, plus approvals that no longer appear in the scan. Returns: a JSON object with fields: baseline_at, coverage, current, delta, evidence, network, next_check, note, ok, service, status, wallet, watch_version.",
+        "parameters": {
+          "properties": {
+            "wallet_address": {
+              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
               "type": "string"
             }
           },
@@ -1677,6 +1889,48 @@
             "type": "string"
           },
           "resource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pay_to"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_counterparty_report_refresh",
+      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment. Returns: a JSON object with fields: generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, pay_to, refresh, service_url, tier, token_address.",
+      "input_schema": {
+        "properties": {
+          "chain": {
+            "type": "string"
+          },
+          "listing_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pay_to": {
+            "type": "string"
+          },
+          "resource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token_address": {
             "type": [
               "string",
               "null"
@@ -2200,6 +2454,24 @@
       }
     },
     {
+      "name": "stall_row_recheck_plus",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Recheck Plus \u2014 everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call. Returns: a JSON object with fields: changes, checked_at, current, kind, plus, status, summary, tier, url, watch_id.",
+      "input_schema": {
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "watch_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "stall_row_index_changes",
       "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync. Returns: a JSON object with fields: baseline_at, current_at, events, events_returned, generated_at, summary.",
       "input_schema": {
@@ -2543,6 +2815,32 @@
       }
     },
     {
+      "name": "token_verdict_verdict_watch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed \u2014 score movement, verdict-band change, per-signal changes, signals newly flagged or cleared \u2014 plus the full current verdict. Use this when you already screened a token and want to pay only for change detection on re-checks. Payable in USDC on Base or Solana. Returns: a JSON object with fields: current, delta, note, status, token.",
+      "input_schema": {
+        "properties": {
+          "address": {
+            "description": "Token contract address (0x...)",
+            "type": "string"
+          },
+          "chain": {
+            "default": "base",
+            "description": "Chain label: base | ethereum | solana",
+            "enum": [
+              "base",
+              "ethereum",
+              "solana"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "list_smith_grade",
       "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix. Returns: a JSON object with fields: defects, extension_present, fix_available, graded_at, http_status, reachable, resource_url, schema_quality, score, sdk_validation, terms, x402_valid.",
       "input_schema": {
@@ -2568,6 +2866,54 @@
         "properties": {
           "wallet_address": {
             "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "lock_smith_re_audit",
+      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Re-audit one x402 endpoint and report ONLY what changed since its last audit: verdict change, observed challenge-term changes (price, payTo, network, asset), and per-check status/severity changes across the same eight checks /v1/audit runs. The baseline is the stored snapshot of the prior audit; with no audit on record this call runs the audit, stores the baseline, and says so. Returns: a JSON object with fields: baseline_at, current, delta, delta_version, evidence, next_check, note, ok, service, status, target.",
+      "input_schema": {
+        "properties": {
+          "endpoint_url": {
+            "description": "Full URL of the x402 endpoint (paid route) to re-audit, e.g. https://service.example.com/v1/endpoint \u2014 must match the endpoint a prior /v1/audit (or /v1/re-audit) call audited for a delta to exist",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endpoint_url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "lock_smith_contract_watch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Watch one Base contract's mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status \u2014 the signals /v1/contract-check reads. First call stores the baseline snapshot and says so; later calls return only the deltas (implementation / admin / beacon / owner / verification changes) against it. Returns: a JSON object with fields: baseline_at, contract, current, delta, evidence, network, next_check, note, ok, service, status, watch_version.",
+      "input_schema": {
+        "properties": {
+          "contract_address": {
+            "description": "Base contract address (0x-prefixed, 20 bytes) to watch, e.g. 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "lock_smith_approval_watch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Watch one Base wallet's ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a stored baseline. First call stores the baseline and says so; later calls return only NEW or CHANGED approvals since it, plus approvals that no longer appear in the scan. Returns: a JSON object with fields: baseline_at, coverage, current, delta, evidence, network, next_check, note, ok, service, status, wallet, watch_version.",
+      "input_schema": {
+        "properties": {
+          "wallet_address": {
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
             "type": "string"
           }
         },

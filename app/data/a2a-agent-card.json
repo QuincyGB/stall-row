@@ -70,6 +70,16 @@
       "name": "/v1/counterparty-report/deep"
     },
     {
+      "amount": "50000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "name": "/v1/counterparty-report/refresh"
+    },
+    {
+      "amount": "500000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
+      "name": "/v1/counterparty-report/batch"
+    },
+    {
       "amount": "30000",
       "endpoint": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
       "name": "/v1/counterparty-watch"
@@ -196,6 +206,16 @@
     },
     {
       "amount": "30000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "name": "/v1/recheck/plus"
+    },
+    {
+      "amount": "100000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/alert-pack",
+      "name": "/v1/alert-pack"
+    },
+    {
+      "amount": "30000",
       "endpoint": "https://stall-row-production.up.railway.app/v1/index/changes",
       "name": "/v1/index/changes"
     },
@@ -208,6 +228,11 @@
       "amount": "100000",
       "endpoint": "https://stall-row-production.up.railway.app/v1/orchestrate",
       "name": "/v1/orchestrate"
+    },
+    {
+      "amount": "250000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
+      "name": "/v1/orchestrate/deep"
     },
     {
       "amount": "100000",
@@ -551,6 +576,74 @@
         "deep"
       ],
       "url": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep"
+    },
+    {
+      "description": "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment.",
+      "id": "v1-counterparty-report-refresh",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Refresh",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "50000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.05",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.05"
+      },
+      "tags": [
+        "x402",
+        "security",
+        "verdict",
+        "sellers",
+        "agents",
+        "counterparty",
+        "payto",
+        "refresh",
+        "repeat-buyer"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh"
+    },
+    {
+      "description": "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.",
+      "id": "v1-counterparty-report-batch",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Batch",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "500000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.5",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.5"
+      },
+      "tags": [
+        "x402",
+        "security",
+        "verdict",
+        "sellers",
+        "agents",
+        "counterparty",
+        "payto",
+        "batch",
+        "due-diligence"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch"
     },
     {
       "description": "Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed.",
@@ -1360,6 +1453,72 @@
       "url": "https://stall-row-production.up.railway.app/v1/recheck"
     },
     {
+      "description": "Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call.",
+      "id": "v1-recheck-plus",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Plus",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "monitoring",
+        "x402",
+        "change-detection",
+        "diff",
+        "agents",
+        "funding-trace",
+        "counterparty",
+        "payto"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/recheck/plus"
+    },
+    {
+      "description": "Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert — pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget.",
+      "id": "v1-alert-pack",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Alert Pack",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "100000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.1",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.1"
+      },
+      "tags": [
+        "x402",
+        "monitoring",
+        "alerts",
+        "prepaid",
+        "agents",
+        "index",
+        "counterparty",
+        "watch"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/alert-pack"
+    },
+    {
       "description": "Verdict Index — the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network — every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.",
       "id": "v1-index-changes",
       "inputModes": [
@@ -1460,6 +1619,40 @@
         "bundle-report"
       ],
       "url": "https://stall-row-production.up.railway.app/v1/orchestrate"
+    },
+    {
+      "description": "Orchestrate Deep — the premium combined answer ($0.25): every stall's check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) — composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt.",
+      "id": "v1-orchestrate-deep",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Deep",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "250000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.25",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.25"
+      },
+      "tags": [
+        "bundle",
+        "x402",
+        "verdict",
+        "audit",
+        "agents",
+        "fleet",
+        "counterparty",
+        "deep",
+        "preflight"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/orchestrate/deep"
     },
     {
       "description": "Recheck watch pack — the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id — spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance, and an exhausted pack returns 402 rather than charging per call. Use this when anything checks the same endpoint more than ~3 times a week.",

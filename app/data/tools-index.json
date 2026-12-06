@@ -1,6 +1,6 @@
 {
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-11-30T14:26:42Z",
+  "generated_at": "2026-12-06T06:20:02Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/tools",
@@ -65,6 +65,10 @@
         {
           "label": "Sandbox twins (free): `GET https://stall-row-production.up.railway.app/sandbox` lists a free sandbox twin of every priced route on this stall \u2014 POST to https://stall-row-production.up.railway.app/sandbox plus the priced route's path (same request schema and validation, no payment leg, deterministic fixture delivery marked sandbox=true, never a real delivery); edge-case scenarios normal / rotated_payto / drifted_schema / flagged_wallet via the X-Sandbox-Scenario header",
           "url": "https://stall-row-production.up.railway.app/sandbox`"
+        },
+        {
+          "label": "POST https://stall-row-production.up.railway.app/v1/alert-pack/balance \u2014 free Alert Pack balance + full generated-alert history (pack id required); POST https://stall-row-production.up.railway.app/v1/alert-pack/run \u2014 free single evaluation of one pack against the newest snapshot pair",
+          "url": "https://stall-row-production.up.railway.app/v1/alert-pack/balance"
         },
         {
           "label": "POST https://stall-row-production.up.railway.app/v1/recheck/pack-balance \u2014 free pack balance (pack id required)",
@@ -158,7 +162,7 @@
           ],
           "title": "Verdict Row Fleet \u2014 Hosted MCP (streamable HTTP)",
           "tool_source": "Item 4 function-calling pack (function-tools.json): every fleet route priced <= $0.05, generated from the canonical route registry",
-          "tools": 25,
+          "tools": 44,
           "transport": "streamable-http",
           "url": "https://stall-row-production.up.railway.app/mcp"
         },
@@ -171,7 +175,7 @@
       "name": "stall-row",
       "network": "eip155:8453",
       "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-      "priced_route_count": 51,
+      "priced_route_count": 56,
       "priced_routes": [
         {
           "accepts": [
@@ -306,6 +310,36 @@
           "method": "POST",
           "price_display": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.05",
+              "amount_units": "50000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment.",
+          "method": "POST",
+          "price_display": "$0.05",
+          "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.5",
+              "amount_units": "500000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Batch Counterparty Report \u2014 one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.",
+          "method": "POST",
+          "price_display": "$0.5",
+          "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch"
         },
         {
           "accepts": [
@@ -692,6 +726,36 @@
               "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
+          "description": "Recheck Plus \u2014 everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.1",
+              "amount_units": "100000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Alert Pack \u2014 pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert \u2014 pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget.",
+          "method": "POST",
+          "price_display": "$0.1",
+          "resource": "https://stall-row-production.up.railway.app/v1/alert-pack"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
           "description": "Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.",
           "method": "POST",
           "price_display": "$0.03",
@@ -726,6 +790,21 @@
           "method": "POST",
           "price_display": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/orchestrate"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.25",
+              "amount_units": "250000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Orchestrate Deep \u2014 the premium combined answer ($0.25): every stall's check on one target \u2014 Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) \u2014 composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt.",
+          "method": "POST",
+          "price_display": "$0.25",
+          "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep"
         },
         {
           "accepts": [
@@ -1129,7 +1208,7 @@
       "name": "token-verdict",
       "network": "eip155:8453",
       "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-      "priced_route_count": 4,
+      "priced_route_count": 5,
       "priced_routes": [
         {
           "accepts": [
@@ -1218,6 +1297,28 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            },
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+              "pay_to": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+            }
+          ],
+          "description": "Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed \u2014 score movement, verdict-band change, per-signal changes, signals newly flagged or cleared \u2014 plus the full current verdict. Use this when you already screened a token and want to pay only for change detection on re-checks. Payable in USDC on Base or Solana.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch"
         }
       ],
       "quickstart": {
@@ -1344,7 +1445,7 @@
     },
     {
       "base_url": "https://lock-smith-production.up.railway.app",
-      "description": "LockSmith sells read-only checking for the agent economy \u2014 automated security checks, not a penetration test. POST /v1/audit ($0.10) runs eight non-destructive, unpaid probes against one x402 endpoint. POST /v1/approval-check ($0.03) reads one Base wallet's risky ERC-20 approvals over a stated recent block window. POST /v1/contract-check ($0.10) reports one Base contract's proxy, ownership, source-verification and age signals, stating what was actually read.",
+      "description": "LockSmith sells read-only checking for the agent economy \u2014 automated security checks, not a penetration test. POST /v1/audit ($0.10) runs eight non-destructive, unpaid probes against one x402 endpoint. POST /v1/approval-check ($0.03) reads one Base wallet's risky ERC-20 approvals. POST /v1/contract-check ($0.10) reports a Base contract's proxy/ownership signals. Repeat-buyer deltas: /v1/re-audit ($0.05), /v1/contract-watch ($0.03), /v1/approval-watch ($0.03) \u2014 baseline first, then only changes.",
       "free_surfaces": [
         {
           "label": "GET https://lock-smith-production.up.railway.app/quote \u2014 free (Free price quote for the paid endpoints)",
@@ -1389,7 +1490,7 @@
       "name": "lock-smith",
       "network": "eip155:8453",
       "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-      "priced_route_count": 3,
+      "priced_route_count": 6,
       "priced_routes": [
         {
           "accepts": [
@@ -1435,6 +1536,51 @@
           "method": "POST",
           "price_display": "$0.10",
           "resource": "https://lock-smith-production.up.railway.app/v1/contract-check"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.05",
+              "amount_units": "50000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Re-audit one x402 endpoint and report ONLY what changed since its last audit: verdict change, observed challenge-term changes (price, payTo, network, asset), and per-check status/severity changes across the same eight checks /v1/audit runs. The baseline is the stored snapshot of the prior audit; with no audit on record this call runs the audit, stores the baseline, and says so.",
+          "method": "POST",
+          "price_display": "$0.05",
+          "resource": "https://lock-smith-production.up.railway.app/v1/re-audit"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Watch one Base contract's mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status \u2014 the signals /v1/contract-check reads. First call stores the baseline snapshot and says so; later calls return only the deltas (implementation / admin / beacon / owner / verification changes) against it.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+            }
+          ],
+          "description": "Watch one Base wallet's ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a stored baseline. First call stores the baseline and says so; later calls return only NEW or CHANGED approvals since it, plus approvals that no longer appear in the scan.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch"
         }
       ],
       "quickstart": {
@@ -1459,7 +1605,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 61,
+    "priced_routes": 70,
     "stalls": 5
   }
 }
