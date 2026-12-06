@@ -3,7 +3,7 @@
   "version": 1,
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "function_tools.py (fleet-checker), from route_registry.json",
-  "registry_generated_at": "2026-11-04T08:20:11Z",
+  "registry_generated_at": "2026-12-04T16:22:48Z",
   "price_cap": {
     "usd": "0.05",
     "amount_units_base": "50000",
@@ -14,10 +14,10 @@
     "scheme": "exact",
     "network": "eip155:8453",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 25,
+  "tool_count": 44,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -80,6 +80,46 @@
       "amount_units_base": "5000"
     },
     {
+      "name": "stall_row_counterparty_watch",
+      "stall": "stall-row",
+      "path": "/v1/counterparty-watch",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_sanctions_check",
+      "stall": "stall-row",
+      "path": "/v1/sanctions-check",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_wallet_ping",
+      "stall": "stall-row",
+      "path": "/v1/wallet-ping",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
+      "price_display": "$0.001",
+      "price_usd": "0.001",
+      "amount_units_base": "1000"
+    },
+    {
+      "name": "stall_row_liquidity_check",
+      "stall": "stall-row",
+      "path": "/v1/liquidity-check",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
       "name": "stall_row_grade_my_stall",
       "stall": "stall-row",
       "path": "/v1/grade-my-stall",
@@ -125,9 +165,9 @@
       "path": "/v1/tube-search",
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
-      "price_display": "$0.01",
-      "price_usd": "0.01",
-      "amount_units_base": "10000"
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
     },
     {
       "name": "stall_row_page_to_markdown",
@@ -135,9 +175,79 @@
       "path": "/v1/page-to-markdown",
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_video_details",
+      "stall": "stall-row",
+      "path": "/v1/video-details",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/video-details",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_video_transcript",
+      "stall": "stall-row",
+      "path": "/v1/video-transcript",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_page_metadata",
+      "stall": "stall-row",
+      "path": "/v1/page-metadata",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_feed_digest",
+      "stall": "stall-row",
+      "path": "/v1/feed-digest",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
+    },
+    {
+      "name": "stall_row_url_unshorten",
+      "stall": "stall-row",
+      "path": "/v1/url-unshorten",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
+      "name": "stall_row_tube_search_batch",
+      "stall": "stall-row",
+      "path": "/v1/tube-search/batch",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_page_to_markdown_batch",
+      "stall": "stall-row",
+      "path": "/v1/page-to-markdown/batch",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "stall_row_repo_vitals",
@@ -150,14 +260,34 @@
       "amount_units_base": "5000"
     },
     {
+      "name": "stall_row_repo_readme",
+      "stall": "stall-row",
+      "path": "/v1/repo-readme",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
+    },
+    {
       "name": "stall_row_price_check",
       "stall": "stall-row",
       "path": "/v1/price-check",
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/price-check",
-      "price_display": "$0.05",
-      "price_usd": "0.05",
-      "amount_units_base": "50000"
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_card_smith",
+      "stall": "stall-row",
+      "path": "/v1/card-smith",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "stall_row_job_scout",
@@ -165,9 +295,9 @@
       "path": "/v1/job-scout",
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
-      "price_display": "$0.05",
-      "price_usd": "0.05",
-      "amount_units_base": "50000"
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "stall_row_recheck",
@@ -180,6 +310,16 @@
       "amount_units_base": "5000"
     },
     {
+      "name": "stall_row_index_changes",
+      "stall": "stall-row",
+      "path": "/v1/index/changes",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
       "name": "stall_row_index_history",
       "stall": "stall-row",
       "path": "/v1/index/history",
@@ -188,6 +328,16 @@
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
+    },
+    {
+      "name": "stall_row_fleet_check",
+      "stall": "stall-row",
+      "path": "/v1/fleet-check",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "stall_row_sign_read",
@@ -225,9 +375,9 @@
       "path": "/v1/physical",
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/physical",
-      "price_display": "$0.05",
-      "price_usd": "0.05",
-      "amount_units_base": "50000"
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "stall_row_payto_pin_verify",
@@ -240,14 +390,24 @@
       "amount_units_base": "10000"
     },
     {
+      "name": "stall_row_ledger_dataset",
+      "stall": "stall-row",
+      "path": "/v1/ledger-dataset",
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
       "name": "route_verdict_check",
       "stall": "route-verdict",
       "path": "/v1/check",
       "method": "POST",
       "resource": "https://route-verdict-production.up.railway.app/v1/check",
-      "price_display": "$0.05",
-      "price_usd": "0.05",
-      "amount_units_base": "50000"
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     },
     {
       "name": "token_verdict_verdict",
@@ -265,9 +425,39 @@
       "path": "/v1/pre-trade",
       "method": "POST",
       "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
-      "price_display": "$0.05",
-      "price_usd": "0.05",
-      "amount_units_base": "50000"
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "token_verdict_second_opinion",
+      "stall": "token-verdict",
+      "path": "/v1/second-opinion",
+      "method": "POST",
+      "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "list_smith_grade",
+      "stall": "list-smith",
+      "path": "/v1/grade",
+      "method": "POST",
+      "resource": "https://list-smith-production.up.railway.app/v1/grade",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "lock_smith_approval_check",
+      "stall": "lock-smith",
+      "path": "/v1/approval-check",
+      "method": "POST",
+      "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
     }
   ],
   "openai": [
@@ -275,7 +465,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_wallet_snapshot",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown, never invented. Returns: a JSON object with fields: address, eth_balance, eth_balance_source, eth_balance_wei, first_activity, is_contract, last_activity, note, outgoing_tx_count_nonce, sources, token_balances.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values. Returns: a JSON object with fields: address, eth_balance, eth_balance_source, eth_balance_wei, first_activity, is_contract, last_activity, note, outgoing_tx_count_nonce, sources, token_balances.",
         "parameters": {
           "properties": {
             "address": {
@@ -341,7 +531,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_wallet_verdict",
-        "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent must decide whether a wallet is safe to pay or take instructions from. Returns: a JSON object with fields: address, first_activity, limits, outgoing_tx_count_nonce, poisoning, reasons, sanctions, score, verdict, wallet_age_days.",
+        "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from. Returns: a JSON object with fields: address, first_activity, limits, outgoing_tx_count_nonce, poisoning, reasons, sanctions, score, verdict, wallet_age_days.",
         "parameters": {
           "properties": {
             "address": {
@@ -359,7 +549,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_pre_trade_guard",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo it has never paid before. Returns: a JSON object with fields: amount, index, limits, network, not_checked, pay_to, reasons, resource, risk_score, sanctions, unknown_legs, verdict, wallet.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo with no prior payment history. Returns: a JSON object with fields: amount, index, limits, network, not_checked, pay_to, reasons, resource, risk_score, sanctions, unknown_legs, verdict, wallet.",
         "parameters": {
           "properties": {
             "amount": {
@@ -395,8 +585,86 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_counterparty_watch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Counterparty Watch \u2014 one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Returns: a JSON object with fields: address, delta, note, profile, status.",
+        "parameters": {
+          "properties": {
+            "address": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_sanctions_check",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Returns: a JSON object with fields: address, detail, matched, screen, snapshot_date, snapshot_entries, snapshot_source, status.",
+        "parameters": {
+          "properties": {
+            "address": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_wallet_ping",
+        "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Wallet Ping \u2014 the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
+        "parameters": {
+          "properties": {
+            "address": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_liquidity_check",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Returns: a JSON object with fields: best_pair, chain, estimated_slippage_pct, limits, liquidity_usd, pairs, pairs_found, price_usd, source, status, token_address, trade_size_usd.",
+        "parameters": {
+          "properties": {
+            "token_address": {
+              "type": "string"
+            },
+            "trade_size_usd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "token_address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "stall_row_grade_my_stall",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, the origin's x402scan ownership declaration, and payTo consistency across sources. Checks that cannot be performed report unverified, never a guess. Use this when you run a stall and want to know how buyers' tools see it. Returns: a JSON object with fields: checks, limits, overall, pay_to_supplied, resource, summary.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it. Returns: a JSON object with fields: checks, limits, overall, pay_to_supplied, resource, summary.",
         "parameters": {
           "properties": {
             "pay_to": {
@@ -420,7 +688,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_receipt_verify",
-        "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Receipt Verifier \u2014 a Base transaction hash in, a normalized verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone never proves which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only. Returns: a JSON object with fields: amount_units, amount_usd, asset, asset_symbol, block_number, chain, confirmations, fleet_route_candidates, limits, network, pay_to, payer, receipt_status, settled, tx_hash, tx_sender, usdc_transfers.",
+        "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only. Returns: a JSON object with fields: amount_units, amount_usd, asset, asset_symbol, block_number, chain, confirmations, fleet_route_candidates, limits, network, pay_to, payer, receipt_status, settled, tx_hash, tx_sender, usdc_transfers.",
         "parameters": {
           "properties": {
             "tx_hash": {
@@ -438,7 +706,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_flagged_paytos",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated, never silent. Use this when a router or guard wants the fleet's current avoid-list in one cheap call. Returns: a JSON object with fields: baseline_at, counts, current_at, entries, generated_at, index_note, limits, truncation.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call. Returns: a JSON object with fields: baseline_at, counts, current_at, entries, generated_at, index_note, limits, truncation.",
         "parameters": {
           "properties": {},
           "required": [],
@@ -450,7 +718,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_agent_card_verify",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Agent-Card Verifier \u2014 an ERC-8004 agent id (resolved on Base via the registry) or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked, never a guess; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do. Returns: a JSON object with fields: agent_id, card_name, card_url, checks, limits, overall, source, summary.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Agent-Card Verifier \u2014 an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do. Returns: a JSON object with fields: agent_id, card_name, card_url, checks, limits, overall, source, summary.",
         "parameters": {
           "properties": {
             "agent_id": {
@@ -475,16 +743,53 @@
       "type": "function",
       "function": {
         "name": "stall_row_tube_search",
-        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). YouTube search results as clean JSON: title, video id, URL, channel, duration, and views for each result, scraped from the public results page with no API key. Use this when an agent needs to find a video mid-task and cannot drive a browser or hold a Google API key. Returns: a JSON object with fields: count, query, results.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). YouTube search results as clean JSON: title, video id, URL, channel, duration, views, publish age, and thumbnail for each result, scraped from the public results page with no API key. Optional duration, upload-recency, and channel filters; max_results up to 50 digs past page one. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to find a video mid-task without a browser or a Google API key. Returns: a JSON object with fields: count, query, results.",
         "parameters": {
           "properties": {
+            "channel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "max_results": {
-              "maximum": 20,
+              "maximum": 50,
               "minimum": 1,
               "type": "integer"
             },
+            "pack_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "query": {
               "type": "string"
+            },
+            "uploaded_within": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "required": [
@@ -498,7 +803,85 @@
       "type": "function",
       "function": {
         "name": "stall_row_page_to_markdown",
-        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side. Private and loopback targets are refused. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Returns: a JSON object with fields: final_url, markdown, title, url, word_count.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and loopback targets are refused. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Returns: a JSON object with fields: fallback, final_url, markdown, title, url, word_count.",
+        "parameters": {
+          "properties": {
+            "pack_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_video_details",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Full details for one YouTube video in one call: title, channel, duration, view count, description, keywords, thumbnail, and caption-track availability (which languages have captions), read from the video's own player data with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent found a video with /v1/tube-search and needs the full record before using it. Returns: a JSON object with fields: captions, captions_available, channel, channel_id, description, duration, duration_seconds, is_live, keywords, published, thumbnail, title, url, video_id, views.",
+        "parameters": {
+          "properties": {
+            "pack_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "video": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "video"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_video_transcript",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says \u2014 to summarize, quote, or index it \u2014 not just that it exists. Returns: a JSON object with fields: char_count, kind, language, language_code, segment_count, segments, title, transcript, truncated, url, video_id.",
+        "parameters": {
+          "properties": {
+            "lang": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pack_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "video": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "video"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_page_metadata",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching. Returns: a JSON object with fields: canonical, description, favicon, final_url, headings, lang, og, title, twitter, url, word_count.",
         "parameters": {
           "properties": {
             "url": {
@@ -507,6 +890,135 @@
           },
           "required": [
             "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_feed_digest",
+        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). One RSS or Atom feed digested in one call: the feed's title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a ready-to-read Markdown digest of the same items. Pays per call or with one Toolkit Pack credit. Use this when an agent monitors a feed inside a workflow and wants the items, not a parser project. Returns: a JSON object with fields: count, feed_description, feed_link, feed_title, final_url, items, markdown, url.",
+        "parameters": {
+          "properties": {
+            "max_items": {
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "pack_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_url_unshorten",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). The full redirect chain of one URL, walked server-side: every hop's URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery \u2014 a final 404 still resolves honestly. Use this when an agent needs to know where a short or wrapped link really goes before trusting or fetching it. Returns: a JSON object with fields: content_type, final_status, final_url, hops, redirects, url.",
+        "parameters": {
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_tube_search_batch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search. Returns: a JSON object with fields: count, results, succeeded.",
+        "parameters": {
+          "properties": {
+            "channel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "max_results": {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "queries": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "type": "array"
+            },
+            "uploaded_within": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "queries"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_page_to_markdown_batch",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the batch only fails when every URL does. Pack credits are not accepted on batch routes. Use this when an agent reads pages in bulk instead of paying settlement overhead on every fetch. Returns: a JSON object with fields: count, results, succeeded.",
+        "parameters": {
+          "properties": {
+            "urls": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "urls"
           ],
           "type": "object"
         }
@@ -533,8 +1045,26 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_repo_readme",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). One GitHub repository's README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes 'owner/name' or a github.com URL. Use this when Repo Vitals scored a repo and the agent needs to read what the project says it does, not just how it scores. Returns: a JSON object with fields: bytes, chars, html_url, markdown, path, repo, truncated.",
+        "parameters": {
+          "properties": {
+            "repo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "stall_row_price_check",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price. Returns: a JSON object with fields: catalog_status, comparables, keywords, matches_found, price_distribution, rationale, recommended_price_usd.",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price. Returns: a JSON object with fields: catalog_status, comparables, keywords, matches_found, price_distribution, rationale, recommended_price_usd.",
         "parameters": {
           "properties": {
             "description": {
@@ -554,8 +1084,42 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_card_smith",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card and itemizes its defects. Use this when you are registering an agent and want the card right the first time. Returns: a JSON object with fields: card, mode, validation.",
+        "parameters": {
+          "properties": {
+            "card": {
+              "type": "object"
+            },
+            "description": {
+              "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "generate",
+                "grade"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "skills": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "stall_row_job_scout",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work. Returns: a JSON object with fields: count, data_stale, jobs, note, snapshot_age_hours, snapshot_fetched_at, snapshot_source.",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work. Returns: a JSON object with fields: count, data_stale, jobs, note, snapshot_age_hours, snapshot_fetched_at, snapshot_source.",
         "parameters": {
           "properties": {
             "capabilities": {
@@ -577,7 +1141,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_recheck",
-        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent must know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? Buy the pack instead \u2014 POST /v1/recheck/pack is $1 for 250 checks (90 days) and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Returns: a JSON object with fields: changes, checked_at, current, kind, status, summary, url, watch_id.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? A pack option exists \u2014 POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Returns: a JSON object with fields: changes, checked_at, current, kind, status, summary, url, watch_id.",
         "parameters": {
           "properties": {
             "pack_id": {
@@ -600,8 +1164,36 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_index_changes",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync. Returns: a JSON object with fields: baseline_at, current_at, events, events_returned, generated_at, summary.",
+        "parameters": {
+          "properties": {
+            "limit": {
+              "type": "integer"
+            },
+            "network": {
+              "type": "string"
+            },
+            "pay_to": {
+              "type": "string"
+            },
+            "resource_contains": {
+              "type": "string"
+            },
+            "service_name": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "stall_row_index_history",
-        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots, not just the newest two: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held \u2014 depth is never invented. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Returns: a JSON object with fields: catalogue, earliest_snapshot_at, events, events_returned, events_total, generated_at, latest_snapshot_at, snapshots_held, worked_example_note.",
+        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Returns: a JSON object with fields: catalogue, earliest_snapshot_at, events, events_returned, events_total, generated_at, latest_snapshot_at, snapshots_held, worked_example_note.",
         "parameters": {
           "properties": {
             "catalogue": {
@@ -627,6 +1219,31 @@
             },
             "service_name": {
               "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_fleet_check",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Fleet Check \u2014 one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table \u2014 alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only \u2014 this route sends no payment to any route it checks. Use this when you run more than one x402 stall and want one honest answer about all of them. Returns: a JSON object with fields: checked_at, limits, origins, resources, summary.",
+        "parameters": {
+          "properties": {
+            "origins": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "resources": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
           "required": [],
@@ -680,7 +1297,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_score_book",
-        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Score Book \u2014 an x402 target's track record from our records: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, never live; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign. Returns: a JSON object with fields: computed_at, found, limits, target.",
+        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Score Book \u2014 an x402 target's track record: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign. Returns: a JSON object with fields: computed_at, found, limits, target.",
         "parameters": {
           "properties": {
             "origin": {
@@ -729,7 +1346,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_physical",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.05 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it. Returns: a JSON object with fields: book, guard, limits, recheck, sign, summary, url, verdict.",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it. Returns: a JSON object with fields: book, guard, limits, recheck, sign, summary, url, verdict.",
         "parameters": {
           "properties": {
             "url": {
@@ -753,7 +1370,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_payto_pin_verify",
-        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when a payTo swap must be caught before you pay the route again. Returns: a JSON object with fields: alert_queued, commitment, commitment_verified, current_payto_set, evidence, limits, observed_at, pin_created, pin_id, pinned_payto_set, status, url.",
+        "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters. Returns: a JSON object with fields: alert_queued, commitment, commitment_verified, current_payto_set, evidence, limits, observed_at, pin_created, pin_id, pinned_payto_set, status, url.",
         "parameters": {
           "properties": {
             "pin_id": {
@@ -789,8 +1406,20 @@
     {
       "type": "function",
       "function": {
+        "name": "stall_row_ledger_dataset",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Ledger Dataset (summary) \u2014 per-origin rollup of the fleet's x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open defects and recoveries by class, last-seen times, provenance. Observation data only \u2014 no operator contacts. Use this when you want the town-wide state of the x402 catalogue before buying the full per-route pull. Returns: a JSON object with fields: origins, provenance, tier, totals.",
+        "parameters": {
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "route_verdict_check",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Trust & liveness check for one x402 resource URL: live 402 probe (never pays the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it. Returns: a JSON object with fields: catalog, checked_at, diff, liveness, reasons, resource_url, schema_quality, score, terms, verdict.",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Trust & liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it. Returns: a JSON object with fields: catalog, checked_at, diff, liveness, reasons, resource_url, schema_quality, score, terms, verdict.",
         "parameters": {
           "properties": {
             "resource_url": {
@@ -809,7 +1438,7 @@
       "type": "function",
       "function": {
         "name": "token_verdict_verdict",
-        "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it. Returns: a JSON object with fields: market, score, signals, take, token, verdict.",
+        "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it. Returns: a JSON object with fields: evidence, market, next_check, score, signals, take, token, verdict.",
         "parameters": {
           "properties": {
             "address": {
@@ -838,7 +1467,7 @@
       "type": "function",
       "function": {
         "name": "token_verdict_pre_trade",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana. Returns: a JSON object with fields: abort_reasons, degraded, legs, mode, not_checked, score, spender, token, verdict, wallet, worst_leg.",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana. Returns: a JSON object with fields: abort_reasons, degraded, legs, mode, not_checked, score, spender, token, verdict, wallet, worst_leg.",
         "parameters": {
           "properties": {
             "chain": {
@@ -884,12 +1513,82 @@
           "type": "object"
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "token_verdict_second_opinion",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Second opinion on one token: the standard verdict plus a consensus block of independent in-house signals (liquidity exit-depth, trader flow, and a Base contract-risk read), each with its own BUY / CAUTION / AVOID call and an agreement summary. Use this when a token screen is borderline and you want a cross-check before trading. Payable in USDC on Base or Solana. Returns: a JSON object with fields: consensus, evidence, market, next_check, score, signals, take, token, verdict.",
+        "parameters": {
+          "properties": {
+            "address": {
+              "description": "Token contract address (0x...)",
+              "type": "string"
+            },
+            "chain": {
+              "default": "base",
+              "description": "Chain label: base | ethereum | solana",
+              "enum": [
+                "base",
+                "ethereum",
+                "solana"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "address"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_smith_grade",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix. Returns: a JSON object with fields: defects, extension_present, fix_available, graded_at, http_status, reachable, resource_url, schema_quality, score, sdk_validation, terms, x402_valid.",
+        "parameters": {
+          "properties": {
+            "resource_url": {
+              "description": "Full URL of the x402 resource to grade, e.g. https://service.example.com/v1/endpoint",
+              "type": "string"
+            },
+            "sample_output": {
+              "description": "Optional: one real response body from the endpoint. When supplied, the grade also checks it against the endpoint's published output schema."
+            }
+          },
+          "required": [
+            "resource_url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lock_smith_approval_check",
+        "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response. Returns: a JSON object with fields: approvals, check_version, counts, coverage, evidence, network, next_check, ok, service, summary, verdict, wallet.",
+        "parameters": {
+          "properties": {
+            "wallet_address": {
+              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+              "type": "string"
+            }
+          },
+          "required": [
+            "wallet_address"
+          ],
+          "type": "object"
+        }
+      }
     }
   ],
   "anthropic": [
     {
       "name": "stall_row_wallet_snapshot",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown, never invented. Returns: a JSON object with fields: address, eth_balance, eth_balance_source, eth_balance_wei, first_activity, is_contract, last_activity, note, outgoing_tx_count_nonce, sources, token_balances.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values. Returns: a JSON object with fields: address, eth_balance, eth_balance_source, eth_balance_wei, first_activity, is_contract, last_activity, note, outgoing_tx_count_nonce, sources, token_balances.",
       "input_schema": {
         "properties": {
           "address": {
@@ -943,7 +1642,7 @@
     },
     {
       "name": "stall_row_wallet_verdict",
-      "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent must decide whether a wallet is safe to pay or take instructions from. Returns: a JSON object with fields: address, first_activity, limits, outgoing_tx_count_nonce, poisoning, reasons, sanctions, score, verdict, wallet_age_days.",
+      "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from. Returns: a JSON object with fields: address, first_activity, limits, outgoing_tx_count_nonce, poisoning, reasons, sanctions, score, verdict, wallet_age_days.",
       "input_schema": {
         "properties": {
           "address": {
@@ -958,7 +1657,7 @@
     },
     {
       "name": "stall_row_pre_trade_guard",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo it has never paid before. Returns: a JSON object with fields: amount, index, limits, network, not_checked, pay_to, reasons, resource, risk_score, sanctions, unknown_legs, verdict, wallet.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo with no prior payment history. Returns: a JSON object with fields: amount, index, limits, network, not_checked, pay_to, reasons, resource, risk_score, sanctions, unknown_legs, verdict, wallet.",
       "input_schema": {
         "properties": {
           "amount": {
@@ -991,8 +1690,74 @@
       }
     },
     {
+      "name": "stall_row_counterparty_watch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Counterparty Watch \u2014 one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Returns: a JSON object with fields: address, delta, note, profile, status.",
+      "input_schema": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_sanctions_check",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Returns: a JSON object with fields: address, detail, matched, screen, snapshot_date, snapshot_entries, snapshot_source, status.",
+      "input_schema": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_wallet_ping",
+      "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Wallet Ping \u2014 the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
+      "input_schema": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_liquidity_check",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Returns: a JSON object with fields: best_pair, chain, estimated_slippage_pct, limits, liquidity_usd, pairs, pairs_found, price_usd, source, status, token_address, trade_size_usd.",
+      "input_schema": {
+        "properties": {
+          "token_address": {
+            "type": "string"
+          },
+          "trade_size_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "token_address"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "stall_row_grade_my_stall",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, the origin's x402scan ownership declaration, and payTo consistency across sources. Checks that cannot be performed report unverified, never a guess. Use this when you run a stall and want to know how buyers' tools see it. Returns: a JSON object with fields: checks, limits, overall, pay_to_supplied, resource, summary.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it. Returns: a JSON object with fields: checks, limits, overall, pay_to_supplied, resource, summary.",
       "input_schema": {
         "properties": {
           "pay_to": {
@@ -1013,7 +1778,7 @@
     },
     {
       "name": "stall_row_receipt_verify",
-      "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Receipt Verifier \u2014 a Base transaction hash in, a normalized verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone never proves which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only. Returns: a JSON object with fields: amount_units, amount_usd, asset, asset_symbol, block_number, chain, confirmations, fleet_route_candidates, limits, network, pay_to, payer, receipt_status, settled, tx_hash, tx_sender, usdc_transfers.",
+      "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only. Returns: a JSON object with fields: amount_units, amount_usd, asset, asset_symbol, block_number, chain, confirmations, fleet_route_candidates, limits, network, pay_to, payer, receipt_status, settled, tx_hash, tx_sender, usdc_transfers.",
       "input_schema": {
         "properties": {
           "tx_hash": {
@@ -1028,7 +1793,7 @@
     },
     {
       "name": "stall_row_flagged_paytos",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated, never silent. Use this when a router or guard wants the fleet's current avoid-list in one cheap call. Returns: a JSON object with fields: baseline_at, counts, current_at, entries, generated_at, index_note, limits, truncation.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call. Returns: a JSON object with fields: baseline_at, counts, current_at, entries, generated_at, index_note, limits, truncation.",
       "input_schema": {
         "properties": {},
         "required": [],
@@ -1037,7 +1802,7 @@
     },
     {
       "name": "stall_row_agent_card_verify",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Agent-Card Verifier \u2014 an ERC-8004 agent id (resolved on Base via the registry) or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked, never a guess; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do. Returns: a JSON object with fields: agent_id, card_name, card_url, checks, limits, overall, source, summary.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Agent-Card Verifier \u2014 an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do. Returns: a JSON object with fields: agent_id, card_name, card_url, checks, limits, overall, source, summary.",
       "input_schema": {
         "properties": {
           "agent_id": {
@@ -1059,16 +1824,53 @@
     },
     {
       "name": "stall_row_tube_search",
-      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). YouTube search results as clean JSON: title, video id, URL, channel, duration, and views for each result, scraped from the public results page with no API key. Use this when an agent needs to find a video mid-task and cannot drive a browser or hold a Google API key. Returns: a JSON object with fields: count, query, results.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). YouTube search results as clean JSON: title, video id, URL, channel, duration, views, publish age, and thumbnail for each result, scraped from the public results page with no API key. Optional duration, upload-recency, and channel filters; max_results up to 50 digs past page one. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to find a video mid-task without a browser or a Google API key. Returns: a JSON object with fields: count, query, results.",
       "input_schema": {
         "properties": {
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "enum": [
+              "short",
+              "medium",
+              "long",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "max_results": {
-            "maximum": 20,
+            "maximum": 50,
             "minimum": 1,
             "type": "integer"
           },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "query": {
             "type": "string"
+          },
+          "uploaded_within": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1079,7 +1881,76 @@
     },
     {
       "name": "stall_row_page_to_markdown",
-      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side. Private and loopback targets are refused. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Returns: a JSON object with fields: final_url, markdown, title, url, word_count.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and loopback targets are refused. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Returns: a JSON object with fields: fallback, final_url, markdown, title, url, word_count.",
+      "input_schema": {
+        "properties": {
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_video_details",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Full details for one YouTube video in one call: title, channel, duration, view count, description, keywords, thumbnail, and caption-track availability (which languages have captions), read from the video's own player data with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent found a video with /v1/tube-search and needs the full record before using it. Returns: a JSON object with fields: captions, captions_available, channel, channel_id, description, duration, duration_seconds, is_live, keywords, published, thumbnail, title, url, video_id, views.",
+      "input_schema": {
+        "properties": {
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "video": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "video"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_video_transcript",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says \u2014 to summarize, quote, or index it \u2014 not just that it exists. Returns: a JSON object with fields: char_count, kind, language, language_code, segment_count, segments, title, transcript, truncated, url, video_id.",
+      "input_schema": {
+        "properties": {
+          "lang": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "video": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "video"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_page_metadata",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching. Returns: a JSON object with fields: canonical, description, favicon, final_url, headings, lang, og, title, twitter, url, word_count.",
       "input_schema": {
         "properties": {
           "url": {
@@ -1088,6 +1959,123 @@
         },
         "required": [
           "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_feed_digest",
+      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). One RSS or Atom feed digested in one call: the feed's title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a ready-to-read Markdown digest of the same items. Pays per call or with one Toolkit Pack credit. Use this when an agent monitors a feed inside a workflow and wants the items, not a parser project. Returns: a JSON object with fields: count, feed_description, feed_link, feed_title, final_url, items, markdown, url.",
+      "input_schema": {
+        "properties": {
+          "max_items": {
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_url_unshorten",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). The full redirect chain of one URL, walked server-side: every hop's URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery \u2014 a final 404 still resolves honestly. Use this when an agent needs to know where a short or wrapped link really goes before trusting or fetching it. Returns: a JSON object with fields: content_type, final_status, final_url, hops, redirects, url.",
+      "input_schema": {
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_tube_search_batch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search. Returns: a JSON object with fields: count, results, succeeded.",
+      "input_schema": {
+        "properties": {
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "enum": [
+              "short",
+              "medium",
+              "long",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_results": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "queries": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "uploaded_within": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_page_to_markdown_batch",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the batch only fails when every URL does. Pack credits are not accepted on batch routes. Use this when an agent reads pages in bulk instead of paying settlement overhead on every fetch. Returns: a JSON object with fields: count, results, succeeded.",
+      "input_schema": {
+        "properties": {
+          "urls": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "urls"
         ],
         "type": "object"
       }
@@ -1108,8 +2096,23 @@
       }
     },
     {
+      "name": "stall_row_repo_readme",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). One GitHub repository's README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes 'owner/name' or a github.com URL. Use this when Repo Vitals scored a repo and the agent needs to read what the project says it does, not just how it scores. Returns: a JSON object with fields: bytes, chars, html_url, markdown, path, repo, truncated.",
+      "input_schema": {
+        "properties": {
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "stall_row_price_check",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price. Returns: a JSON object with fields: catalog_status, comparables, keywords, matches_found, price_distribution, rationale, recommended_price_usd.",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price. Returns: a JSON object with fields: catalog_status, comparables, keywords, matches_found, price_distribution, rationale, recommended_price_usd.",
       "input_schema": {
         "properties": {
           "description": {
@@ -1126,8 +2129,39 @@
       }
     },
     {
+      "name": "stall_row_card_smith",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card and itemizes its defects. Use this when you are registering an agent and want the card right the first time. Returns: a JSON object with fields: card, mode, validation.",
+      "input_schema": {
+        "properties": {
+          "card": {
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "generate",
+              "grade"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "stall_row_job_scout",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work. Returns: a JSON object with fields: count, data_stale, jobs, note, snapshot_age_hours, snapshot_fetched_at, snapshot_source.",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work. Returns: a JSON object with fields: count, data_stale, jobs, note, snapshot_age_hours, snapshot_fetched_at, snapshot_source.",
       "input_schema": {
         "properties": {
           "capabilities": {
@@ -1146,7 +2180,7 @@
     },
     {
       "name": "stall_row_recheck",
-      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent must know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? Buy the pack instead \u2014 POST /v1/recheck/pack is $1 for 250 checks (90 days) and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Returns: a JSON object with fields: changes, checked_at, current, kind, status, summary, url, watch_id.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? A pack option exists \u2014 POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Returns: a JSON object with fields: changes, checked_at, current, kind, status, summary, url, watch_id.",
       "input_schema": {
         "properties": {
           "pack_id": {
@@ -1166,8 +2200,33 @@
       }
     },
     {
+      "name": "stall_row_index_changes",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync. Returns: a JSON object with fields: baseline_at, current_at, events, events_returned, generated_at, summary.",
+      "input_schema": {
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "network": {
+            "type": "string"
+          },
+          "pay_to": {
+            "type": "string"
+          },
+          "resource_contains": {
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
       "name": "stall_row_index_history",
-      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots, not just the newest two: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held \u2014 depth is never invented. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Returns: a JSON object with fields: catalogue, earliest_snapshot_at, events, events_returned, events_total, generated_at, latest_snapshot_at, snapshots_held, worked_example_note.",
+      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Returns: a JSON object with fields: catalogue, earliest_snapshot_at, events, events_returned, events_total, generated_at, latest_snapshot_at, snapshots_held, worked_example_note.",
       "input_schema": {
         "properties": {
           "catalogue": {
@@ -1193,6 +2252,28 @@
           },
           "service_name": {
             "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_fleet_check",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Fleet Check \u2014 one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table \u2014 alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only \u2014 this route sends no payment to any route it checks. Use this when you run more than one x402 stall and want one honest answer about all of them. Returns: a JSON object with fields: checked_at, limits, origins, resources, summary.",
+      "input_schema": {
+        "properties": {
+          "origins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [],
@@ -1240,7 +2321,7 @@
     },
     {
       "name": "stall_row_score_book",
-      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Score Book \u2014 an x402 target's track record from our records: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, never live; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign. Returns: a JSON object with fields: computed_at, found, limits, target.",
+      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). Score Book \u2014 an x402 target's track record: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign. Returns: a JSON object with fields: computed_at, found, limits, target.",
       "input_schema": {
         "properties": {
           "origin": {
@@ -1283,7 +2364,7 @@
     },
     {
       "name": "stall_row_physical",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.05 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it. Returns: a JSON object with fields: book, guard, limits, recheck, sign, summary, url, verdict.",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it. Returns: a JSON object with fields: book, guard, limits, recheck, sign, summary, url, verdict.",
       "input_schema": {
         "properties": {
           "url": {
@@ -1304,7 +2385,7 @@
     },
     {
       "name": "stall_row_payto_pin_verify",
-      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when a payTo swap must be caught before you pay the route again. Returns: a JSON object with fields: alert_queued, commitment, commitment_verified, current_payto_set, evidence, limits, observed_at, pin_created, pin_id, pinned_payto_set, status, url.",
+      "description": "$0.01 USDC per call via x402 on Base (10000 atomic units). PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters. Returns: a JSON object with fields: alert_queued, commitment, commitment_verified, current_payto_set, evidence, limits, observed_at, pin_created, pin_id, pinned_payto_set, status, url.",
       "input_schema": {
         "properties": {
           "pin_id": {
@@ -1337,8 +2418,17 @@
       }
     },
     {
+      "name": "stall_row_ledger_dataset",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Ledger Dataset (summary) \u2014 per-origin rollup of the fleet's x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open defects and recoveries by class, last-seen times, provenance. Observation data only \u2014 no operator contacts. Use this when you want the town-wide state of the x402 catalogue before buying the full per-route pull. Returns: a JSON object with fields: origins, provenance, tier, totals.",
+      "input_schema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
       "name": "route_verdict_check",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Trust & liveness check for one x402 resource URL: live 402 probe (never pays the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it. Returns: a JSON object with fields: catalog, checked_at, diff, liveness, reasons, resource_url, schema_quality, score, terms, verdict.",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Trust & liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it. Returns: a JSON object with fields: catalog, checked_at, diff, liveness, reasons, resource_url, schema_quality, score, terms, verdict.",
       "input_schema": {
         "properties": {
           "resource_url": {
@@ -1354,7 +2444,7 @@
     },
     {
       "name": "token_verdict_verdict",
-      "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it. Returns: a JSON object with fields: market, score, signals, take, token, verdict.",
+      "description": "$0.02 USDC per call via x402 on Base (20000 atomic units). Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it. Returns: a JSON object with fields: evidence, market, next_check, score, signals, take, token, verdict.",
       "input_schema": {
         "properties": {
           "address": {
@@ -1380,7 +2470,7 @@
     },
     {
       "name": "token_verdict_pre_trade",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana. Returns: a JSON object with fields: abort_reasons, degraded, legs, mode, not_checked, score, spender, token, verdict, wallet, worst_leg.",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana. Returns: a JSON object with fields: abort_reasons, degraded, legs, mode, not_checked, score, spender, token, verdict, wallet, worst_leg.",
       "input_schema": {
         "properties": {
           "chain": {
@@ -1422,6 +2512,67 @@
         },
         "required": [
           "token_address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "token_verdict_second_opinion",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Second opinion on one token: the standard verdict plus a consensus block of independent in-house signals (liquidity exit-depth, trader flow, and a Base contract-risk read), each with its own BUY / CAUTION / AVOID call and an agreement summary. Use this when a token screen is borderline and you want a cross-check before trading. Payable in USDC on Base or Solana. Returns: a JSON object with fields: consensus, evidence, market, next_check, score, signals, take, token, verdict.",
+      "input_schema": {
+        "properties": {
+          "address": {
+            "description": "Token contract address (0x...)",
+            "type": "string"
+          },
+          "chain": {
+            "default": "base",
+            "description": "Chain label: base | ethereum | solana",
+            "enum": [
+              "base",
+              "ethereum",
+              "solana"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_smith_grade",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix. Returns: a JSON object with fields: defects, extension_present, fix_available, graded_at, http_status, reachable, resource_url, schema_quality, score, sdk_validation, terms, x402_valid.",
+      "input_schema": {
+        "properties": {
+          "resource_url": {
+            "description": "Full URL of the x402 resource to grade, e.g. https://service.example.com/v1/endpoint",
+            "type": "string"
+          },
+          "sample_output": {
+            "description": "Optional: one real response body from the endpoint. When supplied, the grade also checks it against the endpoint's published output schema."
+          }
+        },
+        "required": [
+          "resource_url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "lock_smith_approval_check",
+      "description": "$0.03 USDC per call via x402 on Base (30000 atomic units). Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response. Returns: a JSON object with fields: approvals, check_version, counts, coverage, evidence, network, next_check, ok, service, summary, verdict, wallet.",
+      "input_schema": {
+        "properties": {
+          "wallet_address": {
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet_address"
         ],
         "type": "object"
       }
