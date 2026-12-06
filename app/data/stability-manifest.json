@@ -3,7 +3,7 @@
   "change_policy": {
     "statement": "Prices and output schemas recorded here change only under a new signed manifest version, published before or with the change taking effect; changes are also announced in the fleet's public change record as they land. A served route whose price or schema fingerprint disagrees with the latest signed manifest is a defect — report it to patrol@verdictrow.com."
   },
-  "issued_at": "2026-12-06T04:48:07Z",
+  "issued_at": "2026-12-06T07:50:56Z",
   "manifest": "verdict-row-stability/v1",
   "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "routes": [
@@ -118,7 +118,7 @@
       ],
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
-      "schema_fingerprint": "sha256:f0f5d9f402e23982d5fc1273912029f596e96e32e8b17d8a23ab5cf63907d13e"
+      "schema_fingerprint": "sha256:b9ecbde3a49925600e996d01fd154e27fa8f22e22f7048f4717f5d3869e137ee"
     },
     {
       "accepts": [
@@ -141,7 +141,37 @@
       ],
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
-      "schema_fingerprint": "sha256:793c980524b3056a4429a949f01cdc2ae9b8960406d4fe1e72c6d9dc3c3a7d63"
+      "schema_fingerprint": "sha256:17851be19725f4e84e52c3fdbfadcf4fcb615d5523b2ae377e170906adce6987"
+    },
+    {
+      "accepts": [
+        {
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "maxTimeoutSeconds": 300,
+          "network": "eip155:8453",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+          "scheme": "exact"
+        }
+      ],
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "schema_fingerprint": "sha256:f14ea5705069c5919e98bfb3e545fdda6dcf59aa2f3a3170e1df56142f456bf1"
+    },
+    {
+      "accepts": [
+        {
+          "amount": "500000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "maxTimeoutSeconds": 300,
+          "network": "eip155:8453",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+          "scheme": "exact"
+        }
+      ],
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
+      "schema_fingerprint": "sha256:9d8fd5b2f961dbfe6b171e7aac8e1a90d9e43c65cef95b90e715911201160f77"
     },
     {
       "accepts": [
@@ -530,6 +560,36 @@
         }
       ],
       "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "schema_fingerprint": "sha256:b9a0ea523c47644c8f142c68f6b85d2f109f7066afc63e576a939183053b24fa"
+    },
+    {
+      "accepts": [
+        {
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "maxTimeoutSeconds": 300,
+          "network": "eip155:8453",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+          "scheme": "exact"
+        }
+      ],
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
+      "schema_fingerprint": "sha256:e0f4a22335643026b69b509ea02cdbd3a31eab5158eaddea8fa2ca1cc7379bdc"
+    },
+    {
+      "accepts": [
+        {
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "maxTimeoutSeconds": 300,
+          "network": "eip155:8453",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+          "scheme": "exact"
+        }
+      ],
+      "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
       "schema_fingerprint": "sha256:f3702354c61d4e23dd0e10f829e644d52578648a6cb5884bc71a36ab44ba3737"
     },
@@ -562,6 +622,21 @@
       "method": "POST",
       "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
       "schema_fingerprint": "sha256:94f2e420fb755db50d7b1482014aeaca8e65ab25e7174a79ee3414cafb82b92e"
+    },
+    {
+      "accepts": [
+        {
+          "amount": "250000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "maxTimeoutSeconds": 300,
+          "network": "eip155:8453",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+          "scheme": "exact"
+        }
+      ],
+      "method": "POST",
+      "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
+      "schema_fingerprint": "sha256:6b8d8019cface4fd9296670471c650d76af9dcb61dcfe64707a20e6955393158"
     },
     {
       "accepts": [
@@ -811,8 +886,8 @@
       "schema_fingerprint": "sha256:06334c74179fe04003e14ffd129c8518b8c3380bfea5e3d1308f4f4888c8f6e2"
     }
   ],
-  "signature": "0x9a8bf577f852a077ed9580d2b28cfcb859ed987442d9c32751adab0e7c8fc7a7565004a6cda1845db280d2afff58cd31fe1c21e6a09c012dde155dbe4b1622571b",
+  "signature": "0x2a985f5d02441eb2816612836e22194c7db69954ceea297b56edcc934d3da0875c172869554c7f9f54ce71e3be343efaae96be7451fff8724e39ec38ea0234051b",
   "signer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "stall": "stall-row",
-  "version": "2026-12-06.1"
+  "version": "2026-12-06.2"
 }
