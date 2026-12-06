@@ -31,7 +31,7 @@
   },
   "sections_ok": 5,
   "source": "schema-example",
-  "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "target": "POST /v1/due-diligence-pack on this stall (fleet's own service as subject)",
   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
 }

@@ -3,7 +3,7 @@
   "version": 1,
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "function_tools.py (fleet-checker), from route_registry.json",
-  "registry_generated_at": "2026-12-06T06:13:39Z",
+  "registry_generated_at": "2026-12-06T07:07:48Z",
   "price_cap": {
     "usd": "0.05",
     "amount_units_base": "50000",
@@ -646,7 +646,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_counterparty_report_refresh",
-        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment. Returns: a JSON object with fields: generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, pay_to, refresh, service_url, tier, token_address.",
+        "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment. Returns: a JSON object with fields: chain, generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, network, pay_to, refresh, service_url, tier, token_address.",
         "parameters": {
           "properties": {
             "chain": {
@@ -1903,7 +1903,7 @@
     },
     {
       "name": "stall_row_counterparty_report_refresh",
-      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment. Returns: a JSON object with fields: generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, pay_to, refresh, service_url, tier, token_address.",
+      "description": "$0.05 USDC per call via x402 on Base (50000 atomic units). Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment. Returns: a JSON object with fields: chain, generated_at, legs, legs_failed, legs_not_requested, legs_ok, legs_unavailable, limits, listing_url, network, pay_to, refresh, service_url, tier, token_address.",
       "input_schema": {
         "properties": {
           "chain": {

@@ -1,4 +1,5 @@
 {
+  "chain": "base",
   "generated_at": "2026-12-05T12:00:00Z",
   "legs": {
     "wallet": {
@@ -19,6 +20,7 @@
   "limits": "Legs marked not_requested were not asked for and were not run.",
   "listing_url": null,
   "live": false,
+  "network": "eip155:8453",
   "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
   "recorded_at": null,
   "refresh": {

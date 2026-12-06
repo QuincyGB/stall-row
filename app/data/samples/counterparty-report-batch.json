@@ -1,7 +1,9 @@
 {
   "batch": true,
+  "chain": "base",
   "limits": "One flat $0.50 price covers up to 10 wallets ($0.05 per report vs the $0.10 single).",
   "live": false,
+  "network": "eip155:8453",
   "price_units": 500000,
   "recorded_at": null,
   "reports": [

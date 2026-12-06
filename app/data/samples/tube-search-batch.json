@@ -43,5 +43,5 @@
   "sample_note": "Shape example built from this route's documented output example (validated against its outputSchema) with real fleet subjects \u2014 not a recorded result. Buy the route for live data.",
   "source": "schema-example",
   "succeeded": 2,
-  "target": "base blockchain x402 tutorial"
+  "target": "POST /v1/tube-search/batch on this stall (fleet's own service as subject)"
 }

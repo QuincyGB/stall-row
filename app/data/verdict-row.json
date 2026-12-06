@@ -17,12 +17,12 @@
     "priced_route_count": 70,
     "stall_count": 5
   },
-  "generated_at": "2026-12-06T06:13:51Z",
+  "generated_at": "2026-12-06T07:07:55Z",
   "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
   "kind": "verdict-row-discovery-bundle/v1",
-  "signature": "0xcbfed9751689516944dfa21e3b9f5c9155942eadb93af110c1bc5c50e6a5cc5727c64e179d4b2aed863fc9e94ea17cb387f57fc49118915bb73d4d24c07e97ca1b",
+  "signature": "0x46c88b6c19fe941735a0efa8212c20a079017095cb63dd7c18ae4f99dce5562730ea15b60ab1d5322f96929f1e5e71b4e9ca8c3acc2dd5fb3efeed3b617776961c",
   "signer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
-  "source_registry": "route_registry.json (verdict-row-route-registry/v1, 2026-12-06T06:13:39Z)",
+  "source_registry": "route_registry.json (verdict-row-route-registry/v1, 2026-12-06T07:07:48Z)",
   "stalls": [
     {
       "a2a_agent_card": "https://stall-row-production.up.railway.app/.well-known/a2a-agent-card.json",

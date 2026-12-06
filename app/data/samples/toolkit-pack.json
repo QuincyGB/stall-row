@@ -7,7 +7,7 @@
   "expiry_days": 90,
   "family": "toolkit",
   "live": false,
-  "note": "Spend credits with POST /v1/sign-read, /v1/score-book or /v1/guard: send this pack_id in the body or the X-Toolkit-Pack header. Read the balance free at POST /v1/toolkit/pack-balance.",
+  "note": "Spend credits with POST /v1/sign-read, /v1/score-book, /v1/guard, /v1/tube-search, /v1/page-to-markdown, /v1/video-details, /v1/video-transcript or /v1/feed-digest: send this pack_id in the body or the X-Toolkit-Pack header. Read the balance free at POST /v1/toolkit/pack-balance.",
   "pack_id": "tkpack_9c73fa7ea40a6411b6517bd8cb3465a6",
   "price_units": 1000000,
   "recorded_at": null,

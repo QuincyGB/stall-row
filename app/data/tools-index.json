@@ -1,6 +1,6 @@
 {
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-06T06:20:02Z",
+  "generated_at": "2026-12-06T07:08:47Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/tools",
@@ -162,7 +162,7 @@
           ],
           "title": "Verdict Row Fleet \u2014 Hosted MCP (streamable HTTP)",
           "tool_source": "Item 4 function-calling pack (function-tools.json): every fleet route priced <= $0.05, generated from the canonical route registry",
-          "tools": 44,
+          "tools": 50,
           "transport": "streamable-http",
           "url": "https://stall-row-production.up.railway.app/mcp"
         },
@@ -284,7 +284,7 @@
               "pay_to": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
             }
           ],
-          "description": "Counterparty Report \u2014 one bundled report on one seller: the payTo's wallet snapshot, an OFAC SDN exact-match screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that are not requested or cannot run are marked as such, with no padding. Use this when an agent is about to rely on a seller with no prior dealings.",
+          "description": "Counterparty Report \u2014 one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that cannot run are marked as such. Use this when an agent is about to rely on a seller with no prior dealings.",
           "method": "POST",
           "price_display": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report"
@@ -306,7 +306,7 @@
               "pay_to": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
             }
           ],
-          "description": "Counterparty Report, full tier \u2014 everything the standard report has (wallet snapshot, OFAC SDN exact-match screen, Verdict Index history, plus named fleet legs), plus wallet age and funding sources, links to OFAC-flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.",
+          "description": "Counterparty Report, full tier \u2014 everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.",
           "method": "POST",
           "price_display": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep"
@@ -321,7 +321,7 @@
               "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
-          "description": "Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment.",
+          "description": "Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment.",
           "method": "POST",
           "price_display": "$0.05",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh"
@@ -336,7 +336,7 @@
               "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
             }
           ],
-          "description": "Batch Counterparty Report \u2014 one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.",
+          "description": "Batch Counterparty Report \u2014 one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.",
           "method": "POST",
           "price_display": "$0.5",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch"

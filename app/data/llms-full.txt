@@ -1,6 +1,6 @@
 # stall-row — llms-full.txt (Verdict Row x402 fleet)
 
-Generated: 2026-12-06T06:14:01Z by Ren, Verdict Row Patrol — patrol@verdictrow.com from the fleet's canonical route registry and this stall's served discovery + OpenAPI documents (llms_full.py, fleet-checker).
+Generated: 2026-12-06T07:08:02Z by Ren, Verdict Row Patrol — patrol@verdictrow.com from the fleet's canonical route registry and this stall's served discovery + OpenAPI documents (llms_full.py, fleet-checker).
 Contact: patrol@verdictrow.com
 
 A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), a digest of open agent jobs, and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.
@@ -280,13 +280,13 @@ Free sample of this route's response shape: https://stall-row-production.up.rail
 
 ### POST https://stall-row-production.up.railway.app/v1/counterparty-report — $0.1
 
-Counterparty Report — one bundled report on one seller: the payTo's wallet snapshot, an OFAC SDN exact-match screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that are not requested or cannot run are marked as such, with no padding. Use this when an agent is about to rely on a seller with no prior dealings.
+Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that cannot run are marked as such. Use this when an agent is about to rely on a seller with no prior dealings.
 
 Price: $0.1 (100000 USDC atomic units on Base).
 Accepts: scheme exact, network eip155:8453, amount 100000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181, maxTimeoutSeconds 300 | scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 100000 units, asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, payTo FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ, maxTimeoutSeconds 300
 Tags: x402, security, verdict, sellers, agents, counterparty, payto, due-diligence, preflight
 Input shape: type object; fields: chain (string), listing_url (string|null), pay_to (string, required), resource (string|null), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), pay_to (string, required), service_url (string|null), token_address (string|null)
+Output shape: type object; fields: chain (string), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), network (string), pay_to (string, required), service_url (string|null), token_address (string|null)
 
 Worked request example (fixture):
 ```json
@@ -300,6 +300,7 @@ Worked request example (fixture):
 Worked response example (fixture):
 ```json
 {
+  "chain": "base",
   "generated_at": "2026-10-27T12:00:00Z",
   "legs": {
     "locksmith": {
@@ -323,6 +324,7 @@ Worked response example (fixture):
   "legs_unavailable": [],
   "limits": "Legs marked not_requested were not asked for and were not run.",
   "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
+  "network": "eip155:8453",
   "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
   "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
   "token_address": null
@@ -333,13 +335,13 @@ Free sample of this route's response shape: https://stall-row-production.up.rail
 
 ### POST https://stall-row-production.up.railway.app/v1/counterparty-report/deep — $0.25
 
-Counterparty Report, full tier — everything the standard report has (wallet snapshot, OFAC SDN exact-match screen, Verdict Index history, plus named fleet legs), plus wallet age and funding sources, links to OFAC-flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.
+Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.
 
 Price: $0.25 (250000 USDC atomic units on Base).
 Accepts: scheme exact, network eip155:8453, amount 250000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181, maxTimeoutSeconds 300 | scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 250000 units, asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, payTo FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ, maxTimeoutSeconds 300
 Tags: x402, security, verdict, sellers, agents, counterparty, payto, due-diligence, deep
 Input shape: type object; fields: chain (string), listing_url (string|null), pay_to (string, required), resource (string|null), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: deep (object, required), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), pay_to (string, required), profile (object), service_url (string|null), tier (string, required), token_address (string|null)
+Output shape: type object; fields: chain (string), deep (object, required), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), network (string), pay_to (string, required), profile (object), service_url (string|null), tier (string, required), token_address (string|null)
 
 Worked request example (fixture):
 ```json
@@ -352,6 +354,7 @@ Worked request example (fixture):
 Worked response example (fixture):
 ```json
 {
+  "chain": "base",
   "deep": {
     "counterparties": [],
     "coverage": {
@@ -384,6 +387,7 @@ Worked response example (fixture):
   "legs_unavailable": [],
   "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
   "listing_url": null,
+  "network": "eip155:8453",
   "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
   "profile": {
     "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
@@ -399,13 +403,13 @@ Free sample of this route's response shape: https://stall-row-production.up.rail
 
 ### POST https://stall-row-production.up.railway.app/v1/counterparty-report/refresh — $0.05
 
-Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who already bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days. Eligibility is keyed to the payer wallet behind the payment, read from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when an agent re-verifies a known seller before a repeat payment.
+Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment.
 
 Price: $0.05 (50000 USDC atomic units on Base).
 Accepts: scheme exact, network eip155:8453, amount 50000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181, maxTimeoutSeconds 300
 Tags: x402, security, verdict, sellers, agents, counterparty, payto, refresh, repeat-buyer
 Input shape: type object; fields: chain (string), listing_url (string|null), pay_to (string, required), resource (string|null), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), pay_to (string, required), refresh (object, required), service_url (string|null), tier (string, required), token_address (string|null)
+Output shape: type object; fields: chain (string), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), network (string), pay_to (string, required), refresh (object, required), service_url (string|null), tier (string, required), token_address (string|null)
 
 Worked request example (fixture):
 ```json
@@ -417,6 +421,7 @@ Worked request example (fixture):
 Worked response example (fixture):
 ```json
 {
+  "chain": "base",
   "generated_at": "2026-12-05T12:00:00Z",
   "legs": {
     "wallet": {
@@ -436,6 +441,7 @@ Worked response example (fixture):
   "legs_unavailable": [],
   "limits": "Legs marked not_requested were not asked for and were not run.",
   "listing_url": null,
+  "network": "eip155:8453",
   "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
   "refresh": {
     "eligibility": {
@@ -455,13 +461,13 @@ Free sample of this route's response shape: https://stall-row-production.up.rail
 
 ### POST https://stall-row-production.up.railway.app/v1/counterparty-report/batch — $0.5
 
-Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets in a single call at a flat $0.50: the documented volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.
+Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.
 
 Price: $0.5 (500000 USDC atomic units on Base).
 Accepts: scheme exact, network eip155:8453, amount 500000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181, maxTimeoutSeconds 300
 Tags: x402, security, verdict, sellers, agents, counterparty, payto, batch, due-diligence
 Input shape: type object; fields: chain (string), listing_url (string|null), pay_tos (array, required), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: batch (boolean, required), limits (string, required), price_units (integer, required), reports (array, required), reports_failed (integer, required), reports_ok (integer, required), wallets_reported (integer, required), wallets_requested (integer, required)
+Output shape: type object; fields: batch (boolean, required), chain (string), limits (string, required), network (string), price_units (integer, required), reports (array, required), reports_failed (integer, required), reports_ok (integer, required), wallets_reported (integer, required), wallets_requested (integer, required)
 
 Worked request example (fixture):
 ```json
@@ -477,7 +483,9 @@ Worked response example (fixture):
 ```json
 {
   "batch": true,
+  "chain": "base",
   "limits": "One flat $0.50 price covers up to 10 wallets ($0.05 per report vs the $0.10 single).",
+  "network": "eip155:8453",
   "price_units": 500000,
   "reports": [
     {

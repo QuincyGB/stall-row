@@ -1,9 +1,9 @@
 {
   "kind": "verdict-row-samples/v1",
   "service": "stall-row",
-  "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
+  "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "stall-row/scripts/gen_samples.py",
-  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example — not a recorded result. Every sample body carries sample=true + live=false in-band.",
+  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example \u2014 not a recorded result. Every sample body carries sample=true + live=false in-band.",
   "samples": [
     {
       "route": "/v1/agent-card-verify",
@@ -82,7 +82,7 @@
       "route": "/v1/due-diligence-pack",
       "slug": "due-diligence-pack",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "target": "POST /v1/due-diligence-pack on this stall (fleet's own service as subject)",
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
@@ -220,7 +220,8 @@
       "source": "schema-example",
       "target": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "recorded_at": null,
-      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "shadowed_body_field_source": "DexScreener public pair index (api.dexscreener.com/latest/dex/tokens)"
     },
     {
       "route": "/v1/orchestrate",
@@ -258,7 +259,7 @@
       "route": "/v1/page-to-markdown/batch",
       "slug": "page-to-markdown-batch",
       "source": "schema-example",
-      "target": "https://www.x402.org/",
+      "target": "POST /v1/page-to-markdown/batch on this stall (fleet's own service as subject)",
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },
@@ -315,7 +316,7 @@
       "slug": "recheck",
       "source": "recorded",
       "target": "https://token-verdict-production.up.railway.app/v1/verdict",
-      "recorded_at": "2026-10-31T15:49:44Z",
+      "recorded_at": "2026-12-05T12:57:21Z",
       "pulled_from": "GET https://stall-row-production.up.railway.app/v1/recheck/feed (newest record)"
     },
     {
@@ -398,7 +399,7 @@
       "route": "/v1/tube-search/batch",
       "slug": "tube-search-batch",
       "source": "schema-example",
-      "target": "base blockchain x402 tutorial",
+      "target": "POST /v1/tube-search/batch on this stall (fleet's own service as subject)",
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     },

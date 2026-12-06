@@ -1,4 +1,5 @@
 {
+  "chain": "base",
   "deep": {
     "counterparties": [],
     "coverage": {
@@ -32,6 +33,7 @@
   "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
   "listing_url": null,
   "live": false,
+  "network": "eip155:8453",
   "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
   "profile": {
     "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
