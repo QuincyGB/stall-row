@@ -33,6 +33,7 @@ FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("token-verdict", "/v1/second-opinion"): 30_000,
     ("token-verdict", "/v1/pre-trade"): 30_000,
     ("token-verdict", "/v1/batch-verdict"): 100_000,
+    ("token-verdict", "/v1/verdict-watch"): 30_000,
     ("route-verdict", "/v1/check"): 30_000,
     ("list-smith", "/v1/grade"): 30_000,
     ("list-smith", "/v1/fix"): 100_000,
