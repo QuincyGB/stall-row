@@ -42,3 +42,18 @@ def test_402_on_priced_route_exposes_payment_required():
     assert r.headers.get("access-control-allow-origin") == "*"
     expose = r.headers.get("access-control-expose-headers", "").lower()
     assert "payment-required" in expose
+
+
+def test_preflight_on_root_path_prefixed_priced_route():
+    # The PC host runs uvicorn with --root-path /stall-row; requests
+    # arrive prefixed and must still get the priced-route CORS answer.
+    r = client.options(
+        "/stall-row/v1/gas-oracle",
+        headers={
+            "Origin": "https://example.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "payment-signature, content-type",
+        },
+    )
+    assert r.status_code == 204
+    assert r.headers.get("access-control-allow-origin") == "*"

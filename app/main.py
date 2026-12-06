@@ -6091,8 +6091,13 @@ _X402_CORS_EXPOSE_HEADERS = "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPO
 async def _x402_browser_cors(request: Request, call_next):
     # Priced routes only: the probe/claim surfaces keep their own
     # deliberately scoped CORS (see _probe_cors above) and free routes
-    # stay header-free, as their tests pin.
-    if request.url.path not in PRICE_UNITS:
+    # stay header-free, as their tests pin. The path is matched on its
+    # /v1/... tail: the PC host runs uvicorn with --root-path /<stall>,
+    # and requests arrive prefixed (/stall-row/v1/...).
+    _p = request.url.path
+    _i = _p.find("/v1/")
+    _rel = _p[_i:] if _i >= 0 else _p
+    if _rel not in PRICE_UNITS:
         return await call_next(request)
     if request.method == "OPTIONS":
         return JSONResponse(
