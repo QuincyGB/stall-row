@@ -579,6 +579,42 @@ class WatchStore:
             )
             self._conn.execute(
                 """
+                CREATE TABLE IF NOT EXISTS watch_subs (
+                    sub_id TEXT PRIMARY KEY,
+                    watch_kind TEXT NOT NULL,
+                    target TEXT NOT NULL,
+                    chain TEXT,
+                    webhook_url TEXT,
+                    email TEXT,
+                    checks_total INTEGER NOT NULL,
+                    checks_remaining INTEGER NOT NULL,
+                    interval_hours INTEGER NOT NULL,
+                    created_epoch REAL NOT NULL,
+                    expires_epoch REAL NOT NULL,
+                    payment_key TEXT NOT NULL UNIQUE,
+                    next_due_epoch REAL,
+                    last_run_epoch REAL,
+                    last_status TEXT,
+                    active INTEGER NOT NULL DEFAULT 1,
+                    payer_hint TEXT
+                )
+                """
+            )
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS watch_sub_deliveries (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    sub_id TEXT NOT NULL,
+                    run_epoch REAL NOT NULL,
+                    status TEXT NOT NULL,
+                    delta_json TEXT,
+                    webhook_delivered INTEGER NOT NULL DEFAULT 0,
+                    error TEXT
+                )
+                """
+            )
+            self._conn.execute(
+                """
                 CREATE TABLE IF NOT EXISTS fleet_check_packs (
                     pack_id TEXT PRIMARY KEY,
                     definition_json TEXT NOT NULL,
@@ -5113,6 +5149,246 @@ class WatchStore:
             self._conn.commit()
             row = self._alert_pack_row("pack_id = ?", (pack_id,))
         return self._alert_pack_view(row, now) if row is not None else None
+
+    # --- Watch subscriptions (Next-20 Round 2 item 16, -------------
+    # --- services/watchsubs.py) --------------------------------------
+    # The subscription form of the fleet's three watch one-shots
+    # (lock-smith contract-watch / approval-watch, token-verdict
+    # verdict-watch): one $0.30 payment mints a subscription of 10
+    # engine checks on ONE target. The first check is the free
+    # silent baseline (alert-pack / index-subscription convention);
+    # each later check consumes one credit whether or not it finds
+    # a change — the engine call is the work — and only a CHANGED
+    # check generates a delivery row, pushed to the webhook when
+    # one is registered and always readable via the free status
+    # read. Same store, same idempotent mint on the payment
+    # identity as the alert packs.
+
+    _WATCH_SUB_COLS = (
+        "sub_id, watch_kind, target, chain, webhook_url, email, "
+        "checks_total, checks_remaining, interval_hours, "
+        "created_epoch, expires_epoch, next_due_epoch, "
+        "last_run_epoch, last_status, active, payer_hint"
+    )
+
+    def _watch_sub_row(self, where: str, params: tuple) -> dict | None:
+        row = self._conn.execute(
+            f"SELECT {self._WATCH_SUB_COLS} FROM watch_subs WHERE {where}",
+            params,
+        ).fetchone()
+        if row is None:
+            return None
+        keys = [c.strip() for c in self._WATCH_SUB_COLS.split(",")]
+        return dict(zip(keys, row))
+
+    def _watch_sub_view(self, row: dict, now_epoch: float | None = None) -> dict:
+        now = time.time() if now_epoch is None else now_epoch
+        expired = now >= row["expires_epoch"]
+        return {
+            "sub_id": row["sub_id"],
+            "kind": "watch_subscription",
+            "watch_kind": row["watch_kind"],
+            "target": row["target"],
+            "chain": row["chain"],
+            "webhook_url": row["webhook_url"],
+            "email": row["email"],
+            "checks_total": row["checks_total"],
+            "checks_remaining": row["checks_remaining"],
+            "checks_used": row["checks_total"] - row["checks_remaining"],
+            "interval_hours": row["interval_hours"],
+            "created_at": _iso_of(row["created_epoch"]),
+            "expires_at": _iso_of(row["expires_epoch"]),
+            "expired": expired,
+            "active": bool(row["active"]),
+            "cancelled": row["last_status"] == "cancelled",
+            "next_due_at": (
+                _iso_of(row["next_due_epoch"])
+                if row["next_due_epoch"] is not None
+                else None
+            ),
+            "last_run_at": (
+                _iso_of(row["last_run_epoch"])
+                if row["last_run_epoch"] is not None
+                else None
+            ),
+            "last_status": row["last_status"],
+            "payer_hint": row.get("payer_hint"),
+        }
+
+    def mint_watch_sub(
+        self,
+        payment_key: str,
+        watch_kind: str,
+        target: str,
+        chain: str | None,
+        webhook_url: str | None,
+        email: str | None,
+        checks_total: int,
+        interval_hours: int,
+        ttl_days: int,
+        now_epoch: float | None = None,
+        payer_hint: str | None = None,
+    ) -> tuple[dict, bool]:
+        """Create a watch subscription for one settled payment.
+        Idempotent on payment_key, exactly like mint_alert_pack.
+        (view, created). The first check is due immediately so the
+        buy handler can establish the baseline at subscribe time."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            for _attempt in range(3):
+                sub_id = "watchsub_" + secrets.token_hex(16)
+                cur = self._conn.execute(
+                    "INSERT OR IGNORE INTO watch_subs "
+                    "(sub_id, watch_kind, target, chain, webhook_url, "
+                    "email, checks_total, checks_remaining, "
+                    "interval_hours, created_epoch, expires_epoch, "
+                    "payment_key, next_due_epoch, payer_hint) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        sub_id,
+                        watch_kind,
+                        target,
+                        chain,
+                        webhook_url,
+                        email,
+                        checks_total,
+                        checks_total,
+                        interval_hours,
+                        now,
+                        now + ttl_days * 86_400,
+                        payment_key,
+                        now,
+                        payer_hint,
+                    ),
+                )
+                self._conn.commit()
+                if cur.rowcount == 1:
+                    row = self._watch_sub_row("sub_id = ?", (sub_id,))
+                    assert row is not None
+                    return self._watch_sub_view(row, now), True
+                existing = self._watch_sub_row(
+                    "payment_key = ?", (payment_key,)
+                )
+                if existing is not None:
+                    return self._watch_sub_view(existing, now), False
+            raise RuntimeError("could not mint a unique watch sub id")
+
+    def get_watch_sub(self, sub_id: str) -> dict | None:
+        with self._lock:
+            row = self._watch_sub_row("sub_id = ?", (sub_id,))
+        return self._watch_sub_view(row) if row is not None else None
+
+    def watch_sub_deliveries(self, sub_id: str) -> list[dict]:
+        """The poll read: every recorded run outcome for one
+        subscription, oldest first. Changed runs carry their delta;
+        failed runs carry the error and NO delta — a failure is
+        never dressed up as a change (or as no-change)."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT run_epoch, status, delta_json, "
+                "webhook_delivered, error FROM watch_sub_deliveries "
+                "WHERE sub_id = ? ORDER BY id ASC",
+                (sub_id,),
+            ).fetchall()
+        return [
+            {
+                "ran_at": _iso_of(r[0]),
+                "status": r[1],
+                "delta": json.loads(r[2]) if r[2] else None,
+                "webhook_delivered": bool(r[3]),
+                "error": r[4],
+            }
+            for r in rows
+        ]
+
+    def due_watch_subs(self, now_epoch: float | None = None) -> list[dict]:
+        """Subscriptions the ticker should evaluate now: active,
+        unexpired, with checks left (or not yet baselined — a sub
+        whose baseline failed still owes one), and due."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT sub_id FROM watch_subs WHERE active = 1 "
+                "AND expires_epoch > ? AND next_due_epoch IS NOT NULL "
+                "AND next_due_epoch <= ? AND (checks_remaining > 0 "
+                "OR last_status IS NULL OR last_status IN "
+                "('engine_failed', 'baseline_pending'))",
+                (now, now),
+            ).fetchall()
+        return [
+            sub
+            for r in rows
+            if (sub := self.get_watch_sub(r[0])) is not None
+        ]
+
+    def record_watch_sub_run(
+        self,
+        sub_id: str,
+        status: str,
+        delta: dict | None,
+        delivered: bool,
+        consume: bool,
+        error: str | None = None,
+        now_epoch: float | None = None,
+    ) -> dict | None:
+        """Atomically record one subscription check: append the
+        run row, spend one credit when `consume` (never below
+        zero), stamp last run/status, and schedule the next run one
+        interval out — or clear the schedule when the subscription
+        is exhausted or expired."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            row = self._watch_sub_row("sub_id = ?", (sub_id,))
+            if row is None:
+                return None
+            self._conn.execute(
+                "INSERT INTO watch_sub_deliveries "
+                "(sub_id, run_epoch, status, delta_json, "
+                "webhook_delivered, error) VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    sub_id,
+                    now,
+                    status,
+                    json.dumps(delta, sort_keys=True) if delta else None,
+                    1 if delivered else 0,
+                    error,
+                ),
+            )
+            remaining = row["checks_remaining"] - (1 if consume else 0)
+            remaining = max(remaining, 0)
+            exhausted = remaining <= 0 and status != "baseline"
+            next_due = (
+                None
+                if exhausted or now >= row["expires_epoch"]
+                else now + row["interval_hours"] * 3600
+            )
+            self._conn.execute(
+                "UPDATE watch_subs SET checks_remaining = ?, "
+                "last_run_epoch = ?, last_status = ?, "
+                "next_due_epoch = ? WHERE sub_id = ?",
+                (remaining, now, status, next_due, sub_id),
+            )
+            self._conn.commit()
+            row = self._watch_sub_row("sub_id = ?", (sub_id,))
+        return self._watch_sub_view(row, now) if row is not None else None
+
+    def cancel_watch_sub(self, sub_id: str) -> dict | None:
+        """Terminal cancel (index-subscription discipline): no
+        further evaluations, schedule cleared, row kept so the
+        status read can still report the cancelled state."""
+        with self._lock:
+            row = self._watch_sub_row("sub_id = ?", (sub_id,))
+            if row is None:
+                return None
+            self._conn.execute(
+                "UPDATE watch_subs SET active = 0, "
+                "last_status = 'cancelled', next_due_epoch = NULL "
+                "WHERE sub_id = ?",
+                (sub_id,),
+            )
+            self._conn.commit()
+            row = self._watch_sub_row("sub_id = ?", (sub_id,))
+        return self._watch_sub_view(row) if row is not None else None
 
     # --- Watch cluster (Next-20 #9/#10/#11/#12) + digest queue (#20) -----
     # One section for the four new registration families and the

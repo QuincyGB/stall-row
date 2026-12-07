@@ -458,6 +458,14 @@
       "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
       "recorded_at": null,
       "pulled_from": "app/discovery.py output example for this route (schema-validated)"
+    },
+    {
+      "route": "/v1/watch-subscription",
+      "slug": "watch-subscription",
+      "source": "schema-example",
+      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "recorded_at": null,
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)"
     }
   ]
 }

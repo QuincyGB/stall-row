@@ -210,6 +210,7 @@ from .services import orchestrate_deep as orchestrate_deep_svc
 from .services import recheck_plus as recheck_plus_svc
 from .services import report_purchases as report_purchases_svc
 from .services import alertpacks as alertpacks_svc
+from .services import watchsubs as watchsubs_svc
 from .services import paytopin as paytopin_svc
 from .services import pretrade as pretrade_svc
 from .services import probe as probe_svc
@@ -364,6 +365,7 @@ _CHALLENGE_PASS_EXEMPT = {
     "/v1/entitlement-pass",
     "/v1/entitlement-pack",
     "/v1/alert-pack",
+    "/v1/watch-subscription",
 }
 
 
@@ -606,6 +608,9 @@ _PASS_EXEMPT = {
     # Alert packs are a prepaid product too (Next-20 rebuild #15):
     # a pass cannot buy one, exactly like the pack buys above.
     "/v1/alert-pack",
+    # Watch subscriptions are prepaid too (Round 2 item 16): a
+    # pass cannot buy one, exactly like the alert pack above.
+    "/v1/watch-subscription",
 }
 
 ENTITLEMENT_HEADER = entitlement_svc.ENTITLEMENT_HEADER
@@ -4453,6 +4458,18 @@ async def _watch_ticker() -> None:
         except Exception:  # noqa: BLE001
             log.exception("fleet check pack pass failed")
         try:
+            for sub in _recheck_store.due_watch_subs():
+                try:
+                    await watchsubs_svc.evaluate(
+                        _fetch_client(), _recheck_store, sub
+                    )
+                except Exception:  # noqa: BLE001 — one sub must not kill the loop
+                    log.exception(
+                        "watch subscription run failed for %s", sub["sub_id"]
+                    )
+        except Exception:  # noqa: BLE001
+            log.exception("watch subscription ticker pass failed")
+        try:
             await _run_rotation_alerts()
         except Exception:  # noqa: BLE001
             log.exception("rotation alert pass failed")
@@ -4749,6 +4766,150 @@ async def alert_pack_run(req: AlertPackIdRequest):
     return await alertpacks_svc.evaluate(
         _fetch_client(), _recheck_store, _index_store, pack
     )
+
+
+# --- Watch Subscriptions (Next-20 Round 2 item 16) ----------------------------
+# The subscription form of the fleet's three watch one-shots
+# (LockSmith contract-watch / approval-watch, Token Verdict
+# verdict-watch — services/watchsubs.py): pay once ($0.30 = 10
+# checks at the $0.03 one-shot list price, prepaid and pass-exempt
+# like the alert pack), and the watch ticker runs the sibling
+# engine on the subscription's cadence through the fleet-internal
+# paths, delivering ONLY changes — pushed to the webhook when one
+# is registered and always recorded for the free status read.
+
+
+class WatchSubBuyRequest(BaseModel):
+    watch_kind: str = Field(description="'contract' (LockSmith contract-watch), 'approval' (LockSmith approval-watch) or 'verdict' (Token Verdict verdict-watch)")
+    target: str = Field(description="The watched contract address (contract), wallet address (approval) or token contract address (verdict), 0x…")
+    chain: str | None = Field(default=None, description="Verdict watches only: base (default) | ethereum | solana")
+    interval_hours: int | None = Field(default=None, description="Check cadence in hours: 1–168, default 24")
+    webhook_url: str | None = Field(default=None, description="Optional public http(s) URL that receives change-delta pushes")
+    email: str | None = Field(default=None, description="Optional contact email (stored only — the webhook and the status read are the live channels)")
+    payer: str | None = Field(default=None, description="Item 5 rider: payer identity pre-bound by a ?payer= deep link (or this field); recorded as the subscription's payer_hint")
+
+
+class WatchSubIdRequest(BaseModel):
+    sub_id: str = Field(description="Subscription id returned by POST /v1/watch-subscription")
+
+
+@app.post("/v1/watch-subscription")
+async def watch_subscription_buy(req: WatchSubBuyRequest, request: Request):
+    """Buy a Watch Subscription ($0.30 = 10 recurring checks of one
+    contract / approval / verdict watch target). Runs only after
+    the x402 middleware has verified the payment; minting is
+    idempotent on the payment's identity, so a re-presented payment
+    returns the subscription it already bought. The first check
+    runs at subscribe time and establishes the engine baseline
+    free; the watch ticker then runs one check per interval,
+    consuming one credit per check and delivering only changes."""
+    try:
+        kind, target, chain, interval, webhook_url, email = (
+            await watchsubs_svc.validate_buy(
+                req.watch_kind,
+                req.target,
+                req.chain,
+                req.interval_hours,
+                req.webhook_url,
+                req.email,
+            )
+        )
+    except watchsubs_svc.WatchSubError as e:
+        return JSONResponse({"error": e.message}, status_code=e.http_status)
+    payment_key = _payment_key(request)
+    if payment_key is None:
+        return JSONResponse(
+            {"error": "payment identity unavailable; subscription cannot be minted safely"},
+            status_code=502,
+        )
+    sub, created = _recheck_store.mint_watch_sub(
+        payment_key,
+        kind,
+        target,
+        chain,
+        webhook_url,
+        email,
+        watchsubs_svc.CHECKS_PER_SUB,
+        interval,
+        watchsubs_svc.SUB_TTL_DAYS,
+        payer_hint=_payer_of(request, req.payer),
+    )
+    baseline = None
+    if created:
+        # First subscribe call establishes the baseline via the
+        # engine. A failed baseline never fails the buy: the
+        # subscription records baseline_pending and the ticker (or
+        # a manual /run) retries it at the next interval.
+        try:
+            baseline = await watchsubs_svc.evaluate(
+                _fetch_client(), _recheck_store, sub
+            )
+            if baseline.get("status") == "engine_failed":
+                baseline = {"status": "baseline_pending", "error": baseline.get("error")}
+        except Exception:  # noqa: BLE001 — baseline is retryable, the buy is not
+            log.exception("watch subscription baseline failed for %s", sub["sub_id"])
+            baseline = {"status": "baseline_pending"}
+        sub = _recheck_store.get_watch_sub(sub["sub_id"]) or sub
+    return {
+        **sub,
+        "price_units": watchsubs_svc.SUB_PRICE_UNITS,
+        "check_price_units": watchsubs_svc.CHECK_PRICE_UNITS,
+        "expiry_days": watchsubs_svc.SUB_TTL_DAYS,
+        "baseline": baseline,
+        "note": (
+            "Recurring watch: one engine check per interval "
+            f"({sub['interval_hours']}h) against the sibling stall's "
+            "watch engine — the first check established the baseline "
+            "free, each later check consumes one of the 10 prepaid "
+            "checks (at the $0.03 one-shot list price), and only a "
+            "CHANGED check is delivered: pushed to your webhook if "
+            "you registered one, and always readable free at POST "
+            "/v1/watch-subscription/status. Expires in 90 days."
+            + ("" if created else " This payment already minted this subscription; returning it.")
+        ),
+    }
+
+
+@app.post("/v1/watch-subscription/status")
+async def watch_subscription_status(req: WatchSubIdRequest):
+    """Free status + delivery-history read (the poll shape):
+    checks remaining, expiry, schedule, and every recorded run —
+    changed runs carry their delta, failed runs carry the error
+    and no delta. Spends nothing; an unknown sub is a 404."""
+    sub = _recheck_store.get_watch_sub(req.sub_id.strip())
+    if sub is None:
+        return JSONResponse({"error": "unknown sub_id"}, status_code=404)
+    sub["deliveries"] = _recheck_store.watch_sub_deliveries(req.sub_id.strip())
+    return sub
+
+
+@app.post("/v1/watch-subscription/run")
+async def watch_subscription_run(req: WatchSubIdRequest):
+    """Free: run one check of this subscription against its engine
+    right now (the watch ticker runs the same evaluation when the
+    subscription comes due). Consumes one credit unless the run is
+    the baseline or the engine fails."""
+    sub = _recheck_store.get_watch_sub(req.sub_id.strip())
+    if sub is None:
+        return JSONResponse({"error": "unknown sub_id"}, status_code=404)
+    return await watchsubs_svc.evaluate(_fetch_client(), _recheck_store, sub)
+
+
+@app.post("/v1/watch-subscription/cancel")
+async def watch_subscription_cancel(req: WatchSubIdRequest):
+    """Cancel one subscription (terminal, index-subscription
+    discipline): no further checks will run. The row is kept so
+    /status can still report the cancelled state and the delivery
+    history. Unused checks are not refunded."""
+    sub = _recheck_store.cancel_watch_sub(req.sub_id.strip())
+    if sub is None:
+        return JSONResponse({"error": "unknown sub_id"}, status_code=404)
+    sub["note"] = (
+        "Cancelled: no further checks will run or consume credits. "
+        "Cancellation is terminal — buy a new subscription to "
+        "restart the watch."
+    )
+    return sub
 
 
 @app.post("/v1/index/subscription/status")

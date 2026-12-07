@@ -1852,6 +1852,82 @@ ROUTES: dict[str, dict] = {
             "note": "Alerts are generated when new Verdict Index catalog snapshots land (about every 6 hours).",
         },
     },
+    "/v1/watch-subscription": {
+        "description": (
+            "Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), each at the $0.03 one-shot list price, prepaid. First check baselines free; later checks run every interval_hours (1–168, default 24); only a CHANGED check is delivered — webhook plus free poll read at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched."
+        ),
+        "tags": ["x402", "monitoring", "watch", "subscription", "prepaid", "agents", "contract", "approvals", "token"],
+        "input_schema": _obj(
+            {
+                "watch_kind": _S,
+                "target": _S,
+                "chain": _N,
+                "interval_hours": _I,
+                "webhook_url": _N,
+                "email": _N,
+                "payer": _N,
+            },
+            ["watch_kind", "target"],
+        ),
+        "input_example": {
+            "watch_kind": "contract",
+            "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "interval_hours": 24,
+        },
+        "output_schema": _obj(
+            {
+                "sub_id": _S,
+                "kind": _S,
+                "watch_kind": _S,
+                "target": _S,
+                "chain": _N,
+                "webhook_url": _N,
+                "email": _N,
+                "checks_total": _I,
+                "checks_remaining": _I,
+                "checks_used": _I,
+                "interval_hours": _I,
+                "created_at": _S,
+                "expires_at": _S,
+                "expired": _B,
+                "active": _B,
+                "cancelled": _B,
+                "next_due_at": _N,
+                "last_run_at": _N,
+                "last_status": _N,
+                "price_units": _I,
+                "check_price_units": _I,
+                "expiry_days": _I,
+                "note": _S,
+            },
+            ["sub_id", "kind", "watch_kind", "target", "checks_total", "checks_remaining", "expires_at"],
+        ),
+        "output_example": {
+            "sub_id": "watchsub_9c73fa7ea40a6411b6517bd8cb3465a6",
+            "kind": "watch_subscription",
+            "watch_kind": "contract",
+            "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "chain": None,
+            "webhook_url": None,
+            "email": None,
+            "checks_total": 10,
+            "checks_remaining": 10,
+            "checks_used": 0,
+            "interval_hours": 24,
+            "created_at": "2026-12-06T12:00:00Z",
+            "expires_at": "2027-03-06T12:00:00Z",
+            "expired": False,
+            "active": True,
+            "cancelled": False,
+            "next_due_at": "2026-12-07T12:00:00Z",
+            "last_run_at": "2026-12-06T12:00:00Z",
+            "last_status": "baseline",
+            "price_units": 300000,
+            "check_price_units": 30000,
+            "expiry_days": 90,
+            "note": "Recurring watch: one engine check per interval (24h); only changed checks are delivered.",
+        },
+    },
     "/v1/index/changes": {
         "description": (
             "Verdict Index — the CDP Bazaar catalog changelog: the diff "
@@ -3716,6 +3792,24 @@ def skill_md(settings: Settings, base_url: str) -> str:
         "free at POST /v1/alert-pack/balance; run one evaluation "
         "now via POST /v1/alert-pack/run.",
         "",
+        "Watch Subscription: buy POST /v1/watch-subscription once "
+        "($0.30 = 10 recurring checks, 90-day expiry) — the "
+        "subscription form of the fleet's watch one-shots. "
+        "watch_kind 'contract' watches one Base contract via "
+        "LockSmith's contract-watch, 'approval' watches one Base "
+        "wallet's approvals via LockSmith's approval-watch, and "
+        "'verdict' watches one token via Token Verdict's "
+        "verdict-watch (chain base / ethereum / solana). Each check "
+        "costs exactly the $0.03 one-shot list price, prepaid; the "
+        "first check establishes the engine baseline free, later "
+        "checks run every interval_hours (1–168, default 24), and "
+        "only a CHANGED check is delivered — pushed to the "
+        "subscription's webhook when registered and always "
+        "recorded. Read status + the full delivery history free at "
+        "POST /v1/watch-subscription/status; run one check now via "
+        "POST /v1/watch-subscription/run; cancel (terminal) via "
+        "POST /v1/watch-subscription/cancel.",
+        "",
         "Counterparty Report tiers: the standard report ($0.10) "
         "screens its subject against TWO independent flag sources "
         "(the bundled OFAC SDN snapshot and the GoPlus "
@@ -3905,6 +3999,7 @@ def llms_txt(settings: Settings, base_url: str) -> str:
         f"- Free samples: `GET {base_url}/samples` — one sample response per priced route on this stall (recorded responses and schema-examples, labelled in-band: sample=true, live=false); `GET {base_url}/sample/<route-slug>` for a single route",
         f"- Sandbox twins (free): `GET {base_url}/sandbox` lists a free sandbox twin of every priced route on this stall — POST to {base_url}/sandbox plus the priced route's path (same request schema and validation, no payment leg, deterministic fixture delivery marked sandbox=true, never a real delivery); edge-case scenarios normal / rotated_payto / drifted_schema / flagged_wallet via the X-Sandbox-Scenario header",
         f"- POST {base_url}/v1/alert-pack/balance — free Alert Pack balance + full generated-alert history (pack id required); POST {base_url}/v1/alert-pack/run — free single evaluation of one pack against the newest snapshot pair",
+        f"- POST {base_url}/v1/watch-subscription/status — free Watch Subscription status + full run/delivery history (sub id required); POST {base_url}/v1/watch-subscription/run — free single check of one subscription against its watch engine now; POST {base_url}/v1/watch-subscription/cancel — free terminal cancel",
         f"- POST {base_url}/v1/recheck/pack-balance — free pack balance (pack id required)",
         f"- POST {base_url}/v1/toolkit/pack-balance — free toolkit pack balance (pack id required)",
         f"- POST {base_url}/v1/fleet-pass/balance — free Fleet Pass holder read (pass id required): balance (units + exact decimal), tier/original credit, expiry (expired passes still read, expired=true; unknown ids 404), debit totals, debit history (persisted ledger rows, newest first, latest 100, total count stated; refunded debits marked refunded)",

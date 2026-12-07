@@ -47,6 +47,7 @@ BODIES = {
     "/v1/recheck/plus": {"url": "https://www.x402.org/"},
     "/v1/orchestrate/deep": {"address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "service_url": "https://www.x402.org/", "listing_url": "https://www.x402.org/"},
     "/v1/alert-pack": {"target_kind": "wallet", "target": OWNER},
+    "/v1/watch-subscription": {"watch_kind": "contract", "target": OWNER},
     "/v1/counterparty-watch": {"address": OWNER},
     "/v1/sanctions-check": {"address": OWNER},
     "/v1/wallet-ping": {"address": OWNER},

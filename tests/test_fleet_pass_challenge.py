@@ -35,6 +35,7 @@ EXEMPT = {
     "/v1/entitlement-pass",
     "/v1/entitlement-pack",
     "/v1/alert-pack",
+    "/v1/watch-subscription",
 }
 
 
