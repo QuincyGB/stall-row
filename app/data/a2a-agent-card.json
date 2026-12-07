@@ -215,6 +215,11 @@
       "name": "/v1/alert-pack"
     },
     {
+      "amount": "300000",
+      "endpoint": "https://stall-row-production.up.railway.app/v1/watch-subscription",
+      "name": "/v1/watch-subscription"
+    },
+    {
       "amount": "30000",
       "endpoint": "https://stall-row-production.up.railway.app/v1/index/changes",
       "name": "/v1/index/changes"
@@ -1517,6 +1522,40 @@
         "watch"
       ],
       "url": "https://stall-row-production.up.railway.app/v1/alert-pack"
+    },
+    {
+      "description": "Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), each at the $0.03 one-shot list price, prepaid. First check baselines free; later checks run every interval_hours (1–168, default 24); only a CHANGED check is delivered — webhook plus free poll read at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched.",
+      "id": "v1-watch-subscription",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Watch Subscription",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "300000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.3",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.3"
+      },
+      "tags": [
+        "x402",
+        "monitoring",
+        "watch",
+        "subscription",
+        "prepaid",
+        "agents",
+        "contract",
+        "approvals",
+        "token"
+      ],
+      "url": "https://stall-row-production.up.railway.app/v1/watch-subscription"
     },
     {
       "description": "Verdict Index — the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network — every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.",

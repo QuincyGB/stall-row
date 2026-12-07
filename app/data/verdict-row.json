@@ -14,15 +14,15 @@
     "name": "Verdict Row",
     "network": "eip155:8453",
     "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-    "priced_route_count": 70,
+    "priced_route_count": 71,
     "stall_count": 5
   },
-  "generated_at": "2026-12-06T07:07:55Z",
+  "generated_at": "2026-12-07T05:23:39Z",
   "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
   "kind": "verdict-row-discovery-bundle/v1",
-  "signature": "0x46c88b6c19fe941735a0efa8212c20a079017095cb63dd7c18ae4f99dce5562730ea15b60ab1d5322f96929f1e5e71b4e9ca8c3acc2dd5fb3efeed3b617776961c",
+  "signature": "0xe2571796f6911c1fa32973b31ef8eee68d71ec881582c883ce9b212a8f3e24f417e249798a3f3ffa2e0e5bd858e02f2ef5bc88c7b5c3d46b3babb9656ab0d5d71c",
   "signer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
-  "source_registry": "route_registry.json (verdict-row-route-registry/v1, 2026-12-06T07:07:48Z)",
+  "source_registry": "route_registry.json (verdict-row-route-registry/v1, 2026-12-07T05:23:31Z)",
   "stalls": [
     {
       "a2a_agent_card": "https://stall-row-production.up.railway.app/.well-known/a2a-agent-card.json",
@@ -43,7 +43,7 @@
       "openapi": "https://stall-row-production.up.railway.app/openapi.json",
       "origin": "https://stall-row-production.up.railway.app",
       "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-      "priced_route_count": 56,
+      "priced_route_count": 57,
       "samples_index": "https://stall-row-production.up.railway.app/samples",
       "service": "stall-row",
       "skill_md": "https://stall-row-production.up.railway.app/skill.md",
