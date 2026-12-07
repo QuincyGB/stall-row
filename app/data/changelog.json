@@ -3,6 +3,2157 @@
   "entries": [
     {
       "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:f4ab47bf4b3326781701",
+      "kind": "route_added",
+      "route": "/v1/approval-watch",
+      "source": "checker-expectations",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route entered the standing checker's expectations \u2014 /v1/approval-watch at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "50000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:e73901b718c39b8a3926",
+      "kind": "route_added",
+      "route": "/v1/counterparty-report/refresh",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/counterparty-report/refresh at 50000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:9d0d6f63b63719bbb981",
+      "kind": "route_added",
+      "route": "/v1/contract-watch",
+      "source": "checker-expectations",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route entered the standing checker's expectations \u2014 /v1/contract-watch at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "500000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:84fcf00b4324714d3026",
+      "kind": "route_added",
+      "route": "/v1/counterparty-report/batch",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/counterparty-report/batch at 500000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:83040f0e122c24d638bc",
+      "kind": "route_added",
+      "route": "/v1/recheck/plus",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/recheck/plus at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "50000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:71c8c4250a867bb3aa4a",
+      "kind": "route_added",
+      "route": "/v1/re-audit",
+      "source": "checker-expectations",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route entered the standing checker's expectations \u2014 /v1/re-audit at 50000 units."
+    },
+    {
+      "after": {
+        "amount_units": "100000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:70a49595f55a7927484a",
+      "kind": "route_added",
+      "route": "/v1/alert-pack",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/alert-pack at 100000 units."
+    },
+    {
+      "after": {
+        "amount_units": "250000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:35ea6cb8bc6ce3e26410",
+      "kind": "route_added",
+      "route": "/v1/orchestrate/deep",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/orchestrate/deep at 250000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:353039b7f19754c8a472",
+      "kind": "route_added",
+      "route": "/v1/verdict-watch",
+      "source": "checker-expectations",
+      "stall": "token-verdict",
+      "summary": "token-verdict: route entered the standing checker's expectations \u2014 /v1/verdict-watch at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "300000"
+      },
+      "at": "2026-12-07T14:32:13Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:260873d7e76df54cbeb6",
+      "kind": "route_added",
+      "route": "/v1/watch-subscription",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/watch-subscription at 300000 units."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:56655884eab9f8a082d498deef9d40d11f98ecca9fe817f846e6b3dc95285242"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:f142dd83cd84ce1c5613",
+      "kind": "route_added",
+      "route": "https://lock-smith-production.up.railway.app/v1/approval-check",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route added \u2014 POST https://lock-smith-production.up.railway.app/v1/approval-check at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:55fdcb2c3d0e6bccdd5886b85974c2ff88c7308dcf095727dd9e9c767915ce26"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:d6848388fef6e8b3398f",
+      "kind": "route_added",
+      "route": "https://lock-smith-production.up.railway.app/v1/contract-watch",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route added \u2014 POST https://lock-smith-production.up.railway.app/v1/contract-watch at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "100000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:83810a10db256130dac519c4b85db3bf3878b05c2b9d2fda42e3e7cb9a453760"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:bf4bd1fcbad413d98808",
+      "kind": "route_added",
+      "route": "https://lock-smith-production.up.railway.app/v1/contract-check",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route added \u2014 POST https://lock-smith-production.up.railway.app/v1/contract-check at amounts [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:d2fb6703d9ebe98f8b3cfe2bc5aed58c79509007eb66a126d439a65aa53b7abd"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:8cefd2393bf7b9c5c1f7",
+      "kind": "route_added",
+      "route": "https://lock-smith-production.up.railway.app/v1/approval-watch",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route added \u2014 POST https://lock-smith-production.up.railway.app/v1/approval-watch at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "50000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:351a87cbf5df886abbe96de5d96721a333f51506af8f378a780ef7b5aecef2fe"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:30ac2cc72f57c3cf3a50",
+      "kind": "route_added",
+      "route": "https://lock-smith-production.up.railway.app/v1/re-audit",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: route added \u2014 POST https://lock-smith-production.up.railway.app/v1/re-audit at amounts [('eip155:8453', '50000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "500000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:112ab0916fcb2af4f689",
+      "kind": "price_changed",
+      "route": "https://lock-smith-production.up.railway.app/v1/audit",
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: price changed on https://lock-smith-production.up.railway.app/v1/audit \u2014 amounts [('eip155:8453', '500000')] -> [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+      },
+      "at": "2026-12-06T07:51:03Z",
+      "at_precision": "exact",
+      "before": {
+        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      },
+      "id": "urn:verdict-row:changelog:02f0375da5a69d2e0fa6",
+      "kind": "manifest_changed",
+      "route": null,
+      "source": "live-manifest",
+      "stall": "lock-smith",
+      "summary": "lock-smith: fleet payTo changed from 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F to 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181 (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "5000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "10000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:f93d5d76a6585bbb69ee",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/page-to-markdown \u2014 amounts [('eip155:8453', '10000')] -> [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "50000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:f3d3dc31a42a28604781",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/price-check",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/price-check \u2014 amounts [('eip155:8453', '50000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:07fef9db19597ce967c739aa13e47242e8196bb23c6de5a9b646fc36fc83831a"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:e2e6bc44556d5550ff19",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/sanctions-check",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/sanctions-check at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:d52cc34ee7acbea3c5396c66297e54ac2be22367e702c11a4787366406e13e3b"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:e12a72e54a34dbed1a5b",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/page-metadata",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/page-metadata at amounts [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:ba68c353e7062af35a6dafdcddb489d2d1d2823c89db811cba90e7901c1ea690"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:dfbd9b1c8641738f04e8",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/liquidity-check",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/liquidity-check at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "1000000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:dc219e4e1a5f9f433341",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/counterparty-report",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/counterparty-report \u2014 amounts [('eip155:8453', '1000000')] -> [('eip155:8453', '100000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "5000000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "5000000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:d88b0c75b7a634a64638",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/fleet-check/pack \u2014 amounts [('eip155:8453', '5000000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '5000000')] -> [('eip155:8453', '100000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:215d93c502157730b5171105de66aa1ec3cdda906d36098b8c17e0440d00b838"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:d34fb7032369433d8189",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/entitlement-pack at amounts [('eip155:8453', '5000000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0090b40097ddaec4450ed1db0e4f77c5c8d35d5979227f1c8f467ab6907bb8a3"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:d2daa4aea4d01f4c7edc",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/wallet-ping",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/wallet-ping at amounts [('eip155:8453', '1000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:1ae3ea1c2fcfab473cbba06661395ab8cc08bf3804890a9e721f7345b835498f"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:d17afc8071473c458591",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/video-transcript",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/video-transcript at amounts [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "100000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:e0f4a22335643026b69b509ea02cdbd3a31eab5158eaddea8fa2ca1cc7379bdc"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:ceb4ec34855acad1697e",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/alert-pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/alert-pack at amounts [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "5000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "10000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:c7aab8c40be9e5defc7e",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/tube-search",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/tube-search \u2014 amounts [('eip155:8453', '10000')] -> [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "500000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:9d8fd5b2f961dbfe6b171e7aac8e1a90d9e43c65cef95b90e715911201160f77"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:bc39243cf7bc01a5ee2a",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/counterparty-report/batch at amounts [('eip155:8453', '500000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:6349bb2421aebe1bd3c91744bfc08fe8003fe8f453514c7cbb3cde0ec755b1b2"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0c5c17df4cf1543fd352ef911cdf717f0b846ba7dacb467c1a5e581b35e5d723"
+      },
+      "id": "urn:verdict-row:changelog:b32b94299e845a5f6c0e",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/wallet-snapshot (schema fingerprint sha256:0c5c17df4cf1543fd352ef911cdf717f0b846ba7dacb467c1a5e581b35e5d723 -> sha256:6349bb2421aebe1bd3c91744bfc08fe8003fe8f453514c7cbb3cde0ec755b1b2; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:6414925ed1f67f796dd7e00a54a288d2383c68e336c60f649f8f6d0ce6573edc"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:e0d8839f286424507fe260a75898a06c85c2400cd0f5b88e9e4e38fa5d06bf37"
+      },
+      "id": "urn:verdict-row:changelog:b137a8431319e837842d",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/allowance-audit",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/allowance-audit (schema fingerprint sha256:e0d8839f286424507fe260a75898a06c85c2400cd0f5b88e9e4e38fa5d06bf37 -> sha256:6414925ed1f67f796dd7e00a54a288d2383c68e336c60f649f8f6d0ce6573edc; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:b17364ccfaacb56bf397426a9afcfaa5bc4bbef3463554510fe4dd754bf05ce0"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "1000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:ca8f540bd44863ce9b201fd5bb96d973776045552fe3da4b555596ffe4b508c3"
+      },
+      "id": "urn:verdict-row:changelog:a7c1a302c38d4416a15f",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/gas-oracle",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/gas-oracle (schema fingerprint sha256:ca8f540bd44863ce9b201fd5bb96d973776045552fe3da4b555596ffe4b508c3 -> sha256:b17364ccfaacb56bf397426a9afcfaa5bc4bbef3463554510fe4dd754bf05ce0; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "1000000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:a5eb9f89806d458ed0dd",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/recheck/pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/recheck/pack \u2014 amounts [('eip155:8453', '1000000')] -> [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "750000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:a2db779503174b734d6f",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/orchestrate",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/orchestrate \u2014 amounts [('eip155:8453', '750000')] -> [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "250000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          },
+          {
+            "amount": "250000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:17851be19725f4e84e52c3fdbfadcf4fcb615d5523b2ae377e170906adce6987"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:a27c2d2ae6f2d29069f5",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/counterparty-report/deep at amounts [('eip155:8453', '250000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '250000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "20000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:fa2160118fee380ee44da66c70e933f902414221e1b763723de790ec6a1f152c"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "20000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:6c900bc287c82e97ad212150a31dae61f64ffeebc0681c8aa6edbc1da6c1fcb8"
+      },
+      "id": "urn:verdict-row:changelog:9e6bb42a8bfce1f0df8e",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/wallet-verdict (schema fingerprint sha256:6c900bc287c82e97ad212150a31dae61f64ffeebc0681c8aa6edbc1da6c1fcb8 -> sha256:fa2160118fee380ee44da66c70e933f902414221e1b763723de790ec6a1f152c; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "20000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:b5d6c9ed38869311e55530f4d703274a1d17e712b9b0fffa2f8d3fdc5caac2d2"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "20000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:fc5856ad3ac06869a30e2de215589a7452c7e10f3e322b5b93914d14a04cafa9"
+      },
+      "id": "urn:verdict-row:changelog:8e4fc230c9f92f1d3915",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/fleet-pass-20 (schema fingerprint sha256:fc5856ad3ac06869a30e2de215589a7452c7e10f3e322b5b93914d14a04cafa9 -> sha256:b5d6c9ed38869311e55530f4d703274a1d17e712b9b0fffa2f8d3fdc5caac2d2; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "100000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:a818089ef477c20f4be9e7a827ffc1f01e6df068b1721b894730dd7526deb0f0"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:8d41a4f7880690257bc6",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/pre-trade-pack at amounts [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "100000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:87157fc4c87490e8caba",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/fleet-check",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/fleet-check \u2014 amounts [('eip155:8453', '100000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '100000')] -> [('eip155:8453', '30000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:675b3a20cdd822b34f96c8d60659af2f18014e3592cf5a62f1c2fa6d72f65f4d"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:d9d7b98c1173f1e5f18c6623b7c44c7ff4c95fa847e72ad657092f3ce8cf24f9"
+      },
+      "id": "urn:verdict-row:changelog:85e88a97942d94c518f6",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/pre-trade-guard (schema fingerprint sha256:d9d7b98c1173f1e5f18c6623b7c44c7ff4c95fa847e72ad657092f3ce8cf24f9 -> sha256:675b3a20cdd822b34f96c8d60659af2f18014e3592cf5a62f1c2fa6d72f65f4d; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "50000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:f14ea5705069c5919e98bfb3e545fdda6dcf59aa2f3a3170e1df56142f456bf1"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:7cc888d84e40c59c14e4",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/counterparty-report/refresh at amounts [('eip155:8453', '50000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "9000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0ca2fda7f66c120f5237417b837fff23fdad075ccadf393c26fba245e137ed17"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:790e5c4d21a66b59ddc4",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/entitlement-pass at amounts [('eip155:8453', '9000000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:c0dbca2823bf86904075c66ebc000e6523dfd56792e02f092fe9fd79a7701cd9"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:8a84f0a73be660ab24deb9e5cb66a303feeff9c2ca4489c48dbde33ed8562610"
+      },
+      "id": "urn:verdict-row:changelog:6b6be32bff640a16a088",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/score-book",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/score-book (schema fingerprint sha256:8a84f0a73be660ab24deb9e5cb66a303feeff9c2ca4489c48dbde33ed8562610 -> sha256:c0dbca2823bf86904075c66ebc000e6523dfd56792e02f092fe9fd79a7701cd9; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:6852953484e9ba29ab81",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/ledger-dataset \u2014 amounts [('eip155:8453', '100000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:8a9be0558250b92ebb35424b7c995133fe42e79cc815657879a1b92640836baf"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:60df9b90fabb44647bab",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/url-unshorten",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/url-unshorten at amounts [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:73d51600e90cda37bf57c52e93a1096a349c74aae3e2587a9110cea21cf66657"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:5fe3f5b344d427ec98b5",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/index/history",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/index/history at amounts [('eip155:8453', '10000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "100000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:688d6475ec3a224b48397ac247d404801722446241742c990e36e9726f16c815"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:5d0099668e8396c987e5",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/due-diligence-pack at amounts [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:08991f8cf1b8b28daa8e9250f16e5cd331c88fdb33dfa846b6410510c5dcdb0f"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:5cba74858a23af3a20a7",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/page-to-markdown/batch at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:b9a0ea523c47644c8f142c68f6b85d2f109f7066afc63e576a939183053b24fa"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:5a36181cb54c3bffe1c4",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/recheck/plus at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0277dd3e1d842d864632b9bd5dd5859f972a2a2a9ad2d849dcc396da14af946d"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:576bc8fa5339a2f4469a",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/payto-pin/verify at amounts [('eip155:8453', '10000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      },
+      "id": "urn:verdict-row:changelog:51ed9dab832d94c44d33",
+      "kind": "manifest_changed",
+      "route": null,
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: fleet payTo changed from 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F to 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181 (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:dd649483af410a2491e306bc7081cfd4994de6b5496bee453111dc9539143573"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:50a79b4bfe49b258938e",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/repo-readme",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/repo-readme at amounts [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:1f996c27ea917104f635720d15db67cd395acd3229e1eb3d91757e042c9b0bac"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:9ce63ff3864af6ac0aa2a415b6b74a3567c90f324ec51aa968d75941c0534afc"
+      },
+      "id": "urn:verdict-row:changelog:4fbf720a04da3f47284e",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/agent-card-verify (schema fingerprint sha256:9ce63ff3864af6ac0aa2a415b6b74a3567c90f324ec51aa968d75941c0534afc -> sha256:1f996c27ea917104f635720d15db67cd395acd3229e1eb3d91757e042c9b0bac; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:1ef7e220754f991fc18371d2e092e8cdde12ff950b034ba8809cdb12728acde5"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:4d87f75bafd60b0d9d6a",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/counterparty-watch at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:be03011f95f03ae74da6c9c886d1f76b9bac834223825a5834b07c610388366b"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:191a6c9e9b0cb7713e0b8339a2b35b4e50d3a6d2e8cc518c15e0c28ffc6e69e9"
+      },
+      "id": "urn:verdict-row:changelog:4a4c0485a533d3545d14",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/receipt-verify",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/receipt-verify (schema fingerprint sha256:191a6c9e9b0cb7713e0b8339a2b35b4e50d3a6d2e8cc518c15e0c28ffc6e69e9 -> sha256:be03011f95f03ae74da6c9c886d1f76b9bac834223825a5834b07c610388366b; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:493d2279fe2de27f5126",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/index/changes",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/index/changes \u2014 amounts [('eip155:8453', '100000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:eed5f6eafeec4dac06942ac32acf959eb085549fe522f66c9cbba3cf7f761e70"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:46dcc69ba2428e9f007c",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/physical",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/physical at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "100000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:92c98d16ef79aae18a5abcbf57e2f477d6bb06eb7b5d8dbc7e5b8db71d18025b"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:461e76c1412b42205ca0",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/toolkit/pack at amounts [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "250000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:6b8d8019cface4fd9296670471c650d76af9dcb61dcfe64707a20e6955393158"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:453d13c0be2f7acfa9cc",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/orchestrate/deep at amounts [('eip155:8453', '250000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:87dae4a65af409a15dac7e63599ad69e0ebb3057f00edb01046ca5b4973475b9"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:43ec95b63e7fb6bb8c4d",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/feed-digest",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/feed-digest at amounts [('eip155:8453', '10000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:e3827189ef0620d9953a12f7fea60fa994372e5df62a650573c624209e691f38"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:427e08be64a6750560cd",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/tube-search/batch at amounts [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:4eb5177721fd4a14d9dcc5f0c38899d6e625435afb6d217b03f64aa4f4475470"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:3e49c06b875a25f249b5",
+      "kind": "route_added",
+      "route": "https://stall-row-production.up.railway.app/v1/video-details",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: route added \u2014 POST https://stall-row-production.up.railway.app/v1/video-details at amounts [('eip155:8453', '5000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:c88ae06ef23b5c39b1f3286fe1e9d41d837f810c8c9a69396341f4beb52bf726"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:104043f537ca717c705cdd7f831060355af884d145d42fffe9637b19154a9186"
+      },
+      "id": "urn:verdict-row:changelog:3d980b5e4c7fc6ec5978",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/flagged-paytos (schema fingerprint sha256:104043f537ca717c705cdd7f831060355af884d145d42fffe9637b19154a9186 -> sha256:c88ae06ef23b5c39b1f3286fe1e9d41d837f810c8c9a69396341f4beb52bf726; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0d617bb54861b39976e09d200d18684a32b4942c6f292b1a0389ee946a626701"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:318023f50618f10bde41b84773486ecb3210685918a84c8e92ee3e608631072c"
+      },
+      "id": "urn:verdict-row:changelog:3a3ffdbb536e841f30fa",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/repo-vitals",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/repo-vitals (schema fingerprint sha256:318023f50618f10bde41b84773486ecb3210685918a84c8e92ee3e608631072c -> sha256:0d617bb54861b39976e09d200d18684a32b4942c6f292b1a0389ee946a626701; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "50000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:27353cef7e16305c9005",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/job-scout",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/job-scout \u2014 amounts [('eip155:8453', '50000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:6e1cc8d5edc8b36c68db213863afbdcf828a7be8a6b3361750c1ff48cca8ea65"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:3e2d68e05d95afaf25eaddf2a855717c712cf1c968afecc3b5bf88a6a0c20674"
+      },
+      "id": "urn:verdict-row:changelog:243b019dee9c4aa956d3",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/guard",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/guard (schema fingerprint sha256:3e2d68e05d95afaf25eaddf2a855717c712cf1c968afecc3b5bf88a6a0c20674 -> sha256:6e1cc8d5edc8b36c68db213863afbdcf828a7be8a6b3361750c1ff48cca8ea65; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:b834f7d61fd7e3fd729c7c5f0fd2712e14ae486fa9228c65afe68ebf7e1e9267"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:4f7acf054a9ff6466d7a8574be4a5922f781cb644184d9a5a35ca358c6de0422"
+      },
+      "id": "urn:verdict-row:changelog:1d58e18059ad2fbad74a",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/recheck",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/recheck (schema fingerprint sha256:4f7acf054a9ff6466d7a8574be4a5922f781cb644184d9a5a35ca358c6de0422 -> sha256:b834f7d61fd7e3fd729c7c5f0fd2712e14ae486fa9228c65afe68ebf7e1e9267; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:186f9469a01a66902d17",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/card-smith",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/card-smith \u2014 amounts [('eip155:8453', '100000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:1db93cc6aed92be542043b024b472a5180ec0b121b032be71e1867868943bcd1"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:fc5856ad3ac06869a30e2de215589a7452c7e10f3e322b5b93914d14a04cafa9"
+      },
+      "id": "urn:verdict-row:changelog:15ef7383d7c1df53f668",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/fleet-pass",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/fleet-pass (schema fingerprint sha256:fc5856ad3ac06869a30e2de215589a7452c7e10f3e322b5b93914d14a04cafa9 -> sha256:1db93cc6aed92be542043b024b472a5180ec0b121b032be71e1867868943bcd1; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:028e7695071ac1ebe31169a7f6e6339d15b13c4f9b267c3fc73bea83eb9fc5ac"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:cdfd2e0e303ff7e36ea489bff1671e09dea04b22e432a97f6b23a07bc5755efa"
+      },
+      "id": "urn:verdict-row:changelog:15ced7c701474e23c2dd",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/grade-my-stall (schema fingerprint sha256:cdfd2e0e303ff7e36ea489bff1671e09dea04b22e432a97f6b23a07bc5755efa -> sha256:028e7695071ac1ebe31169a7f6e6339d15b13c4f9b267c3fc73bea83eb9fc5ac; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:02e570642ab197500e5dd7f96982458aa13380d5cbd4fc715c65da7926347393"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:adc39a3c94b97c544c97e9da7257964bf8c1b4e7c217fb93331a956f48df637f"
+      },
+      "id": "urn:verdict-row:changelog:119c3fb319bebeb1d148",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/tx-decoder",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/tx-decoder (schema fingerprint sha256:adc39a3c94b97c544c97e9da7257964bf8c1b4e7c217fb93331a956f48df637f -> sha256:02e570642ab197500e5dd7f96982458aa13380d5cbd4fc715c65da7926347393; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "1000000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:0bf8caf0e7f790fa695d",
+      "kind": "price_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: price changed on https://stall-row-production.up.railway.app/v1/ledger-dataset/full \u2014 amounts [('eip155:8453', '1000000')] -> [('eip155:8453', '100000')] (stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:145af6f91787d05c7305319c49c5ad99027dbc4b397eb83a65655855f565203e"
+      },
+      "at": "2026-12-06T07:50:56Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:ed87f17de3114d29fd209d0a04e80fbe3f754d1d1f76face6dbfd848ad150c8b"
+      },
+      "id": "urn:verdict-row:changelog:09ca0d537b231bc08c8c",
+      "kind": "manifest_changed",
+      "route": "https://stall-row-production.up.railway.app/v1/sign-read",
+      "source": "live-manifest",
+      "stall": "stall-row",
+      "summary": "stall-row: manifest terms changed on https://stall-row-production.up.railway.app/v1/sign-read (schema fingerprint sha256:ed87f17de3114d29fd209d0a04e80fbe3f754d1d1f76face6dbfd848ad150c8b -> sha256:145af6f91787d05c7305319c49c5ad99027dbc4b397eb83a65655855f565203e; stability manifest 2026-12-06.2)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          },
+          {
+            "amount": "30000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:29b4cb9e606236453499262f7122774c8d261d91c6688520019c338e270e42b7"
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:fcfb518b7559f91d431c",
+      "kind": "route_added",
+      "route": "https://token-verdict-production.up.railway.app/v1/second-opinion",
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: route added \u2014 POST https://token-verdict-production.up.railway.app/v1/second-opinion at amounts [('eip155:8453', '30000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '30000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": {
+        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      },
+      "id": "urn:verdict-row:changelog:a44bccf4779d47f3313f",
+      "kind": "manifest_changed",
+      "route": null,
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: fleet payTo changed from 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F to 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181 (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "50000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "50000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:9f21e79a05c262798e91",
+      "kind": "price_changed",
+      "route": "https://token-verdict-production.up.railway.app/v1/pre-trade",
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: price changed on https://token-verdict-production.up.railway.app/v1/pre-trade \u2014 amounts [('eip155:8453', '50000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '50000')] -> [('eip155:8453', '30000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '30000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "30000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          },
+          {
+            "amount": "30000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:0de234a011b10eab7fa29c19363e04ba8e472b3bd9284edf3b5314c4e3dfea42"
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:9012d63b155414dba6dc",
+      "kind": "route_added",
+      "route": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: route added \u2014 POST https://token-verdict-production.up.railway.app/v1/verdict-watch at amounts [('eip155:8453', '30000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '30000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "accepts": [
+          {
+            "amount": "20000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+          },
+          {
+            "amount": "20000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:a135647ab4c503e0f2339ff96fb11fa44988ae7f734eebccb3d0026690d4cab6"
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": {
+        "accepts": [
+          {
+            "amount": "20000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "network": "eip155:8453",
+            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+          },
+          {
+            "amount": "20000",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
+          }
+        ],
+        "method": "POST",
+        "schema_fingerprint": "sha256:004c0605d29371aded9a70cd87dd90b91c799433047c9b0c0da43e4801461862"
+      },
+      "id": "urn:verdict-row:changelog:8f3b72b548fcc206bc69",
+      "kind": "manifest_changed",
+      "route": "https://token-verdict-production.up.railway.app/v1/verdict",
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: manifest terms changed on https://token-verdict-production.up.railway.app/v1/verdict (schema fingerprint sha256:004c0605d29371aded9a70cd87dd90b91c799433047c9b0c0da43e4801461862 -> sha256:a135647ab4c503e0f2339ff96fb11fa44988ae7f734eebccb3d0026690d4cab6; stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T06:34:23Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "200000"
+          ],
+          [
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "200000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:7d4c5ab579e725fa91c8",
+      "kind": "price_changed",
+      "route": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
+      "source": "live-manifest",
+      "stall": "token-verdict",
+      "summary": "token-verdict: price changed on https://token-verdict-production.up.railway.app/v1/batch-verdict \u2014 amounts [('eip155:8453', '200000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '200000')] -> [('eip155:8453', '100000'), ('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', '100000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+      },
+      "at": "2026-12-06T04:48:17Z",
+      "at_precision": "exact",
+      "before": {
+        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      },
+      "id": "urn:verdict-row:changelog:fbe0f4bc367d0802a44d",
+      "kind": "manifest_changed",
+      "route": null,
+      "source": "live-manifest",
+      "stall": "list-smith",
+      "summary": "list-smith: fleet payTo changed from 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F to 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181 (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T04:48:17Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:c9670c69ba581c57e2dd",
+      "kind": "price_changed",
+      "route": "https://list-smith-production.up.railway.app/v1/grade",
+      "source": "live-manifest",
+      "stall": "list-smith",
+      "summary": "list-smith: price changed on https://list-smith-production.up.railway.app/v1/grade \u2014 amounts [('eip155:8453', '100000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "100000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T04:48:17Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "500000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:890ce8c899d1af002e7e",
+      "kind": "price_changed",
+      "route": "https://list-smith-production.up.railway.app/v1/fix",
+      "source": "live-manifest",
+      "stall": "list-smith",
+      "summary": "list-smith: price changed on https://list-smith-production.up.railway.app/v1/fix \u2014 amounts [('eip155:8453', '500000')] -> [('eip155:8453', '100000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "30000"
+          ]
+        ]
+      },
+      "at": "2026-12-06T04:48:10Z",
+      "at_precision": "exact",
+      "before": {
+        "amounts": [
+          [
+            "eip155:8453",
+            "50000"
+          ]
+        ]
+      },
+      "id": "urn:verdict-row:changelog:a9c9aa75cc29d5db8f6f",
+      "kind": "price_changed",
+      "route": "https://route-verdict-production.up.railway.app/v1/check",
+      "source": "live-manifest",
+      "stall": "route-verdict",
+      "summary": "route-verdict: price changed on https://route-verdict-production.up.railway.app/v1/check \u2014 amounts [('eip155:8453', '50000')] -> [('eip155:8453', '30000')] (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+      },
+      "at": "2026-12-06T04:48:10Z",
+      "at_precision": "exact",
+      "before": {
+        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      },
+      "id": "urn:verdict-row:changelog:7f70864af7b11ea96bc7",
+      "kind": "manifest_changed",
+      "route": null,
+      "source": "live-manifest",
+      "stall": "route-verdict",
+      "summary": "route-verdict: fleet payTo changed from 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F to 0x4e31ec77ca099fd95cbc1c4042ca26a249a38181 (stability manifest 2026-12-06.1)."
+    },
+    {
+      "after": {
         "amount_units": "100000"
       },
       "at": "2026-11-23T14:27:35Z",
@@ -1076,7 +3227,7 @@
       "summary": "Pre-Trade Guard launched: POST /v1/guard at $0.01 (10000 units) on StallRow."
     }
   ],
-  "generated_at": "2026-11-23T14:27:35Z",
+  "generated_at": "2026-12-07T14:32:13Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "atom": "https://stall-row-production.up.railway.app/changelog.atom",
@@ -1086,6 +3237,6 @@
   "kind": "verdict-row-changelog/v1",
   "title": "Verdict Row \u2014 Public Changelog",
   "totals": {
-    "entries": 73
+    "entries": 158
   }
 }
