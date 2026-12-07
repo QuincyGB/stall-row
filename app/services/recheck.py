@@ -398,6 +398,37 @@ class WatchStore:
                 )
                 """
             )
+            # Comeback codes (Next-20 Round 2 item 12,
+            # services/comeback.py): one single-use code per
+            # radar-quiet returning wallet, bound to that wallet at
+            # mint; a redemption row is written at spend time
+            # (reserve-then-run) and is the delivery ledger's
+            # funding ref for the comeback-funded delivery.
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS comeback_codes (
+                    code TEXT PRIMARY KEY,
+                    wallet TEXT NOT NULL,
+                    created_epoch REAL NOT NULL,
+                    expires_epoch REAL NOT NULL,
+                    redeemed_epoch REAL
+                )
+                """
+            )
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS comeback_redemptions (
+                    redemption_id TEXT PRIMARY KEY,
+                    code TEXT NOT NULL,
+                    wallet TEXT NOT NULL,
+                    route TEXT NOT NULL,
+                    list_units INTEGER NOT NULL,
+                    comeback_units INTEGER NOT NULL,
+                    created_epoch REAL NOT NULL,
+                    refunded INTEGER NOT NULL DEFAULT 0
+                )
+                """
+            )
             self._conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS entitlements (
@@ -3707,6 +3738,192 @@ class WatchStore:
             self._conn.execute(
                 "UPDATE fleet_pass_debits SET refunded = 1 WHERE debit_id = ?",
                 (debit_id,),
+            )
+            self._conn.commit()
+            return True
+
+    # --- comeback codes (Next-20 Round 2 item 12) -------------------
+    # The win-back credential services/comeback.py specifies: minted
+    # by the delivery layer into a radar-quiet returning wallet's own
+    # delivery, bound to that wallet, single-use, 30-day expiry.
+    # Spend is reserve-then-run exactly like a pass debit: the
+    # redemption row lands BEFORE the handler runs (and is the
+    # delivery ledger's funding ref), and refund_comeback_redemption
+    # restores the code when our side fails — never a charge for
+    # our failure.
+
+    def _comeback_view(self, row, now_epoch: float | None = None) -> dict:
+        now = time.time() if now_epoch is None else now_epoch
+        return {
+            "code": row[0],
+            "wallet": row[1],
+            "created_at": _iso_of(row[2]),
+            "expires_at": _iso_of(row[3]),
+            "expired": now >= row[3],
+            "redeemed": row[4] is not None,
+            "redeemed_at": _iso_of(row[4]) if row[4] is not None else None,
+        }
+
+    def mint_comeback_code(
+        self, wallet: str, now_epoch: float | None = None
+    ) -> dict:
+        """Mint the comeback code for one eligible wallet. At most
+        ONE live (unredeemed, unexpired) code per wallet: a wallet
+        that already holds one gets that same code back, so repeat
+        deliveries re-surface it instead of stacking codes."""
+        from . import comeback as comeback_svc
+
+        now = time.time() if now_epoch is None else now_epoch
+        wallet = wallet.lower()
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT code, wallet, created_epoch, expires_epoch, "
+                "redeemed_epoch FROM comeback_codes WHERE wallet = ? "
+                "AND redeemed_epoch IS NULL AND expires_epoch > ? "
+                "ORDER BY created_epoch DESC LIMIT 1",
+                (wallet, now),
+            ).fetchone()
+            if row is not None:
+                return self._comeback_view(row, now)
+            for _attempt in range(3):
+                code = comeback_svc.CODE_PREFIX + secrets.token_hex(16)
+                cur = self._conn.execute(
+                    "INSERT OR IGNORE INTO comeback_codes "
+                    "(code, wallet, created_epoch, expires_epoch) "
+                    "VALUES (?, ?, ?, ?)",
+                    (
+                        code,
+                        wallet,
+                        now,
+                        now + comeback_svc.CODE_TTL_DAYS * 86_400,
+                    ),
+                )
+                self._conn.commit()
+                if cur.rowcount == 1:
+                    row = self._conn.execute(
+                        "SELECT code, wallet, created_epoch, "
+                        "expires_epoch, redeemed_epoch FROM "
+                        "comeback_codes WHERE code = ?",
+                        (code,),
+                    ).fetchone()
+                    return self._comeback_view(row, now)
+            raise RuntimeError("could not mint a unique comeback code")
+
+    def get_comeback_code(self, code: str) -> dict | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT code, wallet, created_epoch, expires_epoch, "
+                "redeemed_epoch FROM comeback_codes WHERE code = ?",
+                (code,),
+            ).fetchone()
+        return self._comeback_view(row) if row is not None else None
+
+    def live_comeback_code(self, wallet: str) -> dict | None:
+        """The wallet's live (unredeemed, unexpired) code, if any."""
+        now = time.time()
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT code, wallet, created_epoch, expires_epoch, "
+                "redeemed_epoch FROM comeback_codes WHERE wallet = ? "
+                "AND redeemed_epoch IS NULL AND expires_epoch > ? "
+                "ORDER BY created_epoch DESC LIMIT 1",
+                (wallet.lower(), now),
+            ).fetchone()
+        return self._comeback_view(row, now) if row is not None else None
+
+    def spend_comeback_code(
+        self, code: str, route: str, now_epoch: float | None = None
+    ) -> dict:
+        """Atomically spend one comeback code for a recheck-family
+        call about to run. Raises PackError (unknown 404 / expired
+        410 / already redeemed 409 / route out of scope 422) without
+        spending anything. Returns the redemption view plus the
+        redemption_id a refund (and the delivery ledger) must cite."""
+        from . import comeback as comeback_svc
+
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT code, wallet, created_epoch, expires_epoch, "
+                "redeemed_epoch FROM comeback_codes WHERE code = ?",
+                (code,),
+            ).fetchone()
+            if row is None:
+                raise PackError(
+                    "unknown_comeback_code", "unknown comeback code", 404
+                )
+            if row[4] is not None:
+                raise PackError(
+                    "comeback_code_redeemed",
+                    "this comeback code has already been redeemed",
+                    409,
+                )
+            if now >= row[3]:
+                raise PackError(
+                    "comeback_code_expired",
+                    "this comeback code has expired",
+                    410,
+                )
+            if not comeback_svc.is_comeback_route(route):
+                raise PackError(
+                    "comeback_route_not_eligible",
+                    "comeback codes fund /v1/recheck and "
+                    "/v1/recheck/plus only",
+                    422,
+                )
+            redemption_id = "cbr_" + secrets.token_hex(12)
+            self._conn.execute(
+                "UPDATE comeback_codes SET redeemed_epoch = ? "
+                "WHERE code = ? AND redeemed_epoch IS NULL",
+                (now, code),
+            )
+            self._conn.execute(
+                "INSERT INTO comeback_redemptions "
+                "(redemption_id, code, wallet, route, list_units, "
+                "comeback_units, created_epoch, refunded) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, 0)",
+                (
+                    redemption_id,
+                    code,
+                    row[1],
+                    route,
+                    comeback_svc.list_units(route),
+                    comeback_svc.comeback_units(route),
+                    now,
+                ),
+            )
+            self._conn.commit()
+            return {
+                "redemption_id": redemption_id,
+                "code": code,
+                "wallet": row[1],
+                "route": route,
+                "list_units": comeback_svc.list_units(route),
+                "comeback_units": comeback_svc.comeback_units(route),
+                "redeemed_at": _iso_of(now),
+            }
+
+    def refund_comeback_redemption(self, redemption_id: str) -> bool:
+        """Restore a spent code after our side failed to deliver.
+        Idempotent: a second refund of the same redemption is a
+        no-op. Returns True when a refund actually landed."""
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT code, refunded FROM comeback_redemptions "
+                "WHERE redemption_id = ?",
+                (redemption_id,),
+            ).fetchone()
+            if row is None or row[1]:
+                return False
+            self._conn.execute(
+                "UPDATE comeback_codes SET redeemed_epoch = NULL "
+                "WHERE code = ?",
+                (row[0],),
+            )
+            self._conn.execute(
+                "UPDATE comeback_redemptions SET refunded = 1 "
+                "WHERE redemption_id = ?",
+                (redemption_id,),
             )
             self._conn.commit()
             return True

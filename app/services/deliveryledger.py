@@ -71,6 +71,9 @@ _REF_TABLES = {
     # W3 Build 1: an entitlement-funded delivery's ref is its
     # entitlement_debits debit_id (services/entitlement.py).
     "entitlement": ("entitlement_debits", "debit_id"),
+    # Next-20 Round 2 item 12: a comeback-funded delivery's ref is
+    # its comeback_redemptions redemption_id (services/comeback.py).
+    "comeback": ("comeback_redemptions", "redemption_id"),
 }
 
 
@@ -405,6 +408,24 @@ def build_payload(
     }
     if credential is not None:
         kind, ref = credential
+        if kind == "comeback":
+            # Item 12: a comeback redemption is attributed to the
+            # BOUND WALLET (not a pseudo-payer), at the comeback
+            # price the middleware stashed on request.state — the
+            # radar reads funding="comeback" + payer=wallet as the
+            # flagged wallet's redemption.
+            return {
+                **base,
+                "amount_units": int(
+                    getattr(request.state, "comeback_amount_units", None)
+                    or base["amount_units"]
+                ),
+                "payer": ref,
+                "tx": None,
+                "network": None,
+                "funding": "comeback",
+                "ref": debit_id or ref,
+            }
         funding = {
             "fleet-pass": "fleet_pass",
             "recheck-pack": "recheck_pack",

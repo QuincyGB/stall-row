@@ -136,6 +136,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import time
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -170,7 +171,7 @@ from x402.server import x402ResourceServer
 from .blockscout import Blockscout
 from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
 from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
-from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, llms_txt, route_extension, skill_md, x402_manifest
+from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, fleet_pass_landing, llms_txt, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
 from .evidence_bundle import attach_evidence_bundle
 from . import samples as samples_svc
@@ -183,6 +184,7 @@ from .services import hosted_mcp as hosted_mcp_svc
 from .services import counterparty as counterparty_svc
 from .services import counterparty_deep as counterparty_deep_svc
 from .services import counterparty_solana as counterparty_solana_svc
+from .services import comeback as comeback_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -368,9 +370,30 @@ _CHALLENGE_PASS_EXEMPT = {
 def _route_extensions(path: str) -> dict:
     extensions = {"bazaar": route_extension(path)}
     if path not in _CHALLENGE_PASS_EXEMPT:
+        # Item 14 (Round 2): /v1/orchestrate/deep — the fleet's
+        # priciest per-call route — presents the pass FIRST.
         extensions["fleet-pass"] = fleet_pass_extension(
-            PRICE_UNITS[path], settings.prices[path]
+            PRICE_UNITS[path],
+            settings.prices[path],
+            pass_first=(path == "/v1/orchestrate/deep"),
         )
+        if path in comeback_svc.COMEBACK_ROUTES:
+            # Item 12 (Round 2): the recheck family also carries
+            # the comeback extension (the standing quiet-buyer
+            # win-back signal) and a second-purchase offer line in
+            # the fleet-pass extension — the personalised offer
+            # itself rides the second purchase's own delivery (see
+            # services/loop_offer.py), since an unpaid challenge
+            # cannot know its payer.
+            extensions["comeback"] = comeback_svc.extension()
+            calls = fleetpass_svc.PASS_PRICE_UNITS // PRICE_UNITS[path]
+            extensions["fleet-pass"]["info"]["second_purchase_offer"] = (
+                "Buying this route for the second time at this stall? "
+                "That delivery carries a personalised Fleet Pass "
+                f"offer: at this route's list price a $5 pass covers "
+                f"{calls} calls. The full catalogue is at GET "
+                "https://stall-row-production.up.railway.app/fleet-pass."
+            )
     return extensions
 
 
@@ -517,6 +540,29 @@ async def _request_pack_id(request: Request) -> str:
     return ""
 
 
+COMEBACK_HEADER = comeback_svc.CODE_HEADER
+
+
+async def _request_comeback_code(request: Request) -> str:
+    """The comeback code a recheck-family call presents, if any:
+    the X-Comeback-Code header, or the body's comeback_code field —
+    the same presentation shape as the pack ids."""
+    header = request.headers.get(COMEBACK_HEADER)
+    if header and header.strip():
+        return header.strip()
+    try:
+        body = await request.body()
+        if body:
+            data = json.loads(body)
+            if isinstance(data, dict):
+                code = data.get("comeback_code")
+                if isinstance(code, str) and code.strip():
+                    return code.strip()
+    except Exception:  # noqa: BLE001 — an unreadable body is just "no code"
+        pass
+    return ""
+
+
 TOOLKIT_PACK_HEADER = "x-toolkit-pack"
 TOOLKIT_PATHS = frozenset(recheck_svc.TOOLKIT_PACK_ROUTES)
 # Batch routes (buyer analysis 2026-11-05): priced, Fleet-Pass
@@ -614,17 +660,47 @@ def _record_loop_delivery(request: Request, credential: tuple[str, str] | None):
     """Record one settled/funded delivery in the payer memory and
     return the personalised-history snapshot for a RETURNING payer
     (None for a first-timer, an anonymous delivery, or any store
-    failure — the loop block must never break a paid delivery)."""
-    if credential is not None:
+    failure — the loop block must never break a paid delivery).
+
+    Round 2 item 12 rides here, at the one layer every funding path
+    passes through: the snapshot is marked `is_second_purchase` when
+    this delivery is the payer's second-ever at this stall (the
+    loop block then carries the personalised Fleet Pass offer), and
+    for an EVM wallet whose PRE-delivery history meets the radar's
+    quiet-buyer definition (>= 2 prior purchases, last one >= 14
+    days ago — services/comeback.py) a comeback code is minted /
+    re-surfaced into the snapshot so the return delivery itself
+    carries it. A comeback-funded delivery records under its bound
+    wallet at the comeback price, never under a pseudo-identity."""
+    if credential is not None and credential[0] == "comeback":
+        identity = credential[1]  # the bound wallet
+        units = int(
+            getattr(request.state, "comeback_amount_units", None)
+            or PRICE_UNITS[request.url.path]
+        )
+    elif credential is not None:
         identity = f"{credential[0]}:{credential[1]}"
+        units = PRICE_UNITS[request.url.path]
     else:
         identity = _payer_wallet(request)
+        units = PRICE_UNITS[request.url.path]
     if identity is None:
         return None
     try:
-        snapshot = _recheck_store.record_payer_delivery(
-            identity, request.url.path, PRICE_UNITS[request.url.path]
+        pre = (
+            _recheck_store.payer_history(identity)
+            if identity.startswith("0x")
+            else None
         )
+        snapshot = _recheck_store.record_payer_delivery(
+            identity, request.url.path, units
+        )
+        if snapshot["prior_calls"] == 1:
+            snapshot["is_second_purchase"] = True
+        if pre is not None and comeback_svc.eligible(pre, time.time()):
+            snapshot["comeback_code"] = _recheck_store.mint_comeback_code(
+                identity
+            )
     except Exception:  # noqa: BLE001 — memory is additive, never fatal
         log.exception("payer history record failed")
         return None
@@ -811,6 +887,61 @@ async def x402_middleware(request: Request, call_next):
             await _record_delivery_or_raise(
                 request, response, credential=("recheck-pack", pack_id)
             )
+            return response
+    # A recheck-family call presenting a comeback code is charged
+    # at the comeback price (half list) from the comeback credit
+    # (Next-20 Round 2 item 12, services/comeback.py): spend the
+    # code BEFORE the handler runs (reserve-then-run; the redemption
+    # row is the delivery ledger's funding ref) and restore it when
+    # the response is a failure — never a charge for our failure,
+    # and a presented-but-invalid code is a plain refusal, NEVER a
+    # silent fallback to a per-call charge. The recheck pack bypass
+    # above runs first: a call presenting both spends the pack.
+    if (
+        request.method == "POST"
+        and request.url.path in comeback_svc.COMEBACK_ROUTES
+    ):
+        comeback_code = await _request_comeback_code(request)
+        if comeback_code:
+            try:
+                redemption = _recheck_store.spend_comeback_code(
+                    comeback_code, request.url.path
+                )
+            except recheck_svc.PackError as e:
+                return JSONResponse(
+                    {"error": e.message, "code": e.code},
+                    status_code=e.http_status,
+                )
+            request.state.comeback_amount_units = redemption["comeback_units"]
+            try:
+                response = await call_next(request)
+            except Exception:
+                _recheck_store.refund_comeback_redemption(
+                    redemption["redemption_id"]
+                )
+                raise
+            if response.status_code >= 400:
+                _recheck_store.refund_comeback_redemption(
+                    redemption["redemption_id"]
+                )
+                return response
+            try:
+                response = await _attach_loop_offer(
+                    request,
+                    response,
+                    credential=("comeback", redemption["wallet"]),
+                )
+                await _record_delivery_or_raise(
+                    request,
+                    response,
+                    credential=("comeback", redemption["wallet"]),
+                    debit_id=redemption["redemption_id"],
+                )
+            except Exception:
+                _recheck_store.refund_comeback_redemption(
+                    redemption["redemption_id"]
+                )
+                raise
             return response
     # Same bypass for the toolkit routes presenting a toolkit pack
     # id: paid from the pack, validated by the handler against the
@@ -1377,6 +1508,16 @@ class RecheckRequest(BaseModel):
         description=(
             "Optional recheck pack id (or send the X-Recheck-Pack header): "
             "spends one pack credit instead of the per-call payment"
+        ),
+    )
+    comeback_code: str | None = Field(
+        default=None,
+        description=(
+            "Optional comeback code (or send the X-Comeback-Code "
+            "header): a single-use code issued in-band to a returning "
+            "repeat buyer (see the challenge's comeback extension); "
+            "spends the comeback credit at half list instead of the "
+            "per-call payment"
         ),
     )
 
@@ -6703,6 +6844,53 @@ async def quote():
         "payTo": settings.pay_to,
         "protocol": "x402 v2 (exact scheme)",
     }
+
+
+@app.get("/fleet-pass")
+async def fleet_pass_landing_page(request: Request):
+    """Free: the Fleet Pass landing (Next-20 Round 2 item 14) —
+    both pass tiers, the spend terms exactly as the ledger enforces
+    them, and the per-route calls-covered math for every route in
+    the pass price table, all derived in discovery.fleet_pass_landing
+    from the enforcing constants. JSON by default; a small HTML
+    rendering when the caller accepts text/html. A free read, NOT a
+    priced route: it never enters PRICE_UNITS or the priced counts."""
+    catalogue = fleet_pass_landing()
+    accept = request.headers.get("accept") or ""
+    if "text/html" not in accept:
+        return catalogue
+    rows = "".join(
+        "<tr><td>{service}</td><td>{route}</td><td>${list}</td>"
+        "<td>{c5}</td><td>{c20}</td></tr>".format(
+            service=r["service"],
+            route=r["route"],
+            list=r["list_usd"],
+            c5=r["calls_covered_by_5"],
+            c20=r["calls_covered_by_20"],
+        )
+        for r in catalogue["routes"]
+    )
+    ex = catalogue["example_math"]
+    html = (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        "<title>Fleet Pass — Verdict Row</title></head><body>"
+        "<h1>Fleet Pass</h1>"
+        f"<p>{catalogue['what_it_is']}</p>"
+        "<p>Tiers: $5 pass (POST /v1/fleet-pass) and $20 working pass "
+        "(POST /v1/fleet-pass-20); both 90-day expiry. Spend by "
+        "presenting the pass id in the x-fleet-pass header; balance "
+        "at POST /v1/fleet-pass/balance.</p>"
+        f"<p>Example — {ex['route']}: pay ${ex['per_call_usd']} per "
+        f"call, or a $5 Fleet Pass covering {ex['calls_covered_by_5']} "
+        f"calls of this route ($20 pass: {ex['calls_covered_by_20']}).</p>"
+        "<table><thead><tr><th>Service</th><th>Route</th>"
+        "<th>List price</th><th>Calls per $5 pass</th>"
+        "<th>Calls per $20 pass</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table>"
+        f"<p>{catalogue['not_covered']}</p>"
+        "</body></html>"
+    )
+    return HTMLResponse(html)
 
 
 @app.get("/v1/fleet-card")

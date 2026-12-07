@@ -201,6 +201,93 @@ def _utility_offer(payer: dict) -> dict:
     }
 
 
+def _comeback_offer(payer: dict) -> dict | None:
+    """The comeback-code section of a returning payer's block
+    (Next-20 Round 2 item 12): present ONLY when the delivery layer
+    minted (or re-surfaced) a live comeback code for this wallet —
+    `payer["comeback_code"]` is the store's code view, attached by
+    app/main.py's _record_loop_delivery at the eligibility moment
+    (radar quiet-buyer returning). The code itself rides ONLY here,
+    in the bound wallet's own delivery — the in-band channel."""
+    code = payer.get("comeback_code")
+    if not code:
+        return None
+    from . import comeback as comeback_svc
+
+    routes = {
+        r: {
+            "list_usd": _usd(comeback_svc.list_units(r)),
+            "comeback_usd": _usd(comeback_svc.comeback_units(r)),
+        }
+        for r in comeback_svc.COMEBACK_ROUTES
+    }
+    line = (
+        "Welcome back — this wallet went quiet for "
+        f"{comeback_svc.QUIET_DAYS}+ days after repeat purchases, so "
+        "this delivery carries a comeback code: present it in the "
+        f"{comeback_svc.CODE_HEADER} header on your next POST "
+        "/v1/recheck or /v1/recheck/plus and that call is charged "
+        "at half list ($0.0025 instead of $0.005; $0.015 instead of "
+        "$0.03), paid from the comeback credit — no per-call "
+        "payment for that call. Single-use, bound to this wallet, "
+        f"expires {code['expires_at']}."
+    )
+    return {
+        "line": line,
+        "offer_id": "comeback_code",
+        "code": code["code"],
+        "header": comeback_svc.CODE_HEADER,
+        "body_field": "comeback_code",
+        "routes": routes,
+        "expires_at": code["expires_at"],
+        "single_use": True,
+        "wallet_bound": True,
+    }
+
+
+def _second_purchase_pass_offer(payer: dict, route: str | None) -> dict | None:
+    """The second-purchase Fleet Pass offer (Next-20 Round 2 item
+    12b): present ONLY on the delivery that IS the payer's second
+    purchase at this stall (the delivery layer marks the snapshot
+    `is_second_purchase`). Real pass math for the route just
+    bought, derived from the enforcing constants — floor(pass /
+    list price) calls, exactly like the 402 extension's line."""
+    if not payer.get("is_second_purchase") or not route:
+        return None
+    price_units = PRICE_UNITS.get(route)
+    if not price_units:
+        return None
+    pass_units = fleetpass_svc.PASS_PRICE_UNITS
+    working_units = fleetpass_svc.PASS_V2_PRICE_UNITS
+    calls_5 = pass_units // price_units
+    calls_20 = working_units // price_units
+    line = (
+        "That was your second purchase at this stall — the moment "
+        "a Fleet Pass starts paying for itself: the $5 pass "
+        f"({CANONICAL_BASE}/v1/fleet-pass, 90-day expiry) spends at "
+        f"list price on every per-call route across all five fleet "
+        f"stalls, and at this route's ${_usd(price_units):.3f} list "
+        f"price it covers {calls_5} calls (the $20 pass covers "
+        f"{calls_20}). Present the pass id in the x-fleet-pass "
+        "header instead of paying per call."
+    )
+    return {
+        "line": line,
+        "offer_id": "fleet_pass_second_purchase",
+        "route": "/v1/fleet-pass",
+        "method": "POST",
+        "buy": f"{CANONICAL_BASE}/v1/fleet-pass",
+        "landing": f"{CANONICAL_BASE}/fleet-pass",
+        "pass_price_usd": _usd(pass_units),
+        "working_pass_price_usd": _usd(working_units),
+        "this_route_list_usd": _usd(price_units),
+        "calls_covered_by_5": calls_5,
+        "calls_covered_by_20": calls_20,
+        "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
+        "header": fleetpass_svc.PASS_HEADER,
+    }
+
+
 def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
     """The loop block for a StallRow delivery. All repeat products
     named here live on StallRow itself. With a `payer` history
@@ -319,6 +406,12 @@ def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
         block["returning_payer"] = _returning_payer_block(payer, route)
         if route in UTILITY_ROUTES:
             block["returning_payer"]["utility_offer"] = _utility_offer(payer)
+        comeback_offer = _comeback_offer(payer)
+        if comeback_offer is not None:
+            block["returning_payer"]["comeback_offer"] = comeback_offer
+        pass_offer = _second_purchase_pass_offer(payer, route)
+        if pass_offer is not None:
+            block["returning_payer"]["fleet_pass_offer"] = pass_offer
     return block
 
 

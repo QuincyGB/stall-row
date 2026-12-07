@@ -3102,7 +3102,9 @@ A2A_X402_EXTENSION = {
 }
 
 
-def fleet_pass_extension(price_units: int, price_display: str) -> dict:
+def fleet_pass_extension(
+    price_units: int, price_display: str, *, pass_first: bool = False
+) -> dict:
     """Fleet Pass value line for the 402 challenge (Next-20 item 13).
 
     Fleet Pass is the prepaid USDC balance sold HERE
@@ -3118,34 +3120,151 @@ def fleet_pass_extension(price_units: int, price_display: str) -> dict:
     than in resource.description, which CDP caps at 500 chars.
     Prepaid products (pass/entitlement/pack buys) are exempt — a
     pass cannot buy a pass — and their challenges carry no line.
+
+    `pass_first` (Next-20 Round 2 item 14, /v1/orchestrate/deep
+    only): the same real terms, presented pass-first — the honest
+    per-call-vs-pass comparison leads, because at the fleet's
+    priciest per-call route the pass is the rational default for
+    anyone who will call more than a handful of times. All figures
+    are the same derived floor(pass / list price) math.
     """
     calls_5 = 5_000_000 // price_units if price_units else 0
     calls_20 = 20_000_000 // price_units if price_units else 0
-    line = (
-        "Fleet Pass: this call is free with a Fleet Pass \u2014 $5 of "
-        "prepaid credit (POST /v1/fleet-pass here, 90-day expiry) "
-        "spends at list price on every per-call route across all five "
-        f"fleet stalls; at this route's {price_display} list price a "
-        f"$5 pass covers {calls_5} calls and a $20 pass covers "
-        f"{calls_20}. Present the pass id in the x-fleet-pass header "
-        "instead of paying per call. On StallRow, entitlement credits "
-        "also pay 1 credit per call: $5 pack = 1,000 credits / 90 days "
-        "(POST /v1/entitlement-pack), $9 pass = 1,800 credits / 30 "
-        "days (POST /v1/entitlement-pass)."
-    )
+    if pass_first:
+        line = (
+            f"Pay {price_display} per call, or cover it with a Fleet "
+            "Pass: $5 of prepaid credit (POST /v1/fleet-pass here, "
+            "90-day expiry) spends at list price on every per-call "
+            "route across all five fleet stalls, so at this route's "
+            f"{price_display} list price a $5 pass covers {calls_5} "
+            f"calls and a $20 pass covers {calls_20} \u2014 this call is "
+            "free with a Fleet Pass once you hold one. Present the "
+            "pass id in the x-fleet-pass header instead of paying "
+            "per call. Full pass catalogue + per-route math: GET "
+            "https://stall-row-production.up.railway.app/fleet-pass. "
+            "On StallRow, entitlement credits also pay 1 credit per "
+            "call: $5 pack = 1,000 credits / 90 days (POST "
+            "/v1/entitlement-pack), $9 pass = 1,800 credits / 30 days "
+            "(POST /v1/entitlement-pass)."
+        )
+    else:
+        line = (
+            "Fleet Pass: this call is free with a Fleet Pass \u2014 $5 of "
+            "prepaid credit (POST /v1/fleet-pass here, 90-day expiry) "
+            "spends at list price on every per-call route across all five "
+            f"fleet stalls; at this route's {price_display} list price a "
+            f"$5 pass covers {calls_5} calls and a $20 pass covers "
+            f"{calls_20}. Present the pass id in the x-fleet-pass header "
+            "instead of paying per call. On StallRow, entitlement credits "
+            "also pay 1 credit per call: $5 pack = 1,000 credits / 90 days "
+            "(POST /v1/entitlement-pack), $9 pass = 1,800 credits / 30 "
+            "days (POST /v1/entitlement-pass)."
+        )
+    info = {
+        "description": line,
+        "product": "Fleet Pass",
+        "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
+        "landing": "GET https://stall-row-production.up.railway.app/fleet-pass",
+        "pass_price_usd": "5.00",
+        "pass_credit_usd": "5.00",
+        "working_pass_price_usd": "20.00",
+        "expiry_days": 90,
+        "debit": "list price per call, from pass balance",
+        "header": "x-fleet-pass",
+        "entitlement": "StallRow also honors entitlement credits, 1 per call: pack $5 = 1,000 credits / 90 days; pass $9 = 1,800 credits / 30 days",
+    }
+    if pass_first:
+        info["presentation"] = "pass_first"
+        info["comparison"] = (
+            f"per-call {price_display} vs $5 Fleet Pass covering "
+            f"{calls_5} calls of this route ($20 pass: {calls_20})"
+        )
+    return {"info": info}
+
+
+def fleet_pass_landing() -> dict:
+    """The Fleet Pass catalogue behind GET /fleet-pass (Next-20
+    Round 2 item 14): both tiers, the terms exactly as the ledger
+    enforces them, and the per-route math for EVERY route in the
+    pass price table (services/fleetpass.py FLEET_ROUTES — the only
+    authority on what a route costs a pass holder). Every calls
+    figure is floor(pass credit / list price) from that table; no
+    number is restated by hand. The landing is a FREE read: it is
+    not a priced route and never enters PRICE_UNITS or the priced
+    route counts."""
+    from .services import fleetpass as fleetpass_svc
+    from .services.recheck import usd_exact
+
+    routes = []
+    for (service, route), units in sorted(fleetpass_svc.FLEET_ROUTES.items()):
+        routes.append(
+            {
+                "service": service,
+                "route": route,
+                "list_usd": usd_exact(units),
+                "calls_covered_by_5": fleetpass_svc.PASS_PRICE_UNITS // units,
+                "calls_covered_by_20": fleetpass_svc.PASS_V2_PRICE_UNITS // units,
+            }
+        )
+    base = "https://stall-row-production.up.railway.app"
     return {
-        "info": {
-            "description": line,
-            "product": "Fleet Pass",
-            "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
-            "pass_price_usd": "5.00",
-            "pass_credit_usd": "5.00",
-            "working_pass_price_usd": "20.00",
-            "expiry_days": 90,
+        "product": "Fleet Pass",
+        "what_it_is": (
+            "One prepaid USDC balance that spends at list price on "
+            "every per-call route across all five Verdict Row fleet "
+            "stalls. Buy once here, then present the pass id in the "
+            "x-fleet-pass header instead of settling per call; each "
+            "call debits its route's list price from the balance, "
+            "and a debit is refunded whenever the call fails on our "
+            "side. An exhausted, expired or unknown pass is refused "
+            "plainly — there is no silent fallback to a per-call "
+            "charge."
+        ),
+        "tiers": [
+            {
+                "id": "fleet-pass",
+                "buy": f"POST {base}/v1/fleet-pass",
+                "price_usd": usd_exact(fleetpass_svc.PASS_PRICE_UNITS),
+                "credit_usd": usd_exact(fleetpass_svc.PASS_PRICE_UNITS),
+                "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
+            },
+            {
+                "id": "fleet-pass-20",
+                "buy": f"POST {base}/v1/fleet-pass-20",
+                "price_usd": usd_exact(fleetpass_svc.PASS_V2_PRICE_UNITS),
+                "credit_usd": usd_exact(fleetpass_svc.PASS_V2_PRICE_UNITS),
+                "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
+            },
+        ],
+        "how_to_spend": {
+            "header": fleetpass_svc.PASS_HEADER,
             "debit": "list price per call, from pass balance",
-            "header": "x-fleet-pass",
-            "entitlement": "StallRow also honors entitlement credits, 1 per call: pack $5 = 1,000 credits / 90 days; pass $9 = 1,800 credits / 30 days",
-        }
+            "balance": f"POST {base}/v1/fleet-pass/balance",
+        },
+        "example_math": {
+            "route": "/v1/orchestrate/deep",
+            "per_call_usd": usd_exact(
+                fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
+            ),
+            "calls_covered_by_5": (
+                fleetpass_svc.PASS_PRICE_UNITS
+                // fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
+            ),
+            "calls_covered_by_20": (
+                fleetpass_svc.PASS_V2_PRICE_UNITS
+                // fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
+            ),
+            "note": (
+                "The pass-first comparison the /v1/orchestrate/deep "
+                "402 challenge carries: pay per call, or cover the "
+                "same calls from a prepaid pass balance."
+            ),
+        },
+        "routes": routes,
+        "not_covered": (
+            "Prepaid products themselves (passes, packs, entitlement "
+            "buys, alert packs): a pass cannot buy a pass."
+        ),
     }
 
 
@@ -3700,6 +3819,7 @@ def skill_md(settings: Settings, base_url: str) -> str:
         f"- `POST {base_url}/v1/recheck/pack-balance` — a pack's credits + expiry (pack id required)",
         f"- `POST {base_url}/v1/toolkit/pack-balance` — a toolkit pack's credits + expiry (pack id required)",
         f"- `POST {base_url}/v1/fleet-pass/balance` — a Fleet Pass holder read: balance (units + exact decimal) + tier/original credit + expiry (expired passes still read with expired=true; unknown ids 404) + debit totals + debit history (persisted ledger rows, newest first, latest 100 with total count stated; refunded debits marked refunded) — pass id alone is the credential, reveals nothing about any other pass",
+        f"- `GET {base_url}/fleet-pass` — FREE Fleet Pass landing: both tiers ($5 / $20, 90-day expiry), how to spend (x-fleet-pass header), and the per-route calls-covered math for every route in the pass price table (JSON by default; HTML with Accept: text/html). Not a priced route",
         f"- `GET {base_url}/v1/recheck/feed` — recent Recheck results as JSONL, newest first (public observatory feed)",
         f"- `GET {base_url}/v1/recheck/feed?v=2&since_seq=N` — feed v2: each line an envelope (seq, record_id, schema_version, prev_hash, record_hash, record); since_seq is the gap-proof cursor mode (ascending), watch_id / url filter",
         f"- Feed v2 filters + backfill on the same endpoint: ?origin= (one http(s) origin or a comma-separated set), ?pay_to= (records' current payTo, case-insensitive), ?route= (full resource URL or its absolute path, e.g. /v1/verdict) — any combination, on top of the cursors; filtering selects a subset of the SAME hash chain (seq/hashes never rewritten, so seq gaps under a filter are expected — the excluded records, not drops). Backfill: history is append-only and never pruned (floor = X-Recheck-Feed-Earliest-Seq header); page it forwards from ?since_seq=0 or backwards with ?before_seq=N (records with seq < N, newest first; X-Recheck-Feed-Next-Before-Seq names the next page while older matches remain)",
