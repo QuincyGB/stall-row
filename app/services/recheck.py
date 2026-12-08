@@ -385,6 +385,23 @@ class WatchStore:
                 )
                 """
             )
+            # In-band offer events (Next-20 Round 3 items 8 + 19):
+            # one row per offer SHOWN inside a paid delivery —
+            # first-purchase nudges, mini-bundle offers and
+            # watch-subscription surfacings — so offers-made is
+            # countable against the second purchases the radar
+            # already attributes in the delivery ledger.
+            self._conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS payer_offer_events (
+                    payer_key TEXT NOT NULL,
+                    route TEXT NOT NULL,
+                    offer_kind TEXT NOT NULL,
+                    offer_id TEXT NOT NULL,
+                    shown_epoch REAL NOT NULL
+                )
+                """
+            )
             self._conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS fleet_pass_debits (
@@ -2551,6 +2568,52 @@ class WatchStore:
         assert snapshot is not None  # we just wrote a row for this payer
         snapshot["prior_calls"] = prior_calls
         return snapshot
+
+    def record_offer_shown(
+        self,
+        payer_key: str,
+        route: str,
+        offer_kind: str,
+        offer_id: str,
+        now_epoch: float | None = None,
+    ) -> None:
+        """Ledger one in-band offer shown in a delivery (Round 3
+        items 8 + 19): the offer-side half of offers-made vs taken.
+        Taken is a later delivery by the same payer, already in
+        payer_history / the fleet delivery ledger."""
+        now = time.time() if now_epoch is None else now_epoch
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO payer_offer_events (payer_key, route, "
+                "offer_kind, offer_id, shown_epoch) VALUES (?, ?, ?, ?, ?)",
+                (payer_key, route, offer_kind, offer_id, now),
+            )
+            self._conn.commit()
+
+    def offer_events(self, payer_key: str | None = None) -> list[dict]:
+        with self._lock:
+            if payer_key is None:
+                rows = self._conn.execute(
+                    "SELECT payer_key, route, offer_kind, offer_id, "
+                    "shown_epoch FROM payer_offer_events ORDER BY shown_epoch"
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT payer_key, route, offer_kind, offer_id, "
+                    "shown_epoch FROM payer_offer_events "
+                    "WHERE payer_key = ? ORDER BY shown_epoch",
+                    (payer_key,),
+                ).fetchall()
+        return [
+            {
+                "payer_key": r[0],
+                "route": r[1],
+                "offer_kind": r[2],
+                "offer_id": r[3],
+                "shown_epoch": r[4],
+            }
+            for r in rows
+        ]
 
     def reserve_credit(
         self, pack_id: str, url: str, now_epoch: float | None = None

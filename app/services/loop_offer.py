@@ -43,8 +43,10 @@ from datetime import datetime, timezone
 from urllib.parse import quote
 
 from ..config import PRICE_UNITS
+from . import bundles as bundles_svc
 from . import fleetpass as fleetpass_svc
 from . import recheck as recheck_svc
+from . import watchsubs as watchsubs_svc
 
 LOOP_KEY = "verdict_row_loop"
 
@@ -245,6 +247,157 @@ def _comeback_offer(payer: dict) -> dict | None:
     }
 
 
+# --- Round 3 items 8 + 19 + 14 (stall half) -------------------------
+# Item 19: routes whose FIRST purchase carries the first-purchase
+# nudge (the top repeat-producing stall-row routes in the ledger
+# analysis; lock-smith /v1/audit is #3 but a different stall — its
+# port is a follow-up, noted in round3/item08-19-inband.md).
+NUDGE_ROUTES = frozenset({"/v1/recheck", "/v1/tube-search"})
+
+# Item 14 (stall half): one-shot watch/recheck routes whose every
+# delivery surfaces the watch-subscription offer. StallRow's own
+# one-shots here are the recheck family and its counterparty watch;
+# the subscription itself covers the fleet's three $0.03 watch
+# one-shots (services/watchsubs.py).
+WATCH_ONESHOT_ROUTES = frozenset(
+    {"/v1/recheck", "/v1/recheck/plus", "/v1/counterparty-watch"}
+)
+
+
+def _first_purchase_nudge(payer: dict, route: str | None) -> dict | None:
+    """Item 19: the first-purchase nudge — present ONLY on a
+    payer's first-ever delivery at this stall and only on the
+    trigger routes. Suggestions only: every suggested route keeps
+    its listed price and its own 402; no discounts, no codes.
+    Every number is derived from the enforcing constants."""
+    if not payer.get("is_first_purchase") or route not in NUDGE_ROUTES:
+        return None
+    base = CANONICAL_BASE
+    identity = payer["payer_key"]
+
+    def link(r: str) -> str:
+        return f"{base}{r}?payer={quote(identity, safe='')}"
+
+    if route == "/v1/recheck":
+        pack_usd = _usd(recheck_svc.PACK_PRICE_UNITS)
+        per_check = pack_usd / recheck_svc.PACK_CREDITS
+        suggested = [
+            {
+                "route": "/v1/recheck/pack",
+                "price_usd": pack_usd,
+                "deep_link": link("/v1/recheck/pack"),
+                "why": (
+                    f"same check, prepaid: ${per_check:.4f}/check "
+                    f"instead of ${_usd(PRICE_UNITS['/v1/recheck']):.3f}/call"
+                ),
+            },
+            {
+                "route": "/v1/index/changes",
+                "price_usd": _usd(PRICE_UNITS["/v1/index/changes"]),
+                "deep_link": link("/v1/index/changes"),
+                "why": "the change feed this check reads from",
+            },
+        ]
+        message = (
+            "First purchase at this stall — buyers who check once "
+            f"usually check again: the Recheck pack does "
+            f"{recheck_svc.PACK_CREDITS} checks for ${pack_usd:.2f} "
+            f"(${per_check:.4f} a check), and /v1/index/changes "
+            "carries the change feed this check reads from."
+        )
+    else:  # /v1/tube-search
+        suggested = [
+            {
+                "route": r,
+                "price_usd": _usd(PRICE_UNITS[r]),
+                "deep_link": link(r),
+                "why": w,
+            }
+            for r, w in (
+                ("/v1/video-transcript", "the transcript for a result you just found"),
+                ("/v1/video-details", "the full details for a result you just found"),
+                ("/v1/tube-search/batch", "many queries in one call, for batch buyers"),
+            )
+        ]
+        message = (
+            "First purchase at this stall — you searched; the "
+            "transcript and details for a result are on the same "
+            "shelf, and tube-search/batch takes many queries in "
+            "one call."
+        )
+    return {
+        "nudge_version": 1,
+        "trigger_route": route,
+        "trigger_price_usd": _usd(PRICE_UNITS[route]),
+        "message": message,
+        "suggested_next": suggested,
+        "terms_note": (
+            "Suggestions only: every route keeps its listed price "
+            "and its own 402. No discount, no code, nothing to redeem."
+        ),
+    }
+
+
+def _mini_bundle_offer(payer: dict, route: str | None) -> dict | None:
+    """Items 7 + 8: the second-purchase mini-bundle offer —
+    REPLACES the Round 2 fleet_pass_offer. Present ONLY on the
+    delivery that IS the payer's second purchase at this stall.
+    Offer copy with deep links; each component keeps its listed
+    price and its own 402; the bundle total is under $5."""
+    if not payer.get("is_second_purchase"):
+        return None
+    bundle = bundles_svc.bundle_for_route(route, payer=payer["payer_key"])
+    if bundle is None:
+        return None
+    line = (
+        "That was your second purchase at this stall — skip the "
+        f"$5+ prepaid products; the {bundle['name']} shelf costs "
+        f"${bundle['total_usd']:.3f} in total at listed prices: "
+        + ", ".join(
+            f"{c['route']} (${c['price_usd']:.3f})" for c in bundle["components"]
+        )
+        + ". Each leg is bought separately at its own stall "
+        "through its own 402 — no bundle payment, no discount."
+    )
+    return {
+        "line": line,
+        "offer_id": f"mini_bundle:{bundle['id']}",
+        "bundle": bundle,
+        "total_usd": bundle["total_usd"],
+    }
+
+
+def _watch_subscription_offer(payer: dict | None) -> dict:
+    """Item 14 (stall half): the watch-subscription offer surfaced
+    on every one-shot watch/recheck delivery. Terms derived from
+    services/watchsubs.py constants."""
+    base = CANONICAL_BASE
+    identity = payer["payer_key"] if payer else None
+    link = f"{base}/v1/watch-subscription"
+    if identity:
+        link += f"?payer={quote(identity, safe='')}"
+    return {
+        "offer_id": "watch_subscription",
+        "route": "/v1/watch-subscription",
+        "method": "POST",
+        "price_usd": _usd(watchsubs_svc.SUB_PRICE_UNITS),
+        "checks": watchsubs_svc.CHECKS_PER_SUB,
+        "per_check_usd": _usd(watchsubs_svc.CHECK_PRICE_UNITS),
+        "watch_kinds": list(watchsubs_svc.WATCH_KINDS),
+        "ttl_days": watchsubs_svc.SUB_TTL_DAYS,
+        "deep_link": link,
+        "landing": "https://verdictrow.com/watch/",
+        "line": (
+            "Watching this on a loop? The watch subscription does "
+            f"{watchsubs_svc.CHECKS_PER_SUB} checks of one contract, "
+            "approval or verdict watch target for "
+            f"${_usd(watchsubs_svc.SUB_PRICE_UNITS):.2f} "
+            f"(${_usd(watchsubs_svc.CHECK_PRICE_UNITS):.2f} a check, "
+            "the one-shot list price) instead of paying per check."
+        ),
+    }
+
+
 def _second_purchase_pass_offer(payer: dict, route: str | None) -> dict | None:
     """The second-purchase Fleet Pass offer (Next-20 Round 2 item
     12b): present ONLY on the delivery that IS the payer's second
@@ -402,16 +555,28 @@ def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
     }
     if route in UTILITY_ROUTES:
         block["offers"].append(_toolkit_pack_offer())
-    if payer is not None:
+    if route in WATCH_ONESHOT_ROUTES:
+        block["watch_subscription_offer"] = _watch_subscription_offer(payer)
+    if payer is not None and payer.get("is_first_purchase"):
+        # Item 19: a first-ever delivery carries the nudge INSTEAD
+        # of any returning-payer section — no payer sees both.
+        nudge = _first_purchase_nudge(payer, route)
+        if nudge is not None:
+            block["first_purchase_nudge"] = nudge
+    elif payer is not None:
         block["returning_payer"] = _returning_payer_block(payer, route)
         if route in UTILITY_ROUTES:
             block["returning_payer"]["utility_offer"] = _utility_offer(payer)
         comeback_offer = _comeback_offer(payer)
         if comeback_offer is not None:
             block["returning_payer"]["comeback_offer"] = comeback_offer
-        pass_offer = _second_purchase_pass_offer(payer, route)
-        if pass_offer is not None:
-            block["returning_payer"]["fleet_pass_offer"] = pass_offer
+        # Items 7 + 8 (Round 3): the second-purchase offer is now a
+        # sub-$5 mini-bundle, NOT the Fleet Pass (owner pulled every
+        # $5+ offer 2026-12-08). _second_purchase_pass_offer is
+        # retained below for history but no longer attached.
+        bundle_offer = _mini_bundle_offer(payer, route)
+        if bundle_offer is not None:
+            block["returning_payer"]["mini_bundle_offer"] = bundle_offer
     return block
 
 

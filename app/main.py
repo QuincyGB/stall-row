@@ -171,7 +171,7 @@ from x402.server import x402ResourceServer
 from .blockscout import Blockscout
 from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
 from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
-from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, fleet_pass_landing, llms_txt, route_extension, skill_md, x402_manifest
+from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, llms_txt, mini_bundle_extension, mini_bundles_landing, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
 from .evidence_bundle import attach_evidence_bundle
 from . import samples as samples_svc
@@ -216,6 +216,7 @@ from .services import pretrade as pretrade_svc
 from .services import probe as probe_svc
 from .services import reads as reads_svc
 from .services import fingerprint_spec as fingerprint_spec_svc
+from .services import bundles as bundles_svc
 from .services import loop_offer as loop_offer_svc
 from .services import recheck as recheck_svc
 from .services import recheck_batch as recheck_batch_svc
@@ -372,28 +373,38 @@ _CHALLENGE_PASS_EXEMPT = {
 def _route_extensions(path: str) -> dict:
     extensions = {"bazaar": route_extension(path)}
     if path not in _CHALLENGE_PASS_EXEMPT:
-        # Item 14 (Round 2): /v1/orchestrate/deep — the fleet's
-        # priciest per-call route — presents the pass FIRST.
-        extensions["fleet-pass"] = fleet_pass_extension(
-            PRICE_UNITS[path],
-            settings.prices[path],
-            pass_first=(path == "/v1/orchestrate/deep"),
-        )
+        if path == "/v1/orchestrate/deep":
+            # Item 7 (Round 3): the Round 2 pass-first Fleet Pass
+            # pitch is REMOVED — every $5+ offer was pulled by the
+            # owner 2026-12-08. Deep's challenge instead carries
+            # the sub-$5 mini-bundle offer under its own key.
+            extensions["mini-bundle"] = mini_bundle_extension(
+                PRICE_UNITS[path],
+                settings.prices[path],
+            )
+        else:
+            extensions["fleet-pass"] = fleet_pass_extension(
+                PRICE_UNITS[path],
+                settings.prices[path],
+            )
         if path in comeback_svc.COMEBACK_ROUTES:
-            # Item 12 (Round 2): the recheck family also carries
-            # the comeback extension (the standing quiet-buyer
-            # win-back signal) and a second-purchase offer line in
-            # the fleet-pass extension — the personalised offer
-            # itself rides the second purchase's own delivery (see
+            # Item 12 (Round 2) + item 8 (Round 3): the recheck
+            # family also carries the comeback extension (the
+            # standing quiet-buyer win-back signal) and a
+            # second-purchase offer line — since Round 3 that
+            # delivery carries a sub-$5 mini-bundle offer, not the
+            # Fleet Pass offer. The personalised offer itself rides
+            # the second purchase's own delivery (see
             # services/loop_offer.py), since an unpaid challenge
             # cannot know its payer.
             extensions["comeback"] = comeback_svc.extension()
-            calls = fleetpass_svc.PASS_PRICE_UNITS // PRICE_UNITS[path]
+            bundle = bundles_svc.bundle_for_route(path)
             extensions["fleet-pass"]["info"]["second_purchase_offer"] = (
                 "Buying this route for the second time at this stall? "
-                "That delivery carries a personalised Fleet Pass "
-                f"offer: at this route's list price a $5 pass covers "
-                f"{calls} calls. The full catalogue is at GET "
+                f"That delivery carries a mini-bundle offer: the "
+                f"{bundle['name']} totals ${bundle['total_usd']:.3f} "
+                "at listed prices, each leg bought separately "
+                "through its own 402. All mini-bundles are at GET "
                 "https://stall-row-production.up.railway.app/fleet-pass."
             )
     return extensions
@@ -702,6 +713,32 @@ def _record_loop_delivery(request: Request, credential: tuple[str, str] | None):
         )
         if snapshot["prior_calls"] == 1:
             snapshot["is_second_purchase"] = True
+        if snapshot["prior_calls"] == 0:
+            snapshot["is_first_purchase"] = True
+        # Round 3 items 8 + 19 + 14: ledger every in-band offer
+        # this delivery will show, so offers-made is countable
+        # against later purchases. nudge_shown is the item-19
+        # attribution field: the trigger route of the first
+        # purchase whose delivery carried the nudge.
+        path = request.url.path
+        if (
+            snapshot["prior_calls"] == 0
+            and path in loop_offer_svc.NUDGE_ROUTES
+        ):
+            snapshot["nudge_shown"] = path
+            _recheck_store.record_offer_shown(
+                identity, path, "first_purchase_nudge", f"nudge:{path}"
+            )
+        if snapshot["prior_calls"] == 1:
+            bundle = bundles_svc.bundle_for_route(path)
+            if bundle is not None:
+                _recheck_store.record_offer_shown(
+                    identity, path, "mini_bundle", bundle["id"]
+                )
+        if path in loop_offer_svc.WATCH_ONESHOT_ROUTES:
+            _recheck_store.record_offer_shown(
+                identity, path, "watch_subscription", "watch_subscription"
+            )
         if pre is not None and comeback_svc.eligible(pre, time.time()):
             snapshot["comeback_code"] = _recheck_store.mint_comeback_code(
                 identity
@@ -709,7 +746,14 @@ def _record_loop_delivery(request: Request, credential: tuple[str, str] | None):
     except Exception:  # noqa: BLE001 — memory is additive, never fatal
         log.exception("payer history record failed")
         return None
-    return snapshot if snapshot["prior_calls"] >= 1 else None
+    if snapshot["prior_calls"] >= 1:
+        return snapshot
+    # A first-timer normally gets the static block (None here), but
+    # a first purchase on an item-19 trigger route returns its
+    # snapshot so the delivery can carry the first-purchase nudge.
+    if snapshot.get("nudge_shown"):
+        return snapshot
+    return None
 
 
 def _rebuild_response(body: bytes, response, media_type: str | None):
@@ -7009,46 +7053,42 @@ async def quote():
 
 @app.get("/fleet-pass")
 async def fleet_pass_landing_page(request: Request):
-    """Free: the Fleet Pass landing (Next-20 Round 2 item 14) —
-    both pass tiers, the spend terms exactly as the ledger enforces
-    them, and the per-route calls-covered math for every route in
-    the pass price table, all derived in discovery.fleet_pass_landing
-    from the enforcing constants. JSON by default; a small HTML
-    rendering when the caller accepts text/html. A free read, NOT a
-    priced route: it never enters PRICE_UNITS or the priced counts."""
-    catalogue = fleet_pass_landing()
+    """Free: the mini-bundles page (Next-20 Round 3 item 7) — this
+    route was Round 2's Fleet Pass landing; the pass sales pitch
+    is removed and the page now presents the sub-$5 mini-bundles
+    derived in discovery.mini_bundles_landing from the enforcing
+    constants. The URL is kept so existing links land somewhere
+    truthful. JSON by default; a small HTML rendering when the
+    caller accepts text/html. A free read, NOT a priced route: it
+    never enters PRICE_UNITS or the priced counts."""
+    catalogue = mini_bundles_landing()
     accept = request.headers.get("accept") or ""
     if "text/html" not in accept:
         return catalogue
-    rows = "".join(
-        "<tr><td>{service}</td><td>{route}</td><td>${list}</td>"
-        "<td>{c5}</td><td>{c20}</td></tr>".format(
-            service=r["service"],
-            route=r["route"],
-            list=r["list_usd"],
-            c5=r["calls_covered_by_5"],
-            c20=r["calls_covered_by_20"],
+    sections = []
+    for b in catalogue["bundles"]:
+        legs = "".join(
+            "<li>{stall} {route} — ${price:.3f} "
+            "(<a href='{link}'>buy leg</a>)</li>".format(
+                stall=c["stall"],
+                route=c["route"],
+                price=c["price_usd"],
+                link=c["deep_link"],
+            )
+            for c in b["components"]
         )
-        for r in catalogue["routes"]
-    )
-    ex = catalogue["example_math"]
+        sections.append(
+            f"<h2>{b['name']} — ${b['total_usd']:.3f} total</h2>"
+            f"<p>{b['why']}</p><ul>{legs}</ul>"
+            f"<p>{b['terms_note']}</p>"
+        )
     html = (
         "<!DOCTYPE html><html><head><meta charset='utf-8'>"
-        "<title>Fleet Pass — Verdict Row</title></head><body>"
-        "<h1>Fleet Pass</h1>"
+        "<title>Mini-Bundles — Verdict Row</title></head><body>"
+        "<h1>Mini-Bundles</h1>"
         f"<p>{catalogue['what_it_is']}</p>"
-        "<p>Tiers: $5 pass (POST /v1/fleet-pass) and $20 working pass "
-        "(POST /v1/fleet-pass-20); both 90-day expiry. Spend by "
-        "presenting the pass id in the x-fleet-pass header; balance "
-        "at POST /v1/fleet-pass/balance.</p>"
-        f"<p>Example — {ex['route']}: pay ${ex['per_call_usd']} per "
-        f"call, or a $5 Fleet Pass covering {ex['calls_covered_by_5']} "
-        f"calls of this route ($20 pass: {ex['calls_covered_by_20']}).</p>"
-        "<table><thead><tr><th>Service</th><th>Route</th>"
-        "<th>List price</th><th>Calls per $5 pass</th>"
-        "<th>Calls per $20 pass</th></tr></thead>"
-        f"<tbody>{rows}</tbody></table>"
-        f"<p>{catalogue['not_covered']}</p>"
+        + "".join(sections)
+        + f"<p>{catalogue['not_covered']}</p>"
         "</body></html>"
     )
     return HTMLResponse(html)

@@ -3258,85 +3258,64 @@ def fleet_pass_extension(
     return {"info": info}
 
 
-def fleet_pass_landing() -> dict:
-    """The Fleet Pass catalogue behind GET /fleet-pass (Next-20
-    Round 2 item 14): both tiers, the terms exactly as the ledger
-    enforces them, and the per-route math for EVERY route in the
-    pass price table (services/fleetpass.py FLEET_ROUTES — the only
-    authority on what a route costs a pass holder). Every calls
-    figure is floor(pass credit / list price) from that table; no
-    number is restated by hand. The landing is a FREE read: it is
-    not a priced route and never enters PRICE_UNITS or the priced
-    route counts."""
-    from .services import fleetpass as fleetpass_svc
-    from .services.recheck import usd_exact
+def mini_bundle_extension(price_units: int, price_display: str) -> dict:
+    """Mini-bundle offer for the /v1/orchestrate/deep 402 challenge
+    (Next-20 Round 3 item 7): REPLACES the Round 2 pass-first Fleet
+    Pass pitch. Owner direction 2026-12-08 pulled every $5+ offer;
+    what a deep-route buyer sees instead is the Deep Research Pair
+    mini-bundle — offer copy with deep links to the component
+    routes at their listed prices (services/bundles.py). No pass
+    pitch, no bundle payment, no discount."""
+    from .services import bundles as bundles_svc
 
-    routes = []
-    for (service, route), units in sorted(fleetpass_svc.FLEET_ROUTES.items()):
-        routes.append(
-            {
-                "service": service,
-                "route": route,
-                "list_usd": usd_exact(units),
-                "calls_covered_by_5": fleetpass_svc.PASS_PRICE_UNITS // units,
-                "calls_covered_by_20": fleetpass_svc.PASS_V2_PRICE_UNITS // units,
-            }
-        )
-    base = "https://stall-row-production.up.railway.app"
+    bundle = bundles_svc.bundle_for_route("/v1/orchestrate/deep")
+    line = (
+        f"Pay {price_display} per call — and skip the $5+ prepaid "
+        f"products: the {bundle['name']} mini-bundle pairs this "
+        "route with /v1/due-diligence-pack for "
+        f"${bundle['total_usd']:.2f} in total at listed prices. "
+        "A bundle is offer copy, not a payment: each leg keeps its "
+        "listed price and its own 402. All mini-bundles (every "
+        "total under $5, most under $1): GET "
+        "https://stall-row-production.up.railway.app/fleet-pass."
+    )
     return {
-        "product": "Fleet Pass",
+        "info": {
+            "description": line,
+            "product": "Mini-Bundles",
+            "presentation": "mini_bundle",
+            "bundle": bundle,
+            "bundles_landing": (
+                "GET https://stall-row-production.up.railway.app/fleet-pass"
+            ),
+        }
+    }
+
+
+def mini_bundles_landing() -> dict:
+    """The mini-bundles catalogue behind GET /fleet-pass (Next-20
+    Round 3 item 7): the route Round 2 built as the Fleet Pass
+    landing, converted to a plain mini-bundles page — the pass
+    sales pitch is gone (owner pulled every $5+ offer). Bundles
+    are derived in services/bundles.py from the enforcing price
+    constants. The landing is a FREE read: it is not a priced
+    route and never enters PRICE_UNITS or the priced counts."""
+    from .services import bundles as bundles_svc
+
+    bundles = bundles_svc.mini_bundles()
+    return {
+        "product": "Mini-Bundles",
         "what_it_is": (
-            "One prepaid USDC balance that spends at list price on "
-            "every per-call route across all five Verdict Row fleet "
-            "stalls. Buy once here, then present the pass id in the "
-            "x-fleet-pass header instead of settling per call; each "
-            "call debits its route's list price from the balance, "
-            "and a debit is refunded whenever the call fails on our "
-            "side. An exhausted, expired or unknown pass is refused "
-            "plainly — there is no silent fallback to a per-call "
-            "charge."
+            "Small named sets of fleet routes that buyers use "
+            "together, each leg at its own listed price through "
+            "its own 402. There is no bundle payment and no "
+            "discount — a bundle is offer copy with deep links. "
+            "Every bundle total is under $5; most are under $1. "
+            "The Fleet Pass sales pitch that used to live on this "
+            "page was removed 2026-12-08 (Round 3 item 7): no $5+ "
+            "offer is made here."
         ),
-        "tiers": [
-            {
-                "id": "fleet-pass",
-                "buy": f"POST {base}/v1/fleet-pass",
-                "price_usd": usd_exact(fleetpass_svc.PASS_PRICE_UNITS),
-                "credit_usd": usd_exact(fleetpass_svc.PASS_PRICE_UNITS),
-                "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
-            },
-            {
-                "id": "fleet-pass-20",
-                "buy": f"POST {base}/v1/fleet-pass-20",
-                "price_usd": usd_exact(fleetpass_svc.PASS_V2_PRICE_UNITS),
-                "credit_usd": usd_exact(fleetpass_svc.PASS_V2_PRICE_UNITS),
-                "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
-            },
-        ],
-        "how_to_spend": {
-            "header": fleetpass_svc.PASS_HEADER,
-            "debit": "list price per call, from pass balance",
-            "balance": f"POST {base}/v1/fleet-pass/balance",
-        },
-        "example_math": {
-            "route": "/v1/orchestrate/deep",
-            "per_call_usd": usd_exact(
-                fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
-            ),
-            "calls_covered_by_5": (
-                fleetpass_svc.PASS_PRICE_UNITS
-                // fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
-            ),
-            "calls_covered_by_20": (
-                fleetpass_svc.PASS_V2_PRICE_UNITS
-                // fleetpass_svc.FLEET_ROUTES[("stall-row", "/v1/orchestrate/deep")]
-            ),
-            "note": (
-                "The pass-first comparison the /v1/orchestrate/deep "
-                "402 challenge carries: pay per call, or cover the "
-                "same calls from a prepaid pass balance."
-            ),
-        },
-        "routes": routes,
+        "bundles": bundles,
         "not_covered": (
             "Prepaid products themselves (passes, packs, entitlement "
             "buys, alert packs): a pass cannot buy a pass."
@@ -3913,7 +3892,7 @@ def skill_md(settings: Settings, base_url: str) -> str:
         f"- `POST {base_url}/v1/recheck/pack-balance` — a pack's credits + expiry (pack id required)",
         f"- `POST {base_url}/v1/toolkit/pack-balance` — a toolkit pack's credits + expiry (pack id required)",
         f"- `POST {base_url}/v1/fleet-pass/balance` — a Fleet Pass holder read: balance (units + exact decimal) + tier/original credit + expiry (expired passes still read with expired=true; unknown ids 404) + debit totals + debit history (persisted ledger rows, newest first, latest 100 with total count stated; refunded debits marked refunded) — pass id alone is the credential, reveals nothing about any other pass",
-        f"- `GET {base_url}/fleet-pass` — FREE Fleet Pass landing: both tiers ($5 / $20, 90-day expiry), how to spend (x-fleet-pass header), and the per-route calls-covered math for every route in the pass price table (JSON by default; HTML with Accept: text/html). Not a priced route",
+        f"- `GET {base_url}/fleet-pass` — FREE mini-bundles page: the fleet's sub-$5 mini-bundles (offer copy with deep links to component routes at listed prices; no bundle payment, no discount). Converted from the old Fleet Pass landing in Round 3 item 7 — no $5+ offer is made there. (JSON by default; HTML with Accept: text/html). Not a priced route",
         f"- `GET {base_url}/v1/recheck/feed` — recent Recheck results as JSONL, newest first (public observatory feed)",
         f"- `GET {base_url}/v1/recheck/feed?v=2&since_seq=N` — feed v2: each line an envelope (seq, record_id, schema_version, prev_hash, record_hash, record); since_seq is the gap-proof cursor mode (ascending), watch_id / url filter",
         f"- Feed v2 filters + backfill on the same endpoint: ?origin= (one http(s) origin or a comma-separated set), ?pay_to= (records' current payTo, case-insensitive), ?route= (full resource URL or its absolute path, e.g. /v1/verdict) — any combination, on top of the cursors; filtering selects a subset of the SAME hash chain (seq/hashes never rewritten, so seq gaps under a filter are expected — the excluded records, not drops). Backfill: history is append-only and never pruned (floor = X-Recheck-Feed-Earliest-Seq header); page it forwards from ?since_seq=0 or backwards with ?before_seq=N (records with seq < N, newest first; X-Recheck-Feed-Next-Before-Seq names the next page while older matches remain)",

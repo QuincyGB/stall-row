@@ -210,30 +210,39 @@ def test_quiet_first_timer_gets_no_code(monkeypatch, tmp_path):
 
 
 def test_second_purchase_carries_pass_offer_with_real_math(monkeypatch, tmp_path):
+    # UPDATED Round 3 items 7+8 (was: second-purchase Fleet Pass
+    # offer with pass math): the $5+ pass offer is pulled; the
+    # second purchase now carries a sub-$5 mini-bundle offer whose
+    # component prices are the routes' real list prices.
     client, fresh = _settled_client(monkeypatch, tmp_path)
     _seed(fresh, WALLET, calls=1, age_days=1)
     r = _score_book(client)
     assert r.status_code == 200, r.text
     block = r.json()["verdict_row_loop"]["returning_payer"]
-    offer = block["fleet_pass_offer"]
-    units = PRICE_UNITS["/v1/score-book"]
-    assert offer["calls_covered_by_5"] == fleetpass.PASS_PRICE_UNITS // units
-    assert offer["calls_covered_by_20"] == fleetpass.PASS_V2_PRICE_UNITS // units
-    assert offer["buy"].endswith("/v1/fleet-pass")
-    assert offer["landing"].endswith("/fleet-pass")
+    assert "fleet_pass_offer" not in block
+    offer = block["mini_bundle_offer"]
+    bundle = offer["bundle"]
+    assert offer["total_usd"] == bundle["total_usd"] < 5
+    for c in bundle["components"]:
+        if c["stall"] == "stall-row":
+            assert c["price_usd"] == PRICE_UNITS[c["route"]] / 1_000_000
+        assert c["deep_link"].startswith("https://")
     assert "comeback_offer" not in block
 
 
 def test_first_and_third_purchases_get_no_pass_offer(monkeypatch, tmp_path):
+    # UPDATED Round 3 items 7+8: no Fleet Pass offer on any
+    # purchase; the mini-bundle offer appears on the second only.
     client, fresh = _settled_client(monkeypatch, tmp_path)
     r = _score_book(client)  # first-ever purchase: no returning block at all
     assert r.status_code == 200, r.text
     assert "returning_payer" not in r.json()["verdict_row_loop"]
-    r = _score_book(client)  # second: offer present (sanity)
-    assert "fleet_pass_offer" in r.json()["verdict_row_loop"]["returning_payer"]
+    r = _score_book(client)  # second: bundle offer present (sanity)
+    block = r.json()["verdict_row_loop"]["returning_payer"]
+    assert "mini_bundle_offer" in block and "fleet_pass_offer" not in block
     r = _score_book(client)  # third: offer gone
     block = r.json()["verdict_row_loop"]["returning_payer"]
-    assert "fleet_pass_offer" not in block
+    assert "fleet_pass_offer" not in block and "mini_bundle_offer" not in block
 
 
 # --- redemption over HTTP (real middleware, code-funded) -------------------
@@ -339,6 +348,10 @@ def test_other_routes_have_no_comeback_extension():
 
 
 def test_orchestrate_deep_pass_first_extension():
+    # UPDATED Round 3 item 7 (was: pass-first Fleet Pass extension):
+    # deep's 402 carries NO fleet-pass pitch at all — it carries
+    # the mini-bundle extension instead. The base route keeps the
+    # standard fleet-pass line (item 7's stall scope is deep only).
     client = TestClient(main.app, raise_server_exceptions=False)
     ch = _challenge(
         client,
@@ -349,17 +362,17 @@ def test_orchestrate_deep_pass_first_extension():
             "listing_url": "https://example.app/.well-known/x402",
         },
     )
-    info = ch["extensions"]["fleet-pass"]["info"]
-    assert info["presentation"] == "pass_first"
-    assert info["comparison"] == (
-        "per-call $0.25 vs $5 Fleet Pass covering 20 calls of this "
-        "route ($20 pass: 80)"
-    )
-    line = info["description"]
-    assert line.startswith("Pay $0.25 per call, or cover it with a Fleet Pass")
-    assert "20 calls" in line and "80" in line and "x-fleet-pass" in line
-    assert info["landing"].endswith("/fleet-pass")
-    # The base route keeps the standard (non-pass-first) line.
+    assert "fleet-pass" not in ch["extensions"]
+    info = ch["extensions"]["mini-bundle"]["info"]
+    assert info["presentation"] == "mini_bundle"
+    assert "Fleet Pass" not in info["description"]
+    assert "pass_first" not in str(info)
+    bundle = info["bundle"]
+    assert bundle["id"] == "deep-research-pair"
+    assert bundle["total_usd"] == (
+        PRICE_UNITS["/v1/orchestrate/deep"] + PRICE_UNITS["/v1/due-diligence-pack"]
+    ) / 1_000_000 < 5
+    assert info["bundles_landing"].endswith("/fleet-pass")
     ch2 = _challenge(
         client,
         "/v1/orchestrate",
@@ -375,28 +388,28 @@ def test_orchestrate_deep_pass_first_extension():
 # --- the landing -------------------------------------------------------------
 
 def test_fleet_pass_landing_json_math():
+    # UPDATED Round 3 item 7 (was: Fleet Pass landing tiers/math):
+    # /fleet-pass is now the mini-bundles page — no tiers, no $5+
+    # offer, bundle totals derived from list prices and under $5.
     client = TestClient(main.app, raise_server_exceptions=False)
     r = client.get("/fleet-pass")
     assert r.status_code == 200, r.text
     doc = r.json()
-    assert [t["price_usd"] for t in doc["tiers"]] == ["5", "20"]
-    by_route = {(r["service"], r["route"]): r for r in doc["routes"]}
-    assert len(by_route) == len(fleetpass.FLEET_ROUTES)
-    deep = by_route[("stall-row", "/v1/orchestrate/deep")]
-    assert deep["list_usd"] == "0.25"
-    assert deep["calls_covered_by_5"] == 20
-    assert deep["calls_covered_by_20"] == 80
-    for row in doc["routes"]:
-        units = fleetpass.FLEET_ROUTES[(row["service"], row["route"])]
-        assert row["calls_covered_by_5"] == fleetpass.PASS_PRICE_UNITS // units
-    assert doc["example_math"]["calls_covered_by_5"] == 20
+    assert doc["product"] == "Mini-Bundles"
+    assert "tiers" not in doc and "routes" not in doc
+    assert doc["bundles"], "at least one mini-bundle"
+    for b in doc["bundles"]:
+        total = sum(c["price_usd"] for c in b["components"])
+        assert b["total_usd"] == round(total, 6) < 5
+    deep = next(b for b in doc["bundles"] if b["id"] == "deep-research-pair")
+    assert deep["total_usd"] == 0.35
 
 
 def test_fleet_pass_landing_html_and_not_priced():
     client = TestClient(main.app, raise_server_exceptions=False)
     r = client.get("/fleet-pass", headers={"Accept": "text/html"})
     assert r.status_code == 200
-    assert "Fleet Pass" in r.text and "/v1/orchestrate/deep" in r.text
+    assert "Mini-Bundles" in r.text and "/v1/orchestrate/deep" in r.text
     # A free landing is not a priced route — the priced counts stay honest.
     assert "/fleet-pass" not in PRICE_UNITS
     assert "/fleet-pass" not in discovery.ROUTES

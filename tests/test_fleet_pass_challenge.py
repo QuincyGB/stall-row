@@ -56,6 +56,12 @@ def test_every_per_call_challenge_carries_fleet_pass_math():
         if path in EXEMPT:
             assert "fleet-pass" not in ch["extensions"], path
             continue
+        if path == "/v1/orchestrate/deep":
+            # Round 3 item 7: deep's $5+ pass pitch is pulled; its
+            # challenge carries the mini-bundle extension instead.
+            assert "fleet-pass" not in ch["extensions"], path
+            assert ch["extensions"]["mini-bundle"]["info"]["bundle"]["total_usd"] < 5
+            continue
         info = ch["extensions"]["fleet-pass"]["info"]
         line = info["description"]
         units = PRICE_UNITS[path]
