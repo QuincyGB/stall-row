@@ -298,5 +298,5 @@ def test_http_surface_charges_dataset_prices():
             assert amounts == [units], path
         manifest = client.get("/.well-known/x402").json()
         listed = {r["resource"]: r for r in manifest["resources"]}
-        assert listed["https://testserver/v1/ledger-dataset"]["price"] == "$0.03"
-        assert listed["https://testserver/v1/ledger-dataset/full"]["price"] == "$0.1"
+        assert listed["https://stall-row.verdictrow.com/v1/ledger-dataset"]["price"] == "$0.03"
+        assert listed["https://stall-row.verdictrow.com/v1/ledger-dataset/full"]["price"] == "$0.1"

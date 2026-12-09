@@ -213,6 +213,8 @@ class Settings:
     fetch_timeout_s: float
     # Multichain Counterparty Report reads (Next-20 #3/#4). Defaults
     # are the module constants above; env-overridable like rpc_url.
+    canonical_base_url: str = "https://stall-row.verdictrow.com"
+    display_name: str = "StallRow"
     eth_rpc_url: str = ETH_RPC_URL
     eth_blockscout_base_url: str = ETH_BLOCKSCOUT_BASE_URL
     solana_data_rpc_url: str = SOLANA_DATA_RPC_URL
@@ -291,6 +293,8 @@ def load_settings() -> Settings:
         network=os.environ.get("X402_NETWORK", BASE_MAINNET).strip(),
         facilitator_url=os.environ.get("X402_FACILITATOR_URL", FACILITATOR_URL).strip(),
         service_name=os.environ.get("X402_SERVICE_NAME", "stall-row").strip(),
+        canonical_base_url=os.environ.get("X402_CANONICAL_BASE_URL", "https://stall-row.verdictrow.com").strip().rstrip("/"),
+        display_name=os.environ.get("X402_DISPLAY_NAME", "StallRow").strip(),
         port=int(os.environ.get("PORT", "3000")),
         rpc_url=os.environ.get("BASE_RPC_URL", BASE_RPC_URL).strip(),
         blockscout_base_url=os.environ.get(
