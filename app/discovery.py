@@ -653,7 +653,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/wallet-ping": {
         "description": (
-            "Wallet Ping — the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict."
+            "Wallet Ping — a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict."
         ),
         "tags": ["base", "wallet", "liveness", "agents", "address-lookup", "cheap"],
         "input_schema": _obj({"address": _S}, ["address"]),

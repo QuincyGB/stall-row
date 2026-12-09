@@ -112,7 +112,7 @@ def test_unpaid_skill_request_returns_payment_required_task(stubbed_server):
     accepts = task["metadata"][X402_EXTENSION_URI]["paymentRequired"]["accepts"]
     base = [a for a in accepts if a["network"] == "eip155:8453"]
     assert len(base) == 1
-    assert base[0]["amount"] == "1000"  # $0.001 wallet-ping
+    assert base[0]["amount"] == "5000"  # $0.005 wallet-ping
     assert base[0]["payTo"] == settings.pay_to
     assert base[0]["scheme"] == "exact"
     assert stubbed_server.verify_calls == 0

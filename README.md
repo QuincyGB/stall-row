@@ -16,8 +16,8 @@ authentication** (x402 v2, exact scheme, USDC on Base).
 |---|---|---|
 | `POST /v1/wallet-snapshot` | $0.005 | Base wallet: ETH balance, top token holdings, first/last activity, nonce |
 | `POST /v1/allowance-audit` | $0.005 | ERC-20 approvals vs a curated spender list; unlimited approvals flagged |
-| `POST /v1/tx-decoder` | $0.002 | One Base tx → plain English: method, value, ERC-20 transfers, summary |
-| `POST /v1/gas-oracle` | $0.001 | Gas price + base-fee trend over the last ~20 blocks + cheap-window hint |
+| `POST /v1/tx-decoder` | $0.005 | One Base tx → plain English: method, value, ERC-20 transfers, summary |
+| `POST /v1/gas-oracle` | $0.005 | Gas price + base-fee trend over the last ~20 blocks + cheap-window hint |
 | `POST /v1/wallet-verdict` | $0.02 | SAFE/CAUTION/AVOID: OFAC match, wallet age, activity, poisoning scan |
 | `POST /v1/tube-search` | $0.005 | YouTube search results as JSON (public page scrape, no API key) |
 | `POST /v1/page-to-markdown` | $0.005 | One page → clean Markdown (SSRF-guarded) |

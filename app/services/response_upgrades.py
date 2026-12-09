@@ -79,7 +79,7 @@ NEXT_CHECKS: dict[str, dict] = {
     "/v1/gas-oracle": {
         "name": "wallet-ping",
         "path": "/v1/wallet-ping",
-        "price_usd": 0.001,
+        "price_usd": 0.005,
     },
 }
 

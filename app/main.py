@@ -2751,7 +2751,7 @@ async def sanctions_check(req: AddressRequest):
 
 @app.post("/v1/wallet-ping")
 async def wallet_ping(req: AddressRequest):
-    """Wallet Ping ($0.001): is this wallet real/active — existence
+    """Wallet Ping ($0.005): is this wallet real/active — existence
     (nonce/balance/code), last activity, tx-count band."""
     if not is_address(req.address):
         return JSONResponse({"error": "address must be a 0x EVM address"}, status_code=422)

@@ -47,8 +47,8 @@ def test_fifty_one_routes_priced_as_specified():
     assert PRICE_UNITS == {
         "/v1/wallet-snapshot": 5000,
         "/v1/allowance-audit": 5000,
-        "/v1/tx-decoder": 2000,
-        "/v1/gas-oracle": 1000,
+        "/v1/tx-decoder": 5000,
+        "/v1/gas-oracle": 5000,
         "/v1/wallet-verdict": 20000,
         "/v1/pre-trade-guard": 5000,
         "/v1/tube-search": 5000,
@@ -79,7 +79,7 @@ def test_fifty_one_routes_priced_as_specified():
         "/v1/counterparty-report/batch": 500_000,
         "/v1/counterparty-watch": 30_000,
         "/v1/sanctions-check": 30_000,
-        "/v1/wallet-ping": 1_000,
+        "/v1/wallet-ping": 5_000,
         "/v1/liquidity-check": 30_000,
         "/v1/pre-trade-pack": 100_000,
         "/v1/due-diligence-pack": 100_000,
@@ -103,7 +103,7 @@ def test_fifty_one_routes_priced_as_specified():
         "/v1/physical": 30_000,
         "/v1/payto-pin/verify": 10_000,
     }
-    assert sum(PRICE_UNITS.values()) == 41_801_000  # $41.801 to catalog the row (+ Next-20 rebuild W-A routes $0.93, + Round 2 item 16 watch-subscription $0.30)
+    assert sum(PRICE_UNITS.values()) == 41_812_000  # $41.812 to catalog the row (+ pricing test 2026-12-08: probe routes to $0.005 floor, +$0.011)
     assert set(ROUTES) == set(PRICE_UNITS)
 
 
@@ -125,7 +125,7 @@ def test_defaults_are_stallrow_terms():
     assert s.network == "eip155:8453"
     assert s.service_name == "stall-row"
     assert s.prices["/v1/card-smith"] == "$0.03"
-    assert s.prices["/v1/gas-oracle"] == "$0.001"
+    assert s.prices["/v1/gas-oracle"] == "$0.005"
 
 
 @pytest.mark.parametrize("path", sorted(ROUTES))

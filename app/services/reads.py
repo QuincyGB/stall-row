@@ -500,7 +500,7 @@ def _tx_count_band(nonce: int | None) -> str:
 
 
 async def wallet_ping(rpc: Rpc, scout: Blockscout, address: str) -> dict:
-    """Wallet Ping ($0.001): is this wallet real/active — existence
+    """Wallet Ping ($0.005): is this wallet real/active — existence
     (balance / nonce / contract code), last activity, tx-count band.
     Chain reads only via app/rpc.py + the explorer's last-activity
     timestamp; anything unreadable comes back unknown, never

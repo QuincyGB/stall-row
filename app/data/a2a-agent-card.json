@@ -393,9 +393,9 @@
         "application/json"
       ],
       "price": {
-        "amount_units": "2000",
+        "amount_units": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-        "display": "$0.002",
+        "display": "$0.005",
         "network": "eip155:8453",
         "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
         "protocol": "x402",
@@ -426,9 +426,9 @@
         "application/json"
       ],
       "price": {
-        "amount_units": "1000",
+        "amount_units": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-        "display": "$0.001",
+        "display": "$0.005",
         "network": "eip155:8453",
         "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
         "protocol": "x402",
@@ -715,7 +715,7 @@
       "url": "https://stall-row-production.up.railway.app/v1/sanctions-check"
     },
     {
-      "description": "Wallet Ping — the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict.",
+      "description": "Wallet Ping — a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict.",
       "id": "v1-wallet-ping",
       "inputModes": [
         "application/json"
@@ -726,9 +726,9 @@
         "application/json"
       ],
       "price": {
-        "amount_units": "1000",
+        "amount_units": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-        "display": "$0.001",
+        "display": "$0.005",
         "network": "eip155:8453",
         "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
         "protocol": "x402",

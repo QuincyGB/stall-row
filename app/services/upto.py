@@ -13,7 +13,7 @@ Scope: the two variable-cost routes on this row —
 
   * POST /v1/page-to-markdown ($0.01 cap): actual = $0.002 base +
     $0.000001 per delivered word (word_count), capped at the cap.
-  * POST /v1/tx-decoder ($0.002 cap): actual = $0.0005 base +
+  * POST /v1/tx-decoder ($0.005 cap): actual = $0.0005 base +
     $0.00025 per ERC-20 transfer decoded, capped at the cap.
 
 Every other route keeps its single `exact` accept, unchanged.

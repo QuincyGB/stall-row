@@ -191,4 +191,4 @@ def test_new_route_prices():
     assert PRICE_UNITS["/v1/counterparty-report/deep"] == 250_000
     assert PRICE_UNITS["/v1/counterparty-watch"] == 30_000
     assert PRICE_UNITS["/v1/sanctions-check"] == 30_000
-    assert PRICE_UNITS["/v1/wallet-ping"] == 1_000
+    assert PRICE_UNITS["/v1/wallet-ping"] == 5_000

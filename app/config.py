@@ -85,8 +85,8 @@ CDP_DISCOVERY_RESOURCES_URL = (
 PRICE_UNITS: dict[str, int] = {
     "/v1/wallet-snapshot": 5_000,      # $0.005
     "/v1/allowance-audit": 5_000,      # $0.005
-    "/v1/tx-decoder": 2_000,           # $0.002
-    "/v1/gas-oracle": 1_000,           # $0.001
+    "/v1/tx-decoder": 5_000,           # $0.005 — pricing test 2026-12-08: $0.005 floor (Round 3 item 10)
+    "/v1/gas-oracle": 5_000,           # $0.005 — pricing test 2026-12-08: $0.005 floor (Round 3 item 10)
     "/v1/wallet-verdict": 20_000,      # $0.02
     "/v1/pre-trade-guard": 5_000,      # $0.005 — Pre-Trade Guard: screen a payTo before paying it
     "/v1/tube-search": 5_000,          # $0.005
@@ -117,7 +117,7 @@ PRICE_UNITS: dict[str, int] = {
     "/v1/watch-subscription": 300_000,  # $0.30 — 10 recurring checks of one contract/approval/verdict watch target at the $0.03 one-shot list price (Next-20 Round 2 item 16)
     "/v1/counterparty-watch": 30_000,     # $0.03 — stored-baseline delta watch (W2)
     "/v1/sanctions-check": 30_000,        # $0.03 — OFAC SDN exact-match screen (W2)
-    "/v1/wallet-ping": 1_000,             # $0.001 — wallet existence/activity ping (W2)
+    "/v1/wallet-ping": 5_000,             # $0.005 — wallet existence/activity ping (W2; pricing test 2026-12-08: $0.005 floor, Round 3 item 10)
     "/v1/liquidity-check": 30_000,        # $0.03 — DEX depth + slippage estimate from DexScreener pairs (W2 D2)
     "/v1/pre-trade-pack": 100_000,        # $0.10 — token verdict + counterparty report + approval check (W2 D2)
     "/v1/due-diligence-pack": 100_000,    # $0.10 — five-check due diligence pack (W2 D2)
