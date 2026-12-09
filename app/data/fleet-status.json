@@ -1,8 +1,8 @@
 {
-  "checker_last_run": "2026-12-09T05:56:14.623014+00:00",
+  "checker_last_run": "2026-12-09T09:56:15.527929+00:00",
   "checker_summary": "71/71 routes OK, 5/5 services OK",
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-09T05:59:25Z",
+  "generated_at": "2026-12-09T09:59:22Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/status",
@@ -19,19 +19,19 @@
   "monitoring": {
     "feeds": {
       "catalogue": {
-        "age_hours": 14.68,
+        "age_hours": 18.68,
         "last_complete_at": "2026-12-08T15:18:52.285001+00:00",
         "stale": false
       },
       "delivery_ledger": {
-        "age_hours": 0.44,
+        "age_hours": 4.44,
         "last_complete_at": "2026-12-09T05:33:07.559504+00:00",
         "stale": false
       },
       "payer_scan": {
-        "age_hours": 0.39,
-        "last_complete_at": "2026-12-09T05:36:00+00:00",
-        "stale": false
+        "age_hours": null,
+        "last_complete_at": null,
+        "stale": true
       }
     },
     "note": "Hours since the last COMPLETE run of each fleet watch feed, from the watch's own state files at status-build time. stale=true past 24h \u2014 the Nov\u2013Dec 2026 blindness window is what this indicator exists to make visible.",
@@ -39,7 +39,7 @@
   },
   "near_workers": [
     {
-      "checked_at": "2026-12-09T05:59:25Z",
+      "checked_at": "2026-12-09T09:59:22Z",
       "detail": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8080/health",
       "http_status": 0,
@@ -48,7 +48,7 @@
       "worker": "verdict-row"
     },
     {
-      "checked_at": "2026-12-09T05:59:25Z",
+      "checked_at": "2026-12-09T09:59:22Z",
       "detail": "curl: (7) Failed to connect to localhost port 8081 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8081/health",
       "http_status": 0,
@@ -57,7 +57,7 @@
       "worker": "route-auditor"
     },
     {
-      "checked_at": "2026-12-09T05:59:25Z",
+      "checked_at": "2026-12-09T09:59:22Z",
       "detail": "curl: (7) Failed to connect to localhost port 8082 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8082/health",
       "http_status": 0,
@@ -72,7 +72,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.10",
       "resource": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
@@ -85,7 +85,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
@@ -98,7 +98,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
@@ -111,7 +111,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.02",
       "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
@@ -124,7 +124,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
@@ -137,7 +137,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11944 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/batch-verdict",
@@ -150,7 +150,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 10716 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/pre-trade",
@@ -163,7 +163,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14432 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/second-opinion",
@@ -176,7 +176,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (20000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11092 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.02",
       "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/verdict",
@@ -189,7 +189,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15036 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/verdict-watch",
@@ -202,7 +202,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://route-verdict-production.up.railway.app/v1/check",
@@ -215,7 +215,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14844 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://route-verdict-production.up.railway.apphttps://route-verdict.verdictrow.com/v1/check",
@@ -228,7 +228,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.10",
       "resource": "https://list-smith-production.up.railway.app/v1/fix",
@@ -241,7 +241,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://list-smith-production.up.railway.app/v1/grade",
@@ -254,7 +254,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13252 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://list-smith-production.up.railway.apphttps://list-smith.verdictrow.com/v1/fix",
@@ -267,7 +267,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10684 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://list-smith-production.up.railway.apphttps://list-smith.verdictrow.com/v1/grade",
@@ -280,7 +280,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
@@ -293,7 +293,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
@@ -306,7 +306,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
@@ -319,7 +319,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
@@ -332,7 +332,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
@@ -345,7 +345,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.5",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
@@ -358,7 +358,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
@@ -371,7 +371,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.05",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
@@ -384,7 +384,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
@@ -397,7 +397,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
@@ -410,7 +410,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
@@ -423,7 +423,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$9",
       "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
@@ -436,7 +436,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
@@ -449,7 +449,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
@@ -462,7 +462,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
@@ -475,7 +475,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
@@ -488,7 +488,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass",
@@ -501,7 +501,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$20",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
@@ -514,7 +514,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.001",
       "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
@@ -527,7 +527,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
@@ -540,7 +540,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/guard",
@@ -553,7 +553,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
@@ -566,7 +566,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/index/history",
@@ -579,7 +579,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
@@ -592,7 +592,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
@@ -605,7 +605,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
@@ -618,7 +618,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
@@ -631,7 +631,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
@@ -644,7 +644,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
@@ -657,7 +657,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
@@ -670,7 +670,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
@@ -683,7 +683,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
@@ -696,7 +696,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
@@ -709,7 +709,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/physical",
@@ -722,7 +722,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
@@ -735,7 +735,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
@@ -748,7 +748,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/price-check",
@@ -761,7 +761,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.002",
       "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
@@ -774,7 +774,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck",
@@ -787,7 +787,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck/pack",
@@ -800,7 +800,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
@@ -813,7 +813,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
@@ -826,7 +826,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
@@ -839,7 +839,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
@@ -852,7 +852,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/score-book",
@@ -865,7 +865,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
@@ -878,7 +878,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
@@ -891,7 +891,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
@@ -904,7 +904,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
@@ -917,7 +917,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.002",
       "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
@@ -930,7 +930,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
@@ -943,7 +943,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/video-details",
@@ -956,7 +956,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
@@ -969,7 +969,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.001",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
@@ -982,7 +982,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
@@ -995,7 +995,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.02",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
@@ -1008,7 +1008,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.3",
       "resource": "https://stall-row-production.up.railway.app/v1/watch-subscription",
@@ -1021,7 +1021,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/agent-card-verify",
@@ -1034,7 +1034,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4940 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/alert-pack",
@@ -1047,7 +1047,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6860 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/allowance-audit",
@@ -1060,7 +1060,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5412 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/card-smith",
@@ -1073,7 +1073,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7148 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report",
@@ -1086,7 +1086,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.5",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/batch",
@@ -1099,7 +1099,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7628 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/deep",
@@ -1112,7 +1112,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6708 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.05",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/refresh",
@@ -1125,7 +1125,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4768 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-watch",
@@ -1138,7 +1138,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6016 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/due-diligence-pack",
@@ -1151,7 +1151,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3984 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/entitlement-pack",
@@ -1164,7 +1164,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4016 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$9",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/entitlement-pass",
@@ -1177,7 +1177,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6112 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/feed-digest",
@@ -1190,7 +1190,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5632 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/flagged-paytos",
@@ -1203,7 +1203,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9420 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-check",
@@ -1216,7 +1216,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6068 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-check/pack",
@@ -1229,7 +1229,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3896 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-pass",
@@ -1242,7 +1242,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$20",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-pass-20",
@@ -1255,7 +1255,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5420 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/gas-oracle",
@@ -1268,7 +1268,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5360 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/grade-my-stall",
@@ -1281,7 +1281,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/guard",
@@ -1294,7 +1294,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6744 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/index/changes",
@@ -1307,7 +1307,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7580 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/index/history",
@@ -1320,7 +1320,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5824 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/job-scout",
@@ -1333,7 +1333,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10020 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/ledger-dataset",
@@ -1346,7 +1346,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9692 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/ledger-dataset/full",
@@ -1359,7 +1359,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6140 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/liquidity-check",
@@ -1372,7 +1372,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6336 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/orchestrate",
@@ -1385,7 +1385,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/orchestrate/deep",
@@ -1398,7 +1398,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5744 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-metadata",
@@ -1411,7 +1411,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4756 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-to-markdown",
@@ -1424,7 +1424,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-to-markdown/batch",
@@ -1437,7 +1437,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6264 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/payto-pin/verify",
@@ -1450,7 +1450,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5244 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/physical",
@@ -1463,7 +1463,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 7064 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/pre-trade-guard",
@@ -1476,7 +1476,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/pre-trade-pack",
@@ -1489,7 +1489,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6048 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/price-check",
@@ -1502,7 +1502,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6896 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.002",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/receipt-verify",
@@ -1515,7 +1515,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 8668 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck",
@@ -1528,7 +1528,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4136 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck/pack",
@@ -1541,7 +1541,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8384 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck/plus",
@@ -1554,7 +1554,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4760 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/repo-readme",
@@ -1567,7 +1567,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/repo-vitals",
@@ -1580,7 +1580,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/sanctions-check",
@@ -1593,7 +1593,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4640 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/score-book",
@@ -1606,7 +1606,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6296 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/sign-read",
@@ -1619,7 +1619,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4332 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/toolkit/pack",
@@ -1632,7 +1632,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6040 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tube-search",
@@ -1645,7 +1645,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6172 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tube-search/batch",
@@ -1658,7 +1658,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6500 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tx-decoder",
@@ -1671,7 +1671,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5036 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/url-unshorten",
@@ -1684,7 +1684,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6700 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/video-details",
@@ -1697,7 +1697,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6184 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/video-transcript",
@@ -1710,7 +1710,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5484 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-ping",
@@ -1723,7 +1723,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6684 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-snapshot",
@@ -1736,7 +1736,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5880 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.02",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-verdict",
@@ -1749,7 +1749,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (300000 units to payTo) (PAYMENT-REQUIRED header 6100 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.3",
       "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/watch-subscription",
@@ -1762,7 +1762,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
@@ -1775,7 +1775,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
@@ -1788,7 +1788,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.app/v1/audit",
@@ -1801,7 +1801,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.app/v1/contract-check",
@@ -1814,7 +1814,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
@@ -1827,7 +1827,7 @@
     {
       "checker_class": null,
       "detail": "",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 0.0,
       "price": "$0.05",
       "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
@@ -1840,7 +1840,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10712 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/approval-check",
@@ -1853,7 +1853,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10056 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/approval-watch",
@@ -1866,7 +1866,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9768 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/audit",
@@ -1879,7 +1879,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9412 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/contract-check",
@@ -1892,7 +1892,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8168 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/contract-watch",
@@ -1905,7 +1905,7 @@
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9596 chars)",
-      "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+      "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
       "ok_share": 1.0,
       "price": "$0.05",
       "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/re-audit",
@@ -1925,7 +1925,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.10",
           "resource": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
@@ -1938,7 +1938,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
@@ -1951,7 +1951,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
@@ -1964,7 +1964,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.02",
           "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
@@ -1977,7 +1977,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
@@ -1990,7 +1990,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11944 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/batch-verdict",
@@ -2003,7 +2003,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 10716 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/pre-trade",
@@ -2016,7 +2016,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14432 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/second-opinion",
@@ -2029,7 +2029,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (20000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11092 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.02",
           "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/verdict",
@@ -2042,7 +2042,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15036 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.apphttps://token-verdict.verdictrow.com/v1/verdict-watch",
@@ -2068,7 +2068,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://route-verdict-production.up.railway.app/v1/check",
@@ -2081,7 +2081,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14844 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://route-verdict-production.up.railway.apphttps://route-verdict.verdictrow.com/v1/check",
@@ -2107,7 +2107,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.10",
           "resource": "https://list-smith-production.up.railway.app/v1/fix",
@@ -2120,7 +2120,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://list-smith-production.up.railway.app/v1/grade",
@@ -2133,7 +2133,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13252 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://list-smith-production.up.railway.apphttps://list-smith.verdictrow.com/v1/fix",
@@ -2146,7 +2146,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10684 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://list-smith-production.up.railway.apphttps://list-smith.verdictrow.com/v1/grade",
@@ -2172,7 +2172,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
@@ -2185,7 +2185,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
@@ -2198,7 +2198,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
@@ -2211,7 +2211,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
@@ -2224,7 +2224,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
@@ -2237,7 +2237,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.5",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
@@ -2250,7 +2250,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
@@ -2263,7 +2263,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.05",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
@@ -2276,7 +2276,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
@@ -2289,7 +2289,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
@@ -2302,7 +2302,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
@@ -2315,7 +2315,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$9",
           "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
@@ -2328,7 +2328,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
@@ -2341,7 +2341,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
@@ -2354,7 +2354,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
@@ -2367,7 +2367,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
@@ -2380,7 +2380,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass",
@@ -2393,7 +2393,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$20",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
@@ -2406,7 +2406,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.001",
           "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
@@ -2419,7 +2419,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
@@ -2432,7 +2432,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/guard",
@@ -2445,7 +2445,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
@@ -2458,7 +2458,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/index/history",
@@ -2471,7 +2471,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
@@ -2484,7 +2484,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
@@ -2497,7 +2497,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
@@ -2510,7 +2510,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
@@ -2523,7 +2523,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
@@ -2536,7 +2536,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
@@ -2549,7 +2549,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
@@ -2562,7 +2562,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
@@ -2575,7 +2575,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
@@ -2588,7 +2588,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
@@ -2601,7 +2601,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/physical",
@@ -2614,7 +2614,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
@@ -2627,7 +2627,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
@@ -2640,7 +2640,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/price-check",
@@ -2653,7 +2653,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.002",
           "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
@@ -2666,7 +2666,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck",
@@ -2679,7 +2679,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck/pack",
@@ -2692,7 +2692,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
@@ -2705,7 +2705,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
@@ -2718,7 +2718,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
@@ -2731,7 +2731,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
@@ -2744,7 +2744,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/score-book",
@@ -2757,7 +2757,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
@@ -2770,7 +2770,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
@@ -2783,7 +2783,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
@@ -2796,7 +2796,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
@@ -2809,7 +2809,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.002",
           "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
@@ -2822,7 +2822,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
@@ -2835,7 +2835,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/video-details",
@@ -2848,7 +2848,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
@@ -2861,7 +2861,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.001",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
@@ -2874,7 +2874,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
@@ -2887,7 +2887,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.02",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
@@ -2900,7 +2900,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.3",
           "resource": "https://stall-row-production.up.railway.app/v1/watch-subscription",
@@ -2913,7 +2913,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/agent-card-verify",
@@ -2926,7 +2926,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4940 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/alert-pack",
@@ -2939,7 +2939,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6860 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/allowance-audit",
@@ -2952,7 +2952,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5412 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/card-smith",
@@ -2965,7 +2965,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7148 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report",
@@ -2978,7 +2978,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.5",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/batch",
@@ -2991,7 +2991,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7628 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/deep",
@@ -3004,7 +3004,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6708 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.05",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-report/refresh",
@@ -3017,7 +3017,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4768 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/counterparty-watch",
@@ -3030,7 +3030,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6016 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/due-diligence-pack",
@@ -3043,7 +3043,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3984 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/entitlement-pack",
@@ -3056,7 +3056,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4016 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$9",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/entitlement-pass",
@@ -3069,7 +3069,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6112 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/feed-digest",
@@ -3082,7 +3082,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5632 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/flagged-paytos",
@@ -3095,7 +3095,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9420 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-check",
@@ -3108,7 +3108,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6068 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-check/pack",
@@ -3121,7 +3121,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3896 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-pass",
@@ -3134,7 +3134,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$20",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/fleet-pass-20",
@@ -3147,7 +3147,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5420 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/gas-oracle",
@@ -3160,7 +3160,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5360 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/grade-my-stall",
@@ -3173,7 +3173,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/guard",
@@ -3186,7 +3186,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6744 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/index/changes",
@@ -3199,7 +3199,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7580 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/index/history",
@@ -3212,7 +3212,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5824 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/job-scout",
@@ -3225,7 +3225,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10020 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/ledger-dataset",
@@ -3238,7 +3238,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9692 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/ledger-dataset/full",
@@ -3251,7 +3251,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6140 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/liquidity-check",
@@ -3264,7 +3264,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6336 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/orchestrate",
@@ -3277,7 +3277,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/orchestrate/deep",
@@ -3290,7 +3290,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5744 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-metadata",
@@ -3303,7 +3303,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4756 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-to-markdown",
@@ -3316,7 +3316,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/page-to-markdown/batch",
@@ -3329,7 +3329,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6264 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/payto-pin/verify",
@@ -3342,7 +3342,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5244 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/physical",
@@ -3355,7 +3355,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 7064 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/pre-trade-guard",
@@ -3368,7 +3368,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/pre-trade-pack",
@@ -3381,7 +3381,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6048 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/price-check",
@@ -3394,7 +3394,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6896 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.002",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/receipt-verify",
@@ -3407,7 +3407,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 8668 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck",
@@ -3420,7 +3420,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4136 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck/pack",
@@ -3433,7 +3433,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8384 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/recheck/plus",
@@ -3446,7 +3446,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4760 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/repo-readme",
@@ -3459,7 +3459,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/repo-vitals",
@@ -3472,7 +3472,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/sanctions-check",
@@ -3485,7 +3485,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4640 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/score-book",
@@ -3498,7 +3498,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6296 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/sign-read",
@@ -3511,7 +3511,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4332 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/toolkit/pack",
@@ -3524,7 +3524,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6040 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tube-search",
@@ -3537,7 +3537,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6172 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tube-search/batch",
@@ -3550,7 +3550,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6500 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/tx-decoder",
@@ -3563,7 +3563,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5036 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/url-unshorten",
@@ -3576,7 +3576,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6700 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/video-details",
@@ -3589,7 +3589,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6184 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/video-transcript",
@@ -3602,7 +3602,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5484 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-ping",
@@ -3615,7 +3615,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6684 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-snapshot",
@@ -3628,7 +3628,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5880 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.02",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/wallet-verdict",
@@ -3641,7 +3641,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (300000 units to payTo) (PAYMENT-REQUIRED header 6100 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.3",
           "resource": "https://stall-row-production.up.railway.apphttps://stall-row.verdictrow.com/v1/watch-subscription",
@@ -3667,7 +3667,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
@@ -3680,7 +3680,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
@@ -3693,7 +3693,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.app/v1/audit",
@@ -3706,7 +3706,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.app/v1/contract-check",
@@ -3719,7 +3719,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
@@ -3732,7 +3732,7 @@
         {
           "checker_class": null,
           "detail": "",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 0.0,
           "price": "$0.05",
           "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
@@ -3745,7 +3745,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10712 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/approval-check",
@@ -3758,7 +3758,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10056 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/approval-watch",
@@ -3771,7 +3771,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9768 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/audit",
@@ -3784,7 +3784,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9412 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/contract-check",
@@ -3797,7 +3797,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8168 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/contract-watch",
@@ -3810,7 +3810,7 @@
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9596 chars)",
-          "last_checked_at": "2026-12-09T05:56:14.623014+00:00",
+          "last_checked_at": "2026-12-09T09:56:15.527929+00:00",
           "ok_share": 1.0,
           "price": "$0.05",
           "resource": "https://lock-smith-production.up.railway.apphttps://lock-smith.verdictrow.com/v1/re-audit",
@@ -3838,7 +3838,7 @@
   },
   "window": {
     "basis": "The standing checker (check.py) retains only its latest run \u2014 state.json is overwritten on every run and no multi-run checker history exists \u2014 so ok_share is computed over the 1 run actually recorded: 1.0 when the route was ok on that run, 0.0 when it was failing. It is a last-check share, not a long-window uptime SLO.",
-    "checker_last_run": "2026-12-09T05:56:14.623014+00:00",
+    "checker_last_run": "2026-12-09T09:56:15.527929+00:00",
     "runs_considered": 1
   }
 }
