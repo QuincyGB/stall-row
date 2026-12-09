@@ -336,14 +336,19 @@ async def test_solana_report(tmp_path):
     assert wallet["token_balances"][0]["mint"] == USDC_MINT
     assert wallet["token_balances"][0]["balance"] == "12.5"
     assert wallet["first_activity"] != "unknown"  # window exhausted (2 < 1000)
-    # Screening is honestly unavailable — never a clean screen.
+    # Screening: the OFAC SDN Solana section screens the address
+    # (fleet payTo is the clean control -> a real no_match, leg ok);
+    # GoPlus stays unavailable (no Solana endpoint).
     sanctions = out["legs"]["sanctions"]
-    assert sanctions["status"] == "unavailable"
-    assert "sanctions" in out["legs_unavailable"]
+    assert sanctions["status"] == "ok"
+    assert "sanctions" not in out["legs_unavailable"]
     result = sanctions["result"]
-    assert result["matched"] is None
-    assert result["flagged"] is None
-    assert [s["status"] for s in result["sources"]] == ["not_covered", "unavailable"]
+    assert result["status"] == "no_match"
+    assert result["matched"] is False
+    assert result["flagged"] is False
+    assert result["flagged_by"] == []
+    assert [s["status"] for s in result["sources"]] == ["no_match", "unavailable"]
+    assert result["snapshot_source"].endswith("sdn_advanced.xml")
     # The token leg ran against Token Verdict with chain=solana.
     assert record["token_verdict_payload"]["chain"] == "solana"
     assert record["token_verdict_payload"]["address"] == USDC_MINT
@@ -375,11 +380,17 @@ async def test_solana_deep_profile_counterparties_and_funding(tmp_path):
     coverage = deep["coverage"]
     assert coverage["transactions_sampled"] == 2
     assert coverage["transactions_read"] == 2
-    assert "unavailable" in coverage["screening"]
-    # No flag source covers Solana: the flagged lists are empty AND
-    # the limits say that is a coverage gap, not a clean result.
+    # OFAC-Solana screening ran; GoPlus is the only unavailable part.
+    assert "OFAC SDN Solana section" in coverage["screening"]
+    assert "screened-and-clear" in coverage["screening"]
+    # Sampled counterparties were screened against the Solana OFAC
+    # set and none is listed: empty here means screened-and-clear,
+    # and the limits say exactly that.
     assert deep["flagged_counterparty_links"] == []
-    assert "coverage gap" in out["limits"]
+    assert all(
+        c["flagged_ofac"] is False for c in deep["counterparties"]
+    )
+    assert "screened-and-clear" in out["limits"]
 
 
 @pytest.mark.asyncio
@@ -396,6 +407,79 @@ async def test_solana_wallet_window_not_exhausted(monkeypatch):
     assert snap["signature_window_exhausted"] is False
     assert snap["first_activity"] == "unknown"
     assert snap["last_activity"] != "unknown"
+
+
+SOL_FLAGGED = "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi"  # SOKOLOVSKI, Rolan
+SOL_FLAGGED_R1 = "Fc1EwQUZyTEagaDvA1utHXCcZNyG1x2PLt2DfNu1cJdH"  # RASHEVSKYI (sdn.csv drop)
+SOL_FLAGGED_R2 = "FuCC7GoYwt5TsNTjWL23Xx9UKCvC18chjMEFPL3vJDCC"  # RASHEVSKYI (sdn.csv drop)
+
+
+def test_solana_sanctions_check_flagged_and_clean():
+    from app.services import verdict as verdict_svc
+
+    hit = verdict_svc.sanctions_check_solana(SOL_FLAGGED)
+    assert hit["status"] == "matched" and hit["matched"] is True
+    assert "SOKOLOVSKI" in hit["detail"]
+    assert "ILLICIT-DRUGS-EO14059" in hit["detail"]
+    for addr in (SOL_FLAGGED_R1, SOL_FLAGGED_R2):
+        hit = verdict_svc.sanctions_check_solana(addr)
+        assert hit["status"] == "matched" and hit["matched"] is True
+        assert "RASHEVSKYI" in hit["detail"] and "CYBER4" in hit["detail"]
+    clean = verdict_svc.sanctions_check_solana(SOL_ADDR)  # fleet payTo control
+    assert clean["status"] == "no_match" and clean["matched"] is False
+    assert clean["snapshot_entries"] == 4
+
+
+def test_solana_sanctions_check_is_case_sensitive():
+    from app.services import verdict as verdict_svc
+
+    mangled = SOL_FLAGGED.swapcase()
+    assert mangled != SOL_FLAGGED
+    out = verdict_svc.sanctions_check_solana(mangled)
+    assert out["status"] == "no_match" and out["matched"] is False
+
+
+def test_solana_screening_flagged_subject():
+    leg = counterparty_solana.solana_screening(SOL_FLAGGED)
+    assert leg["status"] == "ok"
+    result = leg["result"]
+    assert result["status"] == "matched" and result["matched"] is True
+    assert result["flagged"] is True
+    assert result["flagged_by"] == ["ofac_sdn"]
+    assert [s["status"] for s in result["sources"]] == ["matched", "unavailable"]
+
+
+def test_solana_screening_empty_snapshot_is_unavailable(monkeypatch):
+    from app.services import verdict as verdict_svc
+
+    monkeypatch.setitem(verdict_svc.SNAPSHOT, "solana_addresses", {})
+    leg = counterparty_solana.solana_screening(SOL_ADDR)
+    assert leg["status"] == "unavailable"
+    assert leg["result"]["matched"] is None
+    assert leg["result"]["flagged"] is None
+
+
+@pytest.mark.asyncio
+async def test_solana_deep_flags_listed_counterparty(tmp_path, monkeypatch):
+    from app.services import verdict as verdict_svc
+
+    # Pretend FUNDER (a fixture counterparty of SOL_ADDR) is SDN-listed:
+    # the deep tier must surface it as a flagged counterparty link.
+    monkeypatch.setitem(
+        verdict_svc.SNAPSHOT, "solana_addresses",
+        {FUNDER: {"entry_name": "TEST, Funder", "program": "TEST", "entry_id": "0"}},
+    )
+    client = _client({})
+    sol_rpc = Rpc(client, SOL_RPC_URL)
+    async with client:
+        out = await counterparty_solana.run_counterparty_solana_deep(
+            client, sol_rpc, _store(tmp_path),
+            pay_to=SOL_ADDR, secret="test-secret",
+        )
+    flagged = {c["address"] for c in out["deep"]["flagged_counterparty_links"]}
+    assert flagged == {FUNDER}
+    signals = {s["signal"] for s in out["deep"]["rug_history_signals"]}
+    assert "transacts_with_ofac_flagged_address" in signals
 
 
 @pytest.mark.asyncio

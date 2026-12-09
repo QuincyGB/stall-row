@@ -28,16 +28,20 @@ not an EVM one:
                legs, when named (the token leg passes chain=solana;
                Token Verdict already reads Solana mints).
 
-SCREENING GAP, stated plainly (never papered over): no flag source
-this service holds can screen a Solana-format address today. The
-bundled OFAC SDN snapshot contains only EVM-format (0x) addresses,
-and GoPlus Security — the live second source on the EVM reports —
-exposes no Solana address-security endpoint (the Solana
-address_security path answers 404; verified live 2026-12-05). The
-sanctions leg therefore reports "unavailable" with both sources'
-statuses spelled out; it never reports a clean screen it did not
-run. If a future source covers Solana, it belongs in
-solana_screening() below.
+SCREENING COVERAGE, stated plainly (never papered over): the OFAC
+SDN snapshot now covers Solana-format addresses — its Solana
+section is extracted from the official sdn_advanced.xml (the
+dedicated "Digital Currency Address - SOL" feature type), NOT from
+sdn.csv, whose truncated remarks fields silently drop Solana
+addresses (verified 2026-12-06: 4 Solana addresses across 3 SDN
+entries). Matching is exact and case-sensitive (base58). That is
+sanctions-list screening only: GoPlus Security — the live second
+source on the EVM reports — still exposes no Solana
+address-security endpoint (the Solana address_security path
+answers 404; verified live 2026-12-05), so the GoPlus entry stays
+"unavailable" and is cited as such. When the Solana snapshot
+section is missing/empty the leg reports "unavailable" — it never
+reports a clean screen it did not run.
 """
 
 from __future__ import annotations
@@ -67,11 +71,14 @@ LIMITS = (
     "Wallet and transfer legs read the public Solana JSON-RPC "
     "(api.mainnet-beta.solana.com — free, rate-limited), so activity "
     "and transfer coverage is sampled, as stated per leg, never "
-    "enumerated in full. SCREENING: no flag source available to this "
-    "service covers Solana-format addresses — the bundled OFAC SDN "
-    "snapshot holds only EVM-format addresses and GoPlus Security "
-    "has no Solana address-security endpoint — so the sanctions leg "
-    "reports unavailable rather than a clean screen. Index history "
+    "enumerated in full. SCREENING: Solana addresses are screened "
+    "against the bundled OFAC SDN snapshot's Solana section "
+    "(extracted from the official sdn_advanced.xml; exact, "
+    "case-sensitive match; see the sanctions leg for its snapshot "
+    "date) — sanctions-list screening only. GoPlus Security has no "
+    "Solana address-security endpoint, so no second source covers "
+    "Solana; a no_match means only that the address is not on that "
+    "one dated list. Index history "
     "covers only the catalog snapshots this service holds, and its "
     "payTo matching is case-normalised for EVM addresses, so a "
     "mixed-case Solana payTo may not match its catalog entries. "
@@ -226,29 +233,18 @@ async def solana_wallet_snapshot(
 
 
 def solana_screening(address: str) -> dict:
-    """The sanctions leg for a Solana subject: honestly unavailable.
-    Both sources are cited with their real coverage status — the
-    OFAC snapshot holds no Solana-format entries and GoPlus has no
-    Solana address endpoint — so `matched` stays None (never a
-    fabricated no_match)."""
-    snap = verdict_svc.SNAPSHOT
-    ofac_entry = {
-        "source": "ofac_sdn",
-        "source_label": (
-            "OFAC SDN digital-currency address list (bundled "
-            "snapshot of the official Treasury SDN data)"
-        ),
-        "source_url": snap["source_url"],
-        "status": "not_covered",
-        "matched": None,
-        "snapshot_date": snap["snapshot_date"],
-        "detail": (
-            "The bundled snapshot holds "
-            f"{snap['count']} digital-currency addresses, all in EVM "
-            "(0x) format; it contains no Solana-format entries, so "
-            "it cannot screen a Solana address."
-        ),
-    }
+    """The sanctions leg for a Solana subject: the OFAC SDN
+    snapshot's Solana section screens the address (exact,
+    case-sensitive base58 match, from sdn_advanced.xml); GoPlus —
+    cited with its real coverage status — has no Solana address
+    endpoint and stays unavailable. The leg is "ok" when the OFAC
+    Solana screen answered; it is "unavailable" only when the
+    Solana snapshot section is missing/empty, in which case
+    `matched` stays None (never a fabricated no_match). The result
+    is assembled through counterparty.dual_source_screen so Solana
+    reports carry the same sources/flagged_by/flagged contract as
+    EVM reports."""
+    ofac_raw = verdict_svc.sanctions_check_solana(address)
     goplus_entry = {
         "source": "goplus_address_security",
         "source_label": (
@@ -270,24 +266,13 @@ def solana_screening(address: str) -> dict:
             "verified live 2026-12-05)"
         ),
     }
-    result = {
-        "status": "unknown",
-        "matched": None,
-        "detail": (
-            "No flag source available to this service covers "
-            "Solana-format addresses: the bundled OFAC SDN snapshot "
-            "holds only EVM-format addresses and GoPlus Security has "
-            "no Solana address-security endpoint. This address was "
-            "NOT screened — unavailable is not a clean result."
-        ),
-        "snapshot_date": snap["snapshot_date"],
-        "snapshot_source": snap["source_url"],
-        "sources": [ofac_entry, goplus_entry],
-        "second_source": goplus_entry,
-        "flagged_by": [],
-        "flagged": None,
-    }
-    return {"status": "unavailable", "result": result}
+    result = counterparty_svc.dual_source_screen(ofac_raw, goplus_entry)
+    if ofac_raw["status"] == "unknown":
+        # Nothing screened the address: flagged must stay None
+        # (unknown), never False (a clean result that was not run).
+        result["flagged"] = None
+        return {"status": "unavailable", "result": result}
+    return {"status": "ok", "result": result}
 
 
 async def _wallet_leg(client, sol_rpc, address: str) -> dict:
@@ -560,6 +545,32 @@ async def solana_profile(
             if counterparties.get(owner):
                 funding[owner]["tx_count"] = counterparties[owner]["incoming_count"]
 
+    # Screen the subject and every sampled counterparty against
+    # the Solana OFAC set. flagged_ofac is None (not False) when the
+    # snapshot section is missing — not covered, never a fake clean.
+    sanctions = solana_screening(address)["result"]
+    for cp in counterparties.values():
+        cp_screen = verdict_svc.sanctions_check_solana(cp["address"])
+        cp["flagged_ofac"] = (
+            bool(cp_screen["matched"])
+            if cp_screen["status"] != "unknown"
+            else None
+        )
+        if cp_screen.get("sdn_entry"):
+            cp["ofac_entry"] = cp_screen["sdn_entry"]
+    flags: list[dict] = []
+    if sanctions.get("matched"):
+        flags.append({
+            "type": "ofac_sdn_match", "address": address,
+            "detail": "Wallet appears verbatim on the OFAC SDN digital-currency list (Solana section).",
+        })
+    for cp in counterparties.values():
+        if cp.get("flagged_ofac"):
+            flags.append({
+                "type": "ofac_flagged_counterparty", "address": cp["address"],
+                "detail": "Counterparty appears verbatim on the OFAC SDN digital-currency list (Solana section).",
+            })
+
     return {
         "address": address,
         "chain": "solana",
@@ -573,10 +584,10 @@ async def solana_profile(
             {t.get("mint") for t in (snap.get("token_balances") or [])
              if isinstance(t, dict) and t.get("mint")}
         ) if isinstance(snap.get("token_balances"), list) else [],
-        "sanctions": solana_screening(address)["result"],
+        "sanctions": sanctions,
         "counterparties": counterparties,
         "funding_sources": sorted(funding.values(), key=lambda f: f["address"]),
-        "flags": [],
+        "flags": flags,
         "coverage": {
             "transactions_sampled": len(sig_list),
             "transactions_read": txs_read,
@@ -590,10 +601,22 @@ async def solana_profile(
                 else "unavailable — the Solana RPC could not supply the signature list"
             ),
             "screening": (
-                "unavailable — no flag source available to this "
-                "service covers Solana-format addresses (bundled OFAC "
-                "snapshot is EVM-format only; GoPlus has no Solana "
-                "address-security endpoint)"
+                "OFAC SDN Solana section screened the subject and "
+                "every sampled counterparty (exact, case-sensitive "
+                "match against the bundled sdn_advanced.xml snapshot, "
+                f"dated {verdict_svc.SNAPSHOT.get('solana_snapshot_date')}; "
+                f"{verdict_svc.SNAPSHOT.get('solana_count')} Solana "
+                "addresses listed) — an empty flagged list means "
+                "screened-and-clear against that list. GoPlus remains "
+                "unavailable for Solana (no address-security endpoint), "
+                "so no second source was consulted."
+                if verdict_svc.SNAPSHOT.get("solana_addresses")
+                else (
+                    "unavailable — the bundled snapshot's Solana "
+                    "section is missing/empty, so no Solana screening "
+                    "was run (GoPlus has no Solana address-security "
+                    "endpoint either)"
+                )
             ),
             "wallet_snapshot_sources": snap.get("sources"),
         },
@@ -623,6 +646,17 @@ async def run_counterparty_solana_deep(
     profile = await solana_profile(client, sol_rpc, pay_to)
 
     rug_signals: list[dict] = []
+    if profile["sanctions"].get("matched"):
+        rug_signals.append({
+            "signal": "ofac_sdn_match",
+            "detail": "Wallet appears verbatim on the OFAC SDN digital-currency list (Solana section).",
+        })
+    for f in profile["flags"]:
+        if f["type"] == "ofac_flagged_counterparty":
+            rug_signals.append({
+                "signal": "transacts_with_ofac_flagged_address",
+                "detail": f"Sampled transactions touch OFAC-listed Solana address {f['address']}.",
+            })
     age = profile["wallet_age_days"]
     if age is not None and age < 30:
         rug_signals.append({
@@ -643,7 +677,9 @@ async def run_counterparty_solana_deep(
             "source": "Solana RPC signature window via the wallet snapshot leg",
         },
         "funding_sources": profile["funding_sources"],
-        "flagged_counterparty_links": [],
+        "flagged_counterparty_links": [
+            cp for cp in profile["counterparties"].values() if cp.get("flagged_ofac")
+        ],
         "flagged_counterparty_links_second_source": [],
         "second_source": None,
         "counterparties": sorted(
@@ -662,9 +698,11 @@ async def run_counterparty_solana_deep(
             + " Deep legs: funding sources and counterparty links "
             f"cover only the newest {TRANSFER_SAMPLE_LIMIT} sampled "
             "transactions (stated in deep.coverage) and are derived "
-            "from balance deltas, not instruction parsing. Flagged-"
-            "link lists are empty because no available flag source "
-            "screens Solana addresses — that is a coverage gap, not "
-            "a clean result."
+            "from balance deltas, not instruction parsing. Sampled "
+            "counterparties are screened against the OFAC SDN "
+            "Solana section, so an empty flagged-link list means "
+            "screened-and-clear against that dated list (unless "
+            "deep.coverage says the Solana snapshot section was "
+            "missing, in which case nothing was screened)."
         ),
     }

@@ -95,5 +95,33 @@
   "0xfb3eff152ea55d1bfa04dbdd509a80fd7b72cdeb",
   "0xfda1ec4a6178d4916b001a065422d31ebe5f62ff",
   "0xfec8a60023265364d066a1212fde3930f6ae8da7"
- ]
+ ],
+ "solana_addresses": [
+  {
+   "address": "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
+   "entry_name": "SOKOLOVSKI, Rolan",
+   "program": "ILLICIT-DRUGS-EO14059",
+   "entry_id": "56360"
+  },
+  {
+   "address": "6wjqWWra8ombzaw6VHrG5xpQ972jCYF6bbHiFCbWmr4U",
+   "entry_name": "SHPS SHELBIT",
+   "program": "SDGT",
+   "entry_id": "58287"
+  },
+  {
+   "address": "Fc1EwQUZyTEagaDvA1utHXCcZNyG1x2PLt2DfNu1cJdH",
+   "entry_name": "RASHEVSKYI, Dmytro",
+   "program": "CYBER4",
+   "entry_id": "57978"
+  },
+  {
+   "address": "FuCC7GoYwt5TsNTjWL23Xx9UKCvC18chjMEFPL3vJDCC",
+   "entry_name": "RASHEVSKYI, Dmytro",
+   "program": "CYBER4",
+   "entry_id": "57978"
+  }
+ ],
+ "solana_source_url": "https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml",
+ "solana_snapshot_date": "2026-12-08"
 }

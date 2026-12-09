@@ -30,14 +30,43 @@ def _load_snapshot() -> dict:
     try:
         data = json.loads(_SNAPSHOT_PATH.read_text())
         addrs = {a.lower() for a in data.get("addresses", []) if isinstance(a, str)}
+        # Solana section: extracted from sdn_advanced.xml (FeatureType
+        # "Digital Currency Address - SOL") by
+        # scripts/refresh_ofac_snapshot.py — NOT from sdn.csv, whose
+        # truncated remarks fields silently drop Solana addresses.
+        # Keys keep their exact base58 case: Solana matching is
+        # case-sensitive, unlike the EVM set above.
+        solana: dict[str, dict] = {}
+        raw_solana = data.get("solana_addresses")
+        if isinstance(raw_solana, list):
+            for rec in raw_solana:
+                if isinstance(rec, dict) and isinstance(rec.get("address"), str):
+                    solana[rec["address"]] = {
+                        "entry_name": rec.get("entry_name"),
+                        "program": rec.get("program"),
+                        "entry_id": rec.get("entry_id"),
+                    }
         return {
             "addresses": addrs,
             "source_url": data.get("source_url"),
             "snapshot_date": data.get("snapshot_date"),
             "count": len(addrs),
+            "solana_addresses": solana,
+            "solana_source_url": data.get("solana_source_url"),
+            "solana_snapshot_date": data.get("solana_snapshot_date"),
+            "solana_count": len(solana),
         }
     except (OSError, ValueError):
-        return {"addresses": set(), "source_url": None, "snapshot_date": None, "count": 0}
+        return {
+            "addresses": set(),
+            "source_url": None,
+            "snapshot_date": None,
+            "count": 0,
+            "solana_addresses": {},
+            "solana_source_url": None,
+            "solana_snapshot_date": None,
+            "solana_count": 0,
+        }
 
 
 SNAPSHOT = _load_snapshot()
@@ -66,6 +95,45 @@ def sanctions_check(address: str) -> dict:
         "snapshot_date": SNAPSHOT["snapshot_date"],
         "snapshot_source": SNAPSHOT["source_url"],
         "snapshot_entries": SNAPSHOT["count"],
+    }
+
+
+def sanctions_check_solana(address: str) -> dict:
+    """Exact, CASE-SENSITIVE match against the snapshot's Solana
+    section (base58 addresses are case-significant — never lowercase
+    them). 'unknown' when the Solana section is missing/empty — never
+    a fabricated 'clean'. Mirrors sanctions_check's shape, with the
+    Solana section's own snapshot metadata."""
+    solana = SNAPSHOT.get("solana_addresses") or {}
+    if not solana:
+        return {
+            "status": "unknown",
+            "matched": None,
+            "detail": "Solana sanctions snapshot section is missing or empty in this deployment, so no match could be run.",
+            "snapshot_date": SNAPSHOT.get("solana_snapshot_date"),
+            "snapshot_source": SNAPSHOT.get("solana_source_url"),
+        }
+    rec = solana.get(address)
+    matched = rec is not None
+    if matched:
+        detail = (
+            "Address appears verbatim on the OFAC SDN digital-currency "
+            f"list (Solana): {rec.get('entry_name')} "
+            f"(program {rec.get('program')}, SDN entry {rec.get('entry_id')})."
+        )
+    else:
+        detail = (
+            "Address does not appear in the bundled OFAC SDN "
+            "digital-currency snapshot's Solana section."
+        )
+    return {
+        "status": "matched" if matched else "no_match",
+        "matched": matched,
+        "detail": detail,
+        "snapshot_date": SNAPSHOT.get("solana_snapshot_date"),
+        "snapshot_source": SNAPSHOT.get("solana_source_url"),
+        "snapshot_entries": SNAPSHOT.get("solana_count"),
+        "sdn_entry": rec if matched else None,
     }
 
 
