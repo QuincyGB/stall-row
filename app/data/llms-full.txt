@@ -231,7 +231,7 @@ Worked request example (fixture):
 ```json
 {
   "amount": 20000,
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
 }
 ```
@@ -251,7 +251,7 @@ Worked response example (fixture):
   "limits": "Listing history covers only the snapshots held.",
   "network": "eip155:8453",
   "not_checked": "Operator identity and delivery quality are not checked.",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "reasons": [
     {
       "detail": "PayTo appears in the snapshots held with no payTo rotations.",
@@ -292,7 +292,7 @@ Worked request example (fixture):
 ```json
 {
   "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
 }
 ```
@@ -325,7 +325,7 @@ Worked response example (fixture):
   "limits": "Legs marked not_requested were not asked for and were not run.",
   "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
   "token_address": null
 }
@@ -346,7 +346,7 @@ Output shape: type object; fields: chain (string), deep (object, required), gene
 Worked request example (fixture):
 ```json
 {
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
 }
 ```
@@ -388,7 +388,7 @@ Worked response example (fixture):
   "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
   "listing_url": null,
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "profile": {
     "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
     "flags": []
@@ -414,7 +414,7 @@ Output shape: type object; fields: chain (string), generated_at (string, require
 Worked request example (fixture):
 ```json
 {
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
 }
 ```
 
@@ -442,7 +442,7 @@ Worked response example (fixture):
   "limits": "Legs marked not_requested were not asked for and were not run.",
   "listing_url": null,
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "refresh": {
     "eligibility": {
       "eligible": true,
@@ -489,13 +489,13 @@ Worked response example (fixture):
   "price_units": 500000,
   "reports": [
     {
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "report": {
         "legs_ok": [
           "wallet",
           "index"
         ],
-        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+        "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
       },
       "status": "ok"
     },
@@ -787,7 +787,7 @@ Output shape: type object; fields: checks (object, required), limits (string), o
 Worked request example (fixture):
 ```json
 {
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "resource_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
 }
 ```
@@ -807,7 +807,7 @@ Worked response example (fixture):
   },
   "limits": "Live reads at report time, plus the newest Index snapshot.",
   "overall": "no_issues_found",
-  "pay_to_supplied": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to_supplied": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
   "summary": {
     "issue": 0,
@@ -855,7 +855,7 @@ Worked response example (fixture):
   ],
   "limits": "Base only (eip155:8453).",
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "payer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "receipt_status": "0x1",
   "settled": true,
@@ -1633,7 +1633,7 @@ Worked response example (fixture):
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "description_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
     "schema_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     "status_code": 402
   },
@@ -1674,7 +1674,7 @@ Worked response example (fixture):
     "amount": "20000",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
     "status_code": 402
   },
   "kind": "x402",
@@ -1949,7 +1949,7 @@ Worked request example (fixture):
   "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
   "chain": "base",
   "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
   "service_url": "https://token-verdict-production.up.railway.app/v1/verdict"
 }
 ```
@@ -2067,7 +2067,7 @@ Worked response example (fixture):
           "amount": "20000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "network": "eip155:8453",
-          "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+          "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
           "scheme": "exact"
         }
       ],
@@ -2305,7 +2305,7 @@ Worked response example (fixture):
       "description": "A target service.",
       "max_timeout_seconds": 300,
       "network": "eip155:8453",
-      "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
       "resource": "https://example.com/v1/verdict",
       "scheme": "exact"
     }
@@ -2401,7 +2401,7 @@ Worked response example (fixture):
     "description": "A target service.",
     "max_timeout_seconds": 300,
     "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
     "resource": "https://example.com/v1/verdict",
     "scheme": "exact"
   },
@@ -2731,7 +2731,7 @@ Worked response example (fixture):
         "amount": "10000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "network": "eip155:8453",
-        "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
         "status_code": 402
       },
       "url": "https://example.com/v1/verdict"

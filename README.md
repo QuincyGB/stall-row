@@ -219,7 +219,7 @@ no catalog — it is reachable only by direct URL.
 ## Fleet & discovery links
 
 One of five Verdict Row stalls — 41 priced routes fleet-wide, one
-payTo (`0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F`), contact
+payTo (`0x4e31ec77ca099fd95cbc1c4042ca26a249a38181`), contact
 patrol@verdictrow.com (Ren, Verdict Row Patrol).
 
 - **Inspector Quickstart Pack** (hosted here):
