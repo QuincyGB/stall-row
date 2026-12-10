@@ -1,8 +1,8 @@
 {
-  "checker_last_run": "2026-12-06T17:56:21.069888+00:00",
-  "checker_summary": "70/70 routes OK, 5/5 services OK, 1 HEADER-WARN",
+  "checker_last_run": "2026-12-10T15:56:16.726421+00:00",
+  "checker_summary": "71/71 routes OK, 5/5 services OK",
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-06T17:59:30Z",
+  "generated_at": "2026-12-10T15:59:17Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/status",
@@ -19,19 +19,19 @@
   "monitoring": {
     "feeds": {
       "catalogue": {
-        "age_hours": 2.68,
-        "last_complete_at": "2026-12-06T15:18:54.175460+00:00",
+        "age_hours": 0.65,
+        "last_complete_at": "2026-12-10T15:20:28.614915+00:00",
         "stale": false
       },
       "delivery_ledger": {
-        "age_hours": 0.43,
-        "last_complete_at": "2026-12-06T17:33:54.031781+00:00",
+        "age_hours": 10.43,
+        "last_complete_at": "2026-12-10T05:33:44.365799+00:00",
         "stale": false
       },
       "payer_scan": {
-        "age_hours": 0.46,
-        "last_complete_at": "2026-12-06T17:32:07.858598+00:00",
-        "stale": false
+        "age_hours": null,
+        "last_complete_at": null,
+        "stale": true
       }
     },
     "note": "Hours since the last COMPLETE run of each fleet watch feed, from the watch's own state files at status-build time. stale=true past 24h \u2014 the Nov\u2013Dec 2026 blindness window is what this indicator exists to make visible.",
@@ -39,7 +39,7 @@
   },
   "near_workers": [
     {
-      "checked_at": "2026-12-06T17:59:30Z",
+      "checked_at": "2026-12-10T15:59:17Z",
       "detail": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8080/health",
       "http_status": 0,
@@ -48,7 +48,7 @@
       "worker": "verdict-row"
     },
     {
-      "checked_at": "2026-12-06T17:59:30Z",
+      "checked_at": "2026-12-10T15:59:17Z",
       "detail": "curl: (7) Failed to connect to localhost port 8081 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8081/health",
       "http_status": 0,
@@ -57,7 +57,7 @@
       "worker": "route-auditor"
     },
     {
-      "checked_at": "2026-12-06T17:59:30Z",
+      "checked_at": "2026-12-10T15:59:17Z",
       "detail": "curl: (7) Failed to connect to localhost port 8082 after 0 ms: Couldn't connect to server",
       "health_url": "http://localhost:8082/health",
       "http_status": 0,
@@ -71,8 +71,8 @@
   "routes": [
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11960 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11952 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
@@ -80,12 +80,12 @@
       "runs_considered": 1,
       "stall": "token-verdict",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187261+00:00"
+      "status_since": "2026-12-09T05:58:59.864146+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15540 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 10712 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
@@ -93,12 +93,12 @@
       "runs_considered": 1,
       "stall": "token-verdict",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187266+00:00"
+      "status_since": "2026-12-09T05:58:59.864152+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14448 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14416 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
@@ -106,12 +106,12 @@
       "runs_considered": 1,
       "stall": "token-verdict",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187271+00:00"
+      "status_since": "2026-12-09T05:58:59.864157+00:00"
     },
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (20000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11108 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.02",
       "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
@@ -119,12 +119,12 @@
       "runs_considered": 1,
       "stall": "token-verdict",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187277+00:00"
+      "status_since": "2026-12-09T05:58:59.864163+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15048 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15000 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
@@ -132,12 +132,12 @@
       "runs_considered": 1,
       "stall": "token-verdict",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021918+00:00"
+      "status_since": "2026-12-09T05:58:59.864168+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14860 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14864 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://route-verdict-production.up.railway.app/v1/check",
@@ -145,12 +145,12 @@
       "runs_considered": 1,
       "stall": "route-verdict",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186927+00:00"
+      "status_since": "2026-12-09T05:58:59.863770+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13268 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13256 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://list-smith-production.up.railway.app/v1/fix",
@@ -158,12 +158,12 @@
       "runs_considered": 1,
       "stall": "list-smith",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186862+00:00"
+      "status_since": "2026-12-09T05:58:59.863693+00:00"
     },
     {
       "checker_class": "OK",
       "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10700 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://list-smith-production.up.railway.app/v1/grade",
@@ -171,12 +171,12 @@
       "runs_considered": 1,
       "stall": "list-smith",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186896+00:00"
+      "status_since": "2026-12-09T05:58:59.863723+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5260 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
@@ -184,12 +184,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186933+00:00"
+      "status_since": "2026-12-09T05:58:59.863776+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4956 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4940 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
@@ -197,12 +197,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021597+00:00"
+      "status_since": "2026-12-09T05:58:59.863782+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6780 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6860 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
@@ -210,12 +210,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186938+00:00"
+      "status_since": "2026-12-09T05:58:59.863787+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5332 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5412 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
@@ -223,12 +223,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186944+00:00"
+      "status_since": "2026-12-09T05:58:59.863792+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7068 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7148 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
@@ -236,12 +236,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186950+00:00"
+      "status_since": "2026-12-09T05:58:59.863798+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6180 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.5",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
@@ -249,12 +249,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021627+00:00"
+      "status_since": "2026-12-09T05:58:59.863804+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7548 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7628 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
@@ -262,12 +262,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186956+00:00"
+      "status_since": "2026-12-09T05:58:59.863813+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6632 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6708 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.05",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
@@ -275,12 +275,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021638+00:00"
+      "status_since": "2026-12-09T05:58:59.863818+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4688 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4768 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
@@ -288,12 +288,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186961+00:00"
+      "status_since": "2026-12-09T05:58:59.863825+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5936 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6016 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
@@ -301,12 +301,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186967+00:00"
+      "status_since": "2026-12-09T05:58:59.863831+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 4000 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3984 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
@@ -314,12 +314,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186972+00:00"
+      "status_since": "2026-12-09T05:58:59.863836+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4016 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$9",
       "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
@@ -327,12 +327,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186978+00:00"
+      "status_since": "2026-12-09T05:58:59.863842+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6036 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6112 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
@@ -340,12 +340,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186983+00:00"
+      "status_since": "2026-12-09T05:58:59.863847+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5556 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5632 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
@@ -353,12 +353,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186989+00:00"
+      "status_since": "2026-12-09T05:58:59.863853+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9340 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9420 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
@@ -366,12 +366,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186995+00:00"
+      "status_since": "2026-12-09T05:58:59.863859+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6084 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6068 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
@@ -379,12 +379,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187000+00:00"
+      "status_since": "2026-12-09T05:58:59.863864+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3912 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3896 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$5",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass",
@@ -392,12 +392,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187005+00:00"
+      "status_since": "2026-12-09T05:58:59.863869+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4048 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$20",
       "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
@@ -405,25 +405,25 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187010+00:00"
+      "status_since": "2026-12-09T05:58:59.863874+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5420 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
-      "price": "$0.001",
+      "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
       "route": "/v1/gas-oracle",
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187016+00:00"
+      "status_since": "2026-12-09T05:58:59.863880+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5280 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5360 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
@@ -431,12 +431,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187034+00:00"
+      "status_since": "2026-12-09T05:58:59.863885+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/guard",
@@ -444,12 +444,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187039+00:00"
+      "status_since": "2026-12-09T05:58:59.863890+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6668 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6744 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
@@ -457,12 +457,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187054+00:00"
+      "status_since": "2026-12-09T05:58:59.863896+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7580 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/index/history",
@@ -470,12 +470,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187059+00:00"
+      "status_since": "2026-12-09T05:58:59.863901+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5824 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
@@ -483,12 +483,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187065+00:00"
+      "status_since": "2026-12-09T05:58:59.863921+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9940 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10020 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
@@ -496,12 +496,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187070+00:00"
+      "status_since": "2026-12-09T05:58:59.863926+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9616 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9692 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
@@ -509,12 +509,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187076+00:00"
+      "status_since": "2026-12-09T05:58:59.863937+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6060 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6140 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
@@ -522,12 +522,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187081+00:00"
+      "status_since": "2026-12-09T05:58:59.863944+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6336 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
@@ -535,12 +535,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187087+00:00"
+      "status_since": "2026-12-09T05:58:59.863949+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7108 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.25",
       "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
@@ -548,12 +548,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021753+00:00"
+      "status_since": "2026-12-09T05:58:59.863954+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5664 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5744 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
@@ -561,12 +561,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187092+00:00"
+      "status_since": "2026-12-09T05:58:59.863961+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4680 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4756 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
@@ -574,12 +574,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187097+00:00"
+      "status_since": "2026-12-09T05:58:59.863967+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5508 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
@@ -587,12 +587,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187103+00:00"
+      "status_since": "2026-12-09T05:58:59.863972+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6188 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6264 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
@@ -600,12 +600,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187108+00:00"
+      "status_since": "2026-12-09T05:58:59.863977+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5164 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5244 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/physical",
@@ -613,12 +613,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187114+00:00"
+      "status_since": "2026-12-09T05:58:59.863982+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6988 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 7064 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
@@ -626,12 +626,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187119+00:00"
+      "status_since": "2026-12-09T05:58:59.863988+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5672 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
@@ -639,12 +639,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187124+00:00"
+      "status_since": "2026-12-09T05:58:59.863993+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5972 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6048 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/price-check",
@@ -652,12 +652,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187130+00:00"
+      "status_since": "2026-12-09T05:58:59.863998+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6816 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6896 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.002",
       "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
@@ -665,12 +665,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187135+00:00"
+      "status_since": "2026-12-09T05:58:59.864003+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6368 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 8668 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck",
@@ -678,12 +678,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187140+00:00"
+      "status_since": "2026-12-09T05:58:59.864008+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4152 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4136 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck/pack",
@@ -691,12 +691,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187162+00:00"
+      "status_since": "2026-12-09T05:58:59.864014+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6084 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8384 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
@@ -704,12 +704,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-12-06T06:11:16.021818+00:00"
+      "status_since": "2026-12-09T05:58:59.864046+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4684 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4760 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
@@ -717,12 +717,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187168+00:00"
+      "status_since": "2026-12-09T05:58:59.864052+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5508 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
@@ -730,12 +730,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187173+00:00"
+      "status_since": "2026-12-09T05:58:59.864058+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5148 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
@@ -743,12 +743,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187178+00:00"
+      "status_since": "2026-12-09T05:58:59.864063+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4560 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4640 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/score-book",
@@ -756,12 +756,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187183+00:00"
+      "status_since": "2026-12-09T05:58:59.864069+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6216 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6296 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.01",
       "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
@@ -769,12 +769,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187188+00:00"
+      "status_since": "2026-12-09T05:58:59.864079+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4348 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4332 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.1",
       "resource": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
@@ -782,12 +782,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187193+00:00"
+      "status_since": "2026-12-09T05:58:59.864085+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5960 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6040 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
@@ -795,12 +795,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187198+00:00"
+      "status_since": "2026-12-09T05:58:59.864090+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6092 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6172 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
@@ -808,25 +808,25 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187204+00:00"
+      "status_since": "2026-12-09T05:58:59.864095+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6424 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6500 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
-      "price": "$0.002",
+      "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
       "route": "/v1/tx-decoder",
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187209+00:00"
+      "status_since": "2026-12-09T05:58:59.864100+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4960 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5036 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
@@ -834,12 +834,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187214+00:00"
+      "status_since": "2026-12-09T05:58:59.864105+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6620 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6700 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/video-details",
@@ -847,12 +847,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187219+00:00"
+      "status_since": "2026-12-09T05:58:59.864112+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6108 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6184 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
@@ -860,25 +860,25 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187224+00:00"
+      "status_since": "2026-12-09T05:58:59.864117+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 5428 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5484 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
-      "price": "$0.001",
+      "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
       "route": "/v1/wallet-ping",
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187229+00:00"
+      "status_since": "2026-12-09T05:58:59.864122+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6604 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6684 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.005",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
@@ -886,12 +886,12 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187250+00:00"
+      "status_since": "2026-12-09T05:58:59.864128+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5804 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5880 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.02",
       "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
@@ -899,12 +899,25 @@
       "runs_considered": 1,
       "stall": "stall-row",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.187255+00:00"
+      "status_since": "2026-12-09T05:58:59.864134+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10728 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (300000 units to payTo) (PAYMENT-REQUIRED header 6100 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
+      "ok_share": 1.0,
+      "price": "$0.3",
+      "resource": "https://stall-row-production.up.railway.app/v1/watch-subscription",
+      "route": "/v1/watch-subscription",
+      "runs_considered": 1,
+      "stall": "stall-row",
+      "status": "ok",
+      "status_since": "2026-12-09T05:58:59.864140+00:00"
+    },
+    {
+      "checker_class": "OK",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10752 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
@@ -912,12 +925,12 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186907+00:00"
+      "status_since": "2026-12-09T05:58:59.863733+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10072 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10096 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
@@ -925,12 +938,12 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-12-06T05:52:11.208763+00:00"
+      "status_since": "2026-12-09T05:58:59.863740+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9784 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9804 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.app/v1/audit",
@@ -938,12 +951,12 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186915+00:00"
+      "status_since": "2026-12-09T05:58:59.863747+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9428 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9444 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.10",
       "resource": "https://lock-smith-production.up.railway.app/v1/contract-check",
@@ -951,12 +964,12 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-11-24T04:11:04.186920+00:00"
+      "status_since": "2026-12-09T05:58:59.863753+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8184 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8204 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.03",
       "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
@@ -964,12 +977,12 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-12-06T05:52:11.208790+00:00"
+      "status_since": "2026-12-09T05:58:59.863759+00:00"
     },
     {
       "checker_class": "OK",
-      "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9612 chars)",
-      "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+      "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9604 chars)",
+      "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
       "ok_share": 1.0,
       "price": "$0.05",
       "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
@@ -977,7 +990,7 @@
       "runs_considered": 1,
       "stall": "lock-smith",
       "status": "ok",
-      "status_since": "2026-12-06T05:52:11.208798+00:00"
+      "status_since": "2026-12-09T05:58:59.863765+00:00"
     }
   ],
   "stalls": [
@@ -988,8 +1001,8 @@
       "routes": [
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11960 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11952 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
@@ -997,12 +1010,12 @@
           "runs_considered": 1,
           "stall": "token-verdict",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187261+00:00"
+          "status_since": "2026-12-09T05:58:59.864146+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15540 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 10712 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
@@ -1010,12 +1023,12 @@
           "runs_considered": 1,
           "stall": "token-verdict",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187266+00:00"
+          "status_since": "2026-12-09T05:58:59.864152+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14448 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 14416 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
@@ -1023,12 +1036,12 @@
           "runs_considered": 1,
           "stall": "token-verdict",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187271+00:00"
+          "status_since": "2026-12-09T05:58:59.864157+00:00"
         },
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (20000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 11108 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.02",
           "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
@@ -1036,12 +1049,12 @@
           "runs_considered": 1,
           "stall": "token-verdict",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187277+00:00"
+          "status_since": "2026-12-09T05:58:59.864163+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15048 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) + Solana accept OK (PAYMENT-REQUIRED header 15000 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
@@ -1049,7 +1062,7 @@
           "runs_considered": 1,
           "stall": "token-verdict",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021918+00:00"
+          "status_since": "2026-12-09T05:58:59.864168+00:00"
         }
       ],
       "routes_ok": 5,
@@ -1066,8 +1079,8 @@
       "routes": [
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14860 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 14864 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://route-verdict-production.up.railway.app/v1/check",
@@ -1075,7 +1088,7 @@
           "runs_considered": 1,
           "stall": "route-verdict",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186927+00:00"
+          "status_since": "2026-12-09T05:58:59.863770+00:00"
         }
       ],
       "routes_ok": 1,
@@ -1092,8 +1105,8 @@
       "routes": [
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13268 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 13256 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://list-smith-production.up.railway.app/v1/fix",
@@ -1101,12 +1114,12 @@
           "runs_considered": 1,
           "stall": "list-smith",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186862+00:00"
+          "status_since": "2026-12-09T05:58:59.863693+00:00"
         },
         {
           "checker_class": "OK",
           "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10700 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://list-smith-production.up.railway.app/v1/grade",
@@ -1114,7 +1127,7 @@
           "runs_considered": 1,
           "stall": "list-smith",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186896+00:00"
+          "status_since": "2026-12-09T05:58:59.863723+00:00"
         }
       ],
       "routes_ok": 2,
@@ -1131,8 +1144,8 @@
       "routes": [
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5260 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
@@ -1140,12 +1153,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186933+00:00"
+          "status_since": "2026-12-09T05:58:59.863776+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4956 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4940 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
@@ -1153,12 +1166,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021597+00:00"
+          "status_since": "2026-12-09T05:58:59.863782+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6780 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6860 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
@@ -1166,12 +1179,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186938+00:00"
+          "status_since": "2026-12-09T05:58:59.863787+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5332 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5412 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
@@ -1179,12 +1192,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186944+00:00"
+          "status_since": "2026-12-09T05:58:59.863792+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7068 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7148 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
@@ -1192,12 +1205,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186950+00:00"
+          "status_since": "2026-12-09T05:58:59.863798+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6180 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.5",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
@@ -1205,12 +1218,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021627+00:00"
+          "status_since": "2026-12-09T05:58:59.863804+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7548 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7628 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
@@ -1218,12 +1231,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186956+00:00"
+          "status_since": "2026-12-09T05:58:59.863813+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6632 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6708 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.05",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
@@ -1231,12 +1244,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021638+00:00"
+          "status_since": "2026-12-09T05:58:59.863818+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4688 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4768 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
@@ -1244,12 +1257,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186961+00:00"
+          "status_since": "2026-12-09T05:58:59.863825+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5936 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6016 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
@@ -1257,12 +1270,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186967+00:00"
+          "status_since": "2026-12-09T05:58:59.863831+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 4000 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3984 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
@@ -1270,12 +1283,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186972+00:00"
+          "status_since": "2026-12-09T05:58:59.863836+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4016 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$9",
           "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
@@ -1283,12 +1296,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186978+00:00"
+          "status_since": "2026-12-09T05:58:59.863842+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6036 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6112 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
@@ -1296,12 +1309,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186983+00:00"
+          "status_since": "2026-12-09T05:58:59.863847+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5556 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5632 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
@@ -1309,12 +1322,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186989+00:00"
+          "status_since": "2026-12-09T05:58:59.863853+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9340 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9420 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
@@ -1322,12 +1335,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186995+00:00"
+          "status_since": "2026-12-09T05:58:59.863859+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6084 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6068 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
@@ -1335,12 +1348,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187000+00:00"
+          "status_since": "2026-12-09T05:58:59.863864+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3912 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3896 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$5",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass",
@@ -1348,12 +1361,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187005+00:00"
+          "status_since": "2026-12-09T05:58:59.863869+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4048 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$20",
           "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
@@ -1361,25 +1374,25 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187010+00:00"
+          "status_since": "2026-12-09T05:58:59.863874+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5420 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
-          "price": "$0.001",
+          "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
           "route": "/v1/gas-oracle",
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187016+00:00"
+          "status_since": "2026-12-09T05:58:59.863880+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5280 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5360 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
@@ -1387,12 +1400,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187034+00:00"
+          "status_since": "2026-12-09T05:58:59.863885+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/guard",
@@ -1400,12 +1413,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187039+00:00"
+          "status_since": "2026-12-09T05:58:59.863890+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6668 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6744 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
@@ -1413,12 +1426,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187054+00:00"
+          "status_since": "2026-12-09T05:58:59.863896+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7580 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/index/history",
@@ -1426,12 +1439,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187059+00:00"
+          "status_since": "2026-12-09T05:58:59.863901+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5824 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
@@ -1439,12 +1452,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187065+00:00"
+          "status_since": "2026-12-09T05:58:59.863921+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9940 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10020 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
@@ -1452,12 +1465,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187070+00:00"
+          "status_since": "2026-12-09T05:58:59.863926+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9616 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9692 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
@@ -1465,12 +1478,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187076+00:00"
+          "status_since": "2026-12-09T05:58:59.863937+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6060 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6140 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
@@ -1478,12 +1491,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187081+00:00"
+          "status_since": "2026-12-09T05:58:59.863944+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6336 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
@@ -1491,12 +1504,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187087+00:00"
+          "status_since": "2026-12-09T05:58:59.863949+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7108 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.25",
           "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
@@ -1504,12 +1517,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021753+00:00"
+          "status_since": "2026-12-09T05:58:59.863954+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5664 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5744 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
@@ -1517,12 +1530,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187092+00:00"
+          "status_since": "2026-12-09T05:58:59.863961+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4680 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4756 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
@@ -1530,12 +1543,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187097+00:00"
+          "status_since": "2026-12-09T05:58:59.863967+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5508 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
@@ -1543,12 +1556,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187103+00:00"
+          "status_since": "2026-12-09T05:58:59.863972+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6188 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6264 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
@@ -1556,12 +1569,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187108+00:00"
+          "status_since": "2026-12-09T05:58:59.863977+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5164 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5244 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/physical",
@@ -1569,12 +1582,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187114+00:00"
+          "status_since": "2026-12-09T05:58:59.863982+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6988 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 7064 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
@@ -1582,12 +1595,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187119+00:00"
+          "status_since": "2026-12-09T05:58:59.863988+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5672 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
@@ -1595,12 +1608,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187124+00:00"
+          "status_since": "2026-12-09T05:58:59.863993+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5972 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6048 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/price-check",
@@ -1608,12 +1621,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187130+00:00"
+          "status_since": "2026-12-09T05:58:59.863998+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6816 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6896 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.002",
           "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
@@ -1621,12 +1634,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187135+00:00"
+          "status_since": "2026-12-09T05:58:59.864003+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6368 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 8668 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck",
@@ -1634,12 +1647,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187140+00:00"
+          "status_since": "2026-12-09T05:58:59.864008+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4152 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4136 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck/pack",
@@ -1647,12 +1660,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187162+00:00"
+          "status_since": "2026-12-09T05:58:59.864014+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6084 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8384 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
@@ -1660,12 +1673,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-12-06T06:11:16.021818+00:00"
+          "status_since": "2026-12-09T05:58:59.864046+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4684 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4760 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
@@ -1673,12 +1686,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187168+00:00"
+          "status_since": "2026-12-09T05:58:59.864052+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5508 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
@@ -1686,12 +1699,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187173+00:00"
+          "status_since": "2026-12-09T05:58:59.864058+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5148 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
@@ -1699,12 +1712,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187178+00:00"
+          "status_since": "2026-12-09T05:58:59.864063+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4560 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4640 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/score-book",
@@ -1712,12 +1725,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187183+00:00"
+          "status_since": "2026-12-09T05:58:59.864069+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6216 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6296 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.01",
           "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
@@ -1725,12 +1738,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187188+00:00"
+          "status_since": "2026-12-09T05:58:59.864079+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4348 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4332 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.1",
           "resource": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
@@ -1738,12 +1751,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187193+00:00"
+          "status_since": "2026-12-09T05:58:59.864085+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5960 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6040 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
@@ -1751,12 +1764,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187198+00:00"
+          "status_since": "2026-12-09T05:58:59.864090+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6092 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6172 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
@@ -1764,25 +1777,25 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187204+00:00"
+          "status_since": "2026-12-09T05:58:59.864095+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6424 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6500 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
-          "price": "$0.002",
+          "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
           "route": "/v1/tx-decoder",
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187209+00:00"
+          "status_since": "2026-12-09T05:58:59.864100+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4960 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5036 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
@@ -1790,12 +1803,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187214+00:00"
+          "status_since": "2026-12-09T05:58:59.864105+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6620 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6700 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/video-details",
@@ -1803,12 +1816,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187219+00:00"
+          "status_since": "2026-12-09T05:58:59.864112+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6108 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6184 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
@@ -1816,25 +1829,25 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187224+00:00"
+          "status_since": "2026-12-09T05:58:59.864117+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 5428 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5484 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
-          "price": "$0.001",
+          "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
           "route": "/v1/wallet-ping",
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187229+00:00"
+          "status_since": "2026-12-09T05:58:59.864122+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6604 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6684 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.005",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
@@ -1842,12 +1855,12 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187250+00:00"
+          "status_since": "2026-12-09T05:58:59.864128+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5804 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5880 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.02",
           "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
@@ -1855,11 +1868,24 @@
           "runs_considered": 1,
           "stall": "stall-row",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.187255+00:00"
+          "status_since": "2026-12-09T05:58:59.864134+00:00"
+        },
+        {
+          "checker_class": "OK",
+          "detail": "402, Base accept OK (300000 units to payTo) (PAYMENT-REQUIRED header 6100 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
+          "ok_share": 1.0,
+          "price": "$0.3",
+          "resource": "https://stall-row-production.up.railway.app/v1/watch-subscription",
+          "route": "/v1/watch-subscription",
+          "runs_considered": 1,
+          "stall": "stall-row",
+          "status": "ok",
+          "status_since": "2026-12-09T05:58:59.864140+00:00"
         }
       ],
-      "routes_ok": 56,
-      "routes_total": 56,
+      "routes_ok": 57,
+      "routes_total": 57,
       "service_detail": "health/openapi/discovery OK",
       "service_ok": true,
       "service_status": "ok",
@@ -1872,8 +1898,8 @@
       "routes": [
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10728 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10752 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
@@ -1881,12 +1907,12 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186907+00:00"
+          "status_since": "2026-12-09T05:58:59.863733+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10072 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10096 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
@@ -1894,12 +1920,12 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-12-06T05:52:11.208763+00:00"
+          "status_since": "2026-12-09T05:58:59.863740+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9784 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9804 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.app/v1/audit",
@@ -1907,12 +1933,12 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186915+00:00"
+          "status_since": "2026-12-09T05:58:59.863747+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9428 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9444 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.10",
           "resource": "https://lock-smith-production.up.railway.app/v1/contract-check",
@@ -1920,12 +1946,12 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-11-24T04:11:04.186920+00:00"
+          "status_since": "2026-12-09T05:58:59.863753+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8184 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8204 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.03",
           "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
@@ -1933,12 +1959,12 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-12-06T05:52:11.208790+00:00"
+          "status_since": "2026-12-09T05:58:59.863759+00:00"
         },
         {
           "checker_class": "OK",
-          "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9612 chars)",
-          "last_checked_at": "2026-12-06T17:56:21.069888+00:00",
+          "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 9604 chars)",
+          "last_checked_at": "2026-12-10T15:56:16.726421+00:00",
           "ok_share": 1.0,
           "price": "$0.05",
           "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
@@ -1946,7 +1972,7 @@
           "runs_considered": 1,
           "stall": "lock-smith",
           "status": "ok",
-          "status_since": "2026-12-06T05:52:11.208798+00:00"
+          "status_since": "2026-12-09T05:58:59.863765+00:00"
         }
       ],
       "routes_ok": 6,
@@ -1959,14 +1985,14 @@
   ],
   "title": "Verdict Row \u2014 Fleet Status",
   "totals": {
-    "routes_ok": 70,
-    "routes_total": 70,
+    "routes_ok": 71,
+    "routes_total": 71,
     "services_ok": 5,
     "services_total": 5
   },
   "window": {
     "basis": "The standing checker (check.py) retains only its latest run \u2014 state.json is overwritten on every run and no multi-run checker history exists \u2014 so ok_share is computed over the 1 run actually recorded: 1.0 when the route was ok on that run, 0.0 when it was failing. It is a last-check share, not a long-window uptime SLO.",
-    "checker_last_run": "2026-12-06T17:56:21.069888+00:00",
+    "checker_last_run": "2026-12-10T15:56:16.726421+00:00",
     "runs_considered": 1
   }
 }
