@@ -1,286 +1,291 @@
 {
   "base_url": "https://stall-row-production.up.railway.app",
   "checker_state": {
-    "last_run": "2026-12-06T06:59:51.866486+00:00",
+    "last_run": "2026-12-10T18:10:09.081519+00:00",
     "routes": {
       "/v1/agent-card-verify": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 3944 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5340 chars)",
         "status": "ok"
       },
       "/v1/alert-pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4956 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4940 chars)",
         "status": "ok"
       },
       "/v1/allowance-audit": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5464 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6860 chars)",
         "status": "ok"
       },
       "/v1/card-smith": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4020 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5412 chars)",
         "status": "ok"
       },
       "/v1/counterparty-report": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5760 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 7148 chars)",
         "status": "ok"
       },
       "/v1/counterparty-report/batch": {
         "class": "OK",
-        "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 4872 chars)",
+        "detail": "402, Base accept OK (500000 units to payTo) (PAYMENT-REQUIRED header 6260 chars)",
         "status": "ok"
       },
       "/v1/counterparty-report/deep": {
         "class": "OK",
-        "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 6240 chars)",
+        "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7628 chars)",
         "status": "ok"
       },
       "/v1/counterparty-report/refresh": {
         "class": "OK",
-        "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 5320 chars)",
+        "detail": "402, Base accept OK (50000 units to payTo) (PAYMENT-REQUIRED header 6708 chars)",
         "status": "ok"
       },
       "/v1/counterparty-watch": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 3376 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4768 chars)",
         "status": "ok"
       },
       "/v1/due-diligence-pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4628 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6016 chars)",
         "status": "ok"
       },
       "/v1/entitlement-pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 4000 chars)",
+        "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3984 chars)",
         "status": "ok"
       },
       "/v1/entitlement-pass": {
         "class": "OK",
-        "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
+        "detail": "402, Base accept OK (9000000 units to payTo) (PAYMENT-REQUIRED header 4016 chars)",
         "status": "ok"
       },
       "/v1/feed-digest": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4720 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6112 chars)",
         "status": "ok"
       },
       "/v1/flagged-paytos": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4240 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5632 chars)",
         "status": "ok"
       },
       "/v1/fleet-check": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8028 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 9420 chars)",
         "status": "ok"
       },
       "/v1/fleet-check/pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6084 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6068 chars)",
         "status": "ok"
       },
       "/v1/fleet-pass": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3912 chars)",
+        "detail": "402, Base accept OK (5000000 units to payTo) (PAYMENT-REQUIRED header 3896 chars)",
         "status": "ok"
       },
       "/v1/fleet-pass-20": {
         "class": "OK",
-        "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4048 chars)",
+        "detail": "402, Base accept OK (20000000 units to payTo) (PAYMENT-REQUIRED header 4032 chars)",
         "status": "ok"
       },
       "/v1/gas-oracle": {
         "class": "OK",
-        "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 4024 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5420 chars)",
         "status": "ok"
       },
       "/v1/grade-my-stall": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 3964 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5360 chars)",
         "status": "ok"
       },
       "/v1/guard": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 3912 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
         "status": "ok"
       },
       "/v1/index/changes": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5356 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6744 chars)",
         "status": "ok"
       },
       "/v1/index/history": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6188 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 7580 chars)",
         "status": "ok"
       },
       "/v1/job-scout": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4436 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5824 chars)",
         "status": "ok"
       },
       "/v1/ledger-dataset": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8628 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 10020 chars)",
         "status": "ok"
       },
       "/v1/ledger-dataset/full": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 8304 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 9692 chars)",
         "status": "ok"
       },
       "/v1/liquidity-check": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4748 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6140 chars)",
         "status": "ok"
       },
       "/v1/orchestrate": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4948 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 6336 chars)",
         "status": "ok"
       },
       "/v1/orchestrate/deep": {
         "class": "OK",
-        "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 5800 chars)",
+        "detail": "402, Base accept OK (250000 units to payTo) (PAYMENT-REQUIRED header 7500 chars)",
         "status": "ok"
       },
       "/v1/page-metadata": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4348 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5744 chars)",
         "status": "ok"
       },
       "/v1/page-to-markdown": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 3364 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4756 chars)",
         "status": "ok"
       },
       "/v1/page-to-markdown/batch": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4196 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
         "status": "ok"
       },
       "/v1/payto-pin/verify": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4872 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6264 chars)",
         "status": "ok"
       },
       "/v1/physical": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 3852 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5244 chars)",
         "status": "ok"
       },
       "/v1/pre-trade-guard": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5672 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 7064 chars)",
         "status": "ok"
       },
       "/v1/pre-trade-pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4360 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 5748 chars)",
         "status": "ok"
       },
       "/v1/price-check": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4660 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6048 chars)",
         "status": "ok"
       },
       "/v1/receipt-verify": {
         "class": "OK",
-        "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 5500 chars)",
+        "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 6896 chars)",
         "status": "ok"
       },
       "/v1/recheck": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5052 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 8668 chars)",
         "status": "ok"
       },
       "/v1/recheck/pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4152 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4136 chars)",
         "status": "ok"
       },
       "/v1/recheck/plus": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4772 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 8384 chars)",
         "status": "ok"
       },
       "/v1/repo-readme": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 3368 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4760 chars)",
         "status": "ok"
       },
       "/v1/repo-vitals": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4192 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5588 chars)",
         "status": "ok"
       },
       "/v1/sanctions-check": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 3836 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 5228 chars)",
         "status": "ok"
       },
       "/v1/score-book": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 3248 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4640 chars)",
         "status": "ok"
       },
       "/v1/sign-read": {
         "class": "OK",
-        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 4904 chars)",
+        "detail": "402, Base accept OK (10000 units to payTo) (PAYMENT-REQUIRED header 6296 chars)",
         "status": "ok"
       },
       "/v1/toolkit/pack": {
         "class": "OK",
-        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4348 chars)",
+        "detail": "402, Base accept OK (100000 units to payTo) (PAYMENT-REQUIRED header 4332 chars)",
         "status": "ok"
       },
       "/v1/tube-search": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4644 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6040 chars)",
         "status": "ok"
       },
       "/v1/tube-search/batch": {
         "class": "OK",
-        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 4780 chars)",
+        "detail": "402, Base accept OK (30000 units to payTo) (PAYMENT-REQUIRED header 6172 chars)",
         "status": "ok"
       },
       "/v1/tx-decoder": {
         "class": "OK",
-        "detail": "402, Base accept OK (2000 units to payTo) (PAYMENT-REQUIRED header 5104 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6500 chars)",
         "status": "ok"
       },
       "/v1/url-unshorten": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 3644 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5036 chars)",
         "status": "ok"
       },
       "/v1/video-details": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5304 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6700 chars)",
         "status": "ok"
       },
       "/v1/video-transcript": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 4792 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6184 chars)",
         "status": "ok"
       },
       "/v1/wallet-ping": {
         "class": "OK",
-        "detail": "402, Base accept OK (1000 units to payTo) (PAYMENT-REQUIRED header 4108 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5484 chars)",
         "status": "ok"
       },
       "/v1/wallet-snapshot": {
         "class": "OK",
-        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 5288 chars)",
+        "detail": "402, Base accept OK (5000 units to payTo) (PAYMENT-REQUIRED header 6684 chars)",
         "status": "ok"
       },
       "/v1/wallet-verdict": {
         "class": "OK",
-        "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 4488 chars)",
+        "detail": "402, Base accept OK (20000 units to payTo) (PAYMENT-REQUIRED header 5880 chars)",
+        "status": "ok"
+      },
+      "/v1/watch-subscription": {
+        "class": "OK",
+        "detail": "402, Base accept OK (300000 units to payTo) (PAYMENT-REQUIRED header 6100 chars)",
         "status": "ok"
       }
     },
@@ -290,12 +295,12 @@
       "status": "ok"
     },
     "source": "fleet-checker state.json (check.py), quoted read-only",
-    "summary": "70/70 routes OK, 5/5 services OK, 1 HEADER-WARN"
+    "summary": "71/71 routes OK, 5/5 services OK"
   },
-  "generated_at": "2026-12-06T07:51:11Z",
+  "generated_at": "2026-12-10T18:19:40Z",
   "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
   "generator_run": {
-    "run_at": "2026-12-06T07:51:11Z",
+    "run_at": "2026-12-10T18:19:40Z",
     "source": "fresh unpaid probes by gradeability_report.py build — the generator's own run, NOT the standing checker's"
   },
   "overall_pass": true,
@@ -314,7 +319,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-snapshot",
       "route": "/v1/wallet-snapshot",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -335,7 +340,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
+      "resource": "https://stall-row.verdictrow.com/v1/allowance-audit",
       "route": "/v1/allowance-audit",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -349,14 +354,14 @@
       "challenge_source": "header",
       "detail": "402, challenge decodes, Base accept matches listed price/payTo/asset",
       "http_status": 402,
-      "listed_amount_units": "2000",
-      "live_402_amount_units": "2000",
+      "listed_amount_units": "5000",
+      "live_402_amount_units": "5000",
       "network_match": true,
       "pass": true,
       "payto_match": true,
-      "price": "$0.002",
+      "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
+      "resource": "https://stall-row.verdictrow.com/v1/tx-decoder",
       "route": "/v1/tx-decoder",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -370,14 +375,14 @@
       "challenge_source": "header",
       "detail": "402, challenge decodes, Base accept matches listed price/payTo/asset",
       "http_status": 402,
-      "listed_amount_units": "1000",
-      "live_402_amount_units": "1000",
+      "listed_amount_units": "5000",
+      "live_402_amount_units": "5000",
       "network_match": true,
       "pass": true,
       "payto_match": true,
-      "price": "$0.001",
+      "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
+      "resource": "https://stall-row.verdictrow.com/v1/gas-oracle",
       "route": "/v1/gas-oracle",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -398,7 +403,7 @@
       "payto_match": true,
       "price": "$0.02",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
       "route": "/v1/wallet-verdict",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -419,7 +424,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
+      "resource": "https://stall-row.verdictrow.com/v1/pre-trade-guard",
       "route": "/v1/pre-trade-guard",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -440,7 +445,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report",
       "route": "/v1/counterparty-report",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -461,7 +466,7 @@
       "payto_match": true,
       "price": "$0.25",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/deep",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/deep",
       "route": "/v1/counterparty-report/deep",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -482,7 +487,7 @@
       "payto_match": true,
       "price": "$0.05",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/refresh",
       "route": "/v1/counterparty-report/refresh",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -503,7 +508,7 @@
       "payto_match": true,
       "price": "$0.5",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/batch",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/batch",
       "route": "/v1/counterparty-report/batch",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -524,7 +529,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-watch",
       "route": "/v1/counterparty-watch",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -545,7 +550,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
+      "resource": "https://stall-row.verdictrow.com/v1/sanctions-check",
       "route": "/v1/sanctions-check",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -559,14 +564,14 @@
       "challenge_source": "header",
       "detail": "402, challenge decodes, Base accept matches listed price/payTo/asset",
       "http_status": 402,
-      "listed_amount_units": "1000",
-      "live_402_amount_units": "1000",
+      "listed_amount_units": "5000",
+      "live_402_amount_units": "5000",
       "network_match": true,
       "pass": true,
       "payto_match": true,
-      "price": "$0.001",
+      "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-ping",
       "route": "/v1/wallet-ping",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -587,7 +592,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
+      "resource": "https://stall-row.verdictrow.com/v1/liquidity-check",
       "route": "/v1/liquidity-check",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -608,7 +613,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-pack",
+      "resource": "https://stall-row.verdictrow.com/v1/pre-trade-pack",
       "route": "/v1/pre-trade-pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -629,7 +634,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/due-diligence-pack",
+      "resource": "https://stall-row.verdictrow.com/v1/due-diligence-pack",
       "route": "/v1/due-diligence-pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -650,7 +655,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
+      "resource": "https://stall-row.verdictrow.com/v1/grade-my-stall",
       "route": "/v1/grade-my-stall",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -671,7 +676,7 @@
       "payto_match": true,
       "price": "$0.002",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
+      "resource": "https://stall-row.verdictrow.com/v1/receipt-verify",
       "route": "/v1/receipt-verify",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -692,7 +697,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
+      "resource": "https://stall-row.verdictrow.com/v1/flagged-paytos",
       "route": "/v1/flagged-paytos",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -713,7 +718,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
+      "resource": "https://stall-row.verdictrow.com/v1/agent-card-verify",
       "route": "/v1/agent-card-verify",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -734,7 +739,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
+      "resource": "https://stall-row.verdictrow.com/v1/tube-search",
       "route": "/v1/tube-search",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -755,7 +760,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown",
       "route": "/v1/page-to-markdown",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -776,7 +781,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/video-details",
+      "resource": "https://stall-row.verdictrow.com/v1/video-details",
       "route": "/v1/video-details",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -797,7 +802,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
+      "resource": "https://stall-row.verdictrow.com/v1/video-transcript",
       "route": "/v1/video-transcript",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -818,7 +823,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
+      "resource": "https://stall-row.verdictrow.com/v1/page-metadata",
       "route": "/v1/page-metadata",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -839,7 +844,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
+      "resource": "https://stall-row.verdictrow.com/v1/feed-digest",
       "route": "/v1/feed-digest",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -860,7 +865,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
+      "resource": "https://stall-row.verdictrow.com/v1/url-unshorten",
       "route": "/v1/url-unshorten",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -881,7 +886,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
+      "resource": "https://stall-row.verdictrow.com/v1/tube-search/batch",
       "route": "/v1/tube-search/batch",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -902,7 +907,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown/batch",
       "route": "/v1/page-to-markdown/batch",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -923,7 +928,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
+      "resource": "https://stall-row.verdictrow.com/v1/repo-vitals",
       "route": "/v1/repo-vitals",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -944,7 +949,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
+      "resource": "https://stall-row.verdictrow.com/v1/repo-readme",
       "route": "/v1/repo-readme",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -965,7 +970,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/price-check",
+      "resource": "https://stall-row.verdictrow.com/v1/price-check",
       "route": "/v1/price-check",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -986,7 +991,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
+      "resource": "https://stall-row.verdictrow.com/v1/card-smith",
       "route": "/v1/card-smith",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1007,7 +1012,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
+      "resource": "https://stall-row.verdictrow.com/v1/job-scout",
       "route": "/v1/job-scout",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1028,7 +1033,7 @@
       "payto_match": true,
       "price": "$0.005",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/recheck",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck",
       "route": "/v1/recheck",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1049,7 +1054,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck/plus",
       "route": "/v1/recheck/plus",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1070,8 +1075,29 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/alert-pack",
+      "resource": "https://stall-row.verdictrow.com/v1/alert-pack",
       "route": "/v1/alert-pack",
+      "sdk_parse": {
+        "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
+        "failures": [],
+        "parses": true
+      }
+    },
+    {
+      "asset_match": true,
+      "challenge_decodable": true,
+      "challenge_source": "header",
+      "detail": "402, challenge decodes, Base accept matches listed price/payTo/asset",
+      "http_status": 402,
+      "listed_amount_units": "300000",
+      "live_402_amount_units": "300000",
+      "network_match": true,
+      "pass": true,
+      "payto_match": true,
+      "price": "$0.3",
+      "price_match": true,
+      "resource": "https://stall-row.verdictrow.com/v1/watch-subscription",
+      "route": "/v1/watch-subscription",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
         "failures": [],
@@ -1091,7 +1117,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
+      "resource": "https://stall-row.verdictrow.com/v1/index/changes",
       "route": "/v1/index/changes",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1112,7 +1138,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/index/history",
+      "resource": "https://stall-row.verdictrow.com/v1/index/history",
       "route": "/v1/index/history",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1133,7 +1159,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/orchestrate",
+      "resource": "https://stall-row.verdictrow.com/v1/orchestrate",
       "route": "/v1/orchestrate",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1154,7 +1180,7 @@
       "payto_match": true,
       "price": "$0.25",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/orchestrate/deep",
+      "resource": "https://stall-row.verdictrow.com/v1/orchestrate/deep",
       "route": "/v1/orchestrate/deep",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1175,7 +1201,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/recheck/pack",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck/pack",
       "route": "/v1/recheck/pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1196,7 +1222,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-check",
       "route": "/v1/fleet-check",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1217,7 +1243,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/fleet-check/pack",
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-check/pack",
       "route": "/v1/fleet-check/pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1238,7 +1264,7 @@
       "payto_match": true,
       "price": "$5",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass",
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-pass",
       "route": "/v1/fleet-pass",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1259,7 +1285,7 @@
       "payto_match": true,
       "price": "$20",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/fleet-pass-20",
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-pass-20",
       "route": "/v1/fleet-pass-20",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1280,7 +1306,7 @@
       "payto_match": true,
       "price": "$9",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pass",
+      "resource": "https://stall-row.verdictrow.com/v1/entitlement-pass",
       "route": "/v1/entitlement-pass",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1301,7 +1327,7 @@
       "payto_match": true,
       "price": "$5",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/entitlement-pack",
+      "resource": "https://stall-row.verdictrow.com/v1/entitlement-pack",
       "route": "/v1/entitlement-pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1322,7 +1348,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
+      "resource": "https://stall-row.verdictrow.com/v1/sign-read",
       "route": "/v1/sign-read",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1343,7 +1369,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/score-book",
+      "resource": "https://stall-row.verdictrow.com/v1/score-book",
       "route": "/v1/score-book",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1364,7 +1390,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/guard",
+      "resource": "https://stall-row.verdictrow.com/v1/guard",
       "route": "/v1/guard",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1385,7 +1411,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/physical",
+      "resource": "https://stall-row.verdictrow.com/v1/physical",
       "route": "/v1/physical",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1406,7 +1432,7 @@
       "payto_match": true,
       "price": "$0.01",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
+      "resource": "https://stall-row.verdictrow.com/v1/payto-pin/verify",
       "route": "/v1/payto-pin/verify",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1427,7 +1453,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/toolkit/pack",
+      "resource": "https://stall-row.verdictrow.com/v1/toolkit/pack",
       "route": "/v1/toolkit/pack",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1448,7 +1474,7 @@
       "payto_match": true,
       "price": "$0.03",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
+      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset",
       "route": "/v1/ledger-dataset",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1469,7 +1495,7 @@
       "payto_match": true,
       "price": "$0.1",
       "price_match": true,
-      "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset/full",
+      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full",
       "route": "/v1/ledger-dataset/full",
       "sdk_parse": {
         "basis": "installed x402 SDK challenge model (PaymentRequired/PaymentRequiredV1), run locally in the generator over the unpaid 402 challenge — the same parse Sign Reader performs server-side, replicated so no paid call is made",
@@ -1478,12 +1504,12 @@
       }
     }
   ],
-  "signature": "0x8b4f227aeb8bafea5e93234c607a18f053205b7895d3276de74a6cf68a3ef8eb6dfd4e374d16e97168a6ca8aad514ba7fefa1c685729ade062f54e88733608c91c",
+  "signature": "0xd5aa595aed8ac2b6c9b8abe4152d911aa726bb84ac68d5fb7f0dd8be6d909faf2a0781936de2230d5315a86c90d3b491bdba23a6c3f635c37c82418b7db870971c",
   "signer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "spec_checks": {
     "base_asset_usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "base_network": "eip155:8453",
-    "discovery_payto": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+    "discovery_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "discovery_payto_is_fleet_wallet": true,
     "discovery_served_and_parses": true,
     "method": "listed side from the stall's live /.well-known/x402; live side from fresh unpaid POST {} probes (HTTP 402, payment-required challenge decoded locally); SDK parse run locally with the installed x402 SDK models — no paid call is ever made"
@@ -1491,7 +1517,7 @@
   "stall": "stall-row",
   "summary": {
     "routes_failed": 0,
-    "routes_passed": 56,
-    "routes_tested": 56
+    "routes_passed": 57,
+    "routes_tested": 57
   }
 }

@@ -23,7 +23,7 @@ from app.discovery import ROUTES, route_extension, x402_manifest
 
 CDP_URL = "https://api.cdp.coinbase.com/platform/v2/x402"
 PAYAI_URL = "https://facilitator.payai.network"
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"  # ops payTo (2026-12-10)
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 
 

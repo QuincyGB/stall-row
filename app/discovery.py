@@ -26,7 +26,11 @@ USDC_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 # publish-and-verify: the proofs must stay published permanently — removing
 # them un-verifies the x402scan listing. DO NOT REMOVE.
 OWNERSHIP_PROOFS = [
-    "0x89b5fb8c99407c2e2537aa130e54c3dd17f21775b4699f54bded387a09412641126cad8aed0b6367ca8972055827221dc77b4ccfb9d82fcb96cecdc8812732be1b"
+    "0x89b5fb8c99407c2e2537aa130e54c3dd17f21775b4699f54bded387a09412641126cad8aed0b6367ca8972055827221dc77b4ccfb9d82fcb96cecdc8812732be1b",
+    # ops payTo, EIP-191 bare origin https://stall-row-production.up.railway.app (2026-12-10, appended)
+    "0x15bc1eb9f78436a709ee8c1b2fcf631bbe3fca465d23c1e7edc4b68f3f9175007b8aab387cace4c5df0f35afbef9d6d9d7117545801dc66838c84d548245c3c51b",
+    # ops payTo, EIP-191 bare origin https://stall-row.verdictrow.com (2026-12-10, appended)
+    "0x55577f4ae6db679e6c0c3d6bb0021525c1821243dea554d5e18c8cb180122d6c635f181379dd3a8091d27f3b7bd9d2993d225c37ed53b9343980767c2da4aa811b",
 ]
 
 _S = {"type": "string"}

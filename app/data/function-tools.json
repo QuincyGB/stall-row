@@ -3,7 +3,7 @@
   "version": 1,
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "function_tools.py (fleet-checker), from route_registry.json",
-  "registry_generated_at": "2026-12-06T07:07:48Z",
+  "registry_generated_at": "2026-12-10T18:17:44Z",
   "price_cap": {
     "usd": "0.05",
     "amount_units_base": "50000",
@@ -14,7 +14,7 @@
     "scheme": "exact",
     "network": "eip155:8453",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+    "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
   "tool_count": 50,
@@ -24,7 +24,7 @@
       "stall": "stall-row",
       "path": "/v1/wallet-snapshot",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-snapshot",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-snapshot",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -34,7 +34,7 @@
       "stall": "stall-row",
       "path": "/v1/allowance-audit",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/allowance-audit",
+      "resource": "https://stall-row.verdictrow.com/v1/allowance-audit",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -44,27 +44,27 @@
       "stall": "stall-row",
       "path": "/v1/tx-decoder",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/tx-decoder",
-      "price_display": "$0.002",
-      "price_usd": "0.002",
-      "amount_units_base": "2000"
+      "resource": "https://stall-row.verdictrow.com/v1/tx-decoder",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
     },
     {
       "name": "stall_row_gas_oracle",
       "stall": "stall-row",
       "path": "/v1/gas-oracle",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/gas-oracle",
-      "price_display": "$0.001",
-      "price_usd": "0.001",
-      "amount_units_base": "1000"
+      "resource": "https://stall-row.verdictrow.com/v1/gas-oracle",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
     },
     {
       "name": "stall_row_wallet_verdict",
       "stall": "stall-row",
       "path": "/v1/wallet-verdict",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
       "price_display": "$0.02",
       "price_usd": "0.02",
       "amount_units_base": "20000"
@@ -74,7 +74,7 @@
       "stall": "stall-row",
       "path": "/v1/pre-trade-guard",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/pre-trade-guard",
+      "resource": "https://stall-row.verdictrow.com/v1/pre-trade-guard",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -84,7 +84,7 @@
       "stall": "stall-row",
       "path": "/v1/counterparty-report/refresh",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-report/refresh",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/refresh",
       "price_display": "$0.05",
       "price_usd": "0.05",
       "amount_units_base": "50000"
@@ -94,7 +94,7 @@
       "stall": "stall-row",
       "path": "/v1/counterparty-watch",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/counterparty-watch",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-watch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -104,7 +104,7 @@
       "stall": "stall-row",
       "path": "/v1/sanctions-check",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/sanctions-check",
+      "resource": "https://stall-row.verdictrow.com/v1/sanctions-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -114,17 +114,17 @@
       "stall": "stall-row",
       "path": "/v1/wallet-ping",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/wallet-ping",
-      "price_display": "$0.001",
-      "price_usd": "0.001",
-      "amount_units_base": "1000"
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-ping",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
     },
     {
       "name": "stall_row_liquidity_check",
       "stall": "stall-row",
       "path": "/v1/liquidity-check",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/liquidity-check",
+      "resource": "https://stall-row.verdictrow.com/v1/liquidity-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -134,7 +134,7 @@
       "stall": "stall-row",
       "path": "/v1/grade-my-stall",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/grade-my-stall",
+      "resource": "https://stall-row.verdictrow.com/v1/grade-my-stall",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -144,7 +144,7 @@
       "stall": "stall-row",
       "path": "/v1/receipt-verify",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/receipt-verify",
+      "resource": "https://stall-row.verdictrow.com/v1/receipt-verify",
       "price_display": "$0.002",
       "price_usd": "0.002",
       "amount_units_base": "2000"
@@ -154,7 +154,7 @@
       "stall": "stall-row",
       "path": "/v1/flagged-paytos",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/flagged-paytos",
+      "resource": "https://stall-row.verdictrow.com/v1/flagged-paytos",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -164,7 +164,7 @@
       "stall": "stall-row",
       "path": "/v1/agent-card-verify",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/agent-card-verify",
+      "resource": "https://stall-row.verdictrow.com/v1/agent-card-verify",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -174,7 +174,7 @@
       "stall": "stall-row",
       "path": "/v1/tube-search",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/tube-search",
+      "resource": "https://stall-row.verdictrow.com/v1/tube-search",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -184,7 +184,7 @@
       "stall": "stall-row",
       "path": "/v1/page-to-markdown",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown",
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -194,7 +194,7 @@
       "stall": "stall-row",
       "path": "/v1/video-details",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/video-details",
+      "resource": "https://stall-row.verdictrow.com/v1/video-details",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -204,7 +204,7 @@
       "stall": "stall-row",
       "path": "/v1/video-transcript",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/video-transcript",
+      "resource": "https://stall-row.verdictrow.com/v1/video-transcript",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -214,7 +214,7 @@
       "stall": "stall-row",
       "path": "/v1/page-metadata",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/page-metadata",
+      "resource": "https://stall-row.verdictrow.com/v1/page-metadata",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -224,7 +224,7 @@
       "stall": "stall-row",
       "path": "/v1/feed-digest",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/feed-digest",
+      "resource": "https://stall-row.verdictrow.com/v1/feed-digest",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -234,7 +234,7 @@
       "stall": "stall-row",
       "path": "/v1/url-unshorten",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/url-unshorten",
+      "resource": "https://stall-row.verdictrow.com/v1/url-unshorten",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -244,7 +244,7 @@
       "stall": "stall-row",
       "path": "/v1/tube-search/batch",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/tube-search/batch",
+      "resource": "https://stall-row.verdictrow.com/v1/tube-search/batch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -254,7 +254,7 @@
       "stall": "stall-row",
       "path": "/v1/page-to-markdown/batch",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/page-to-markdown/batch",
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown/batch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -264,7 +264,7 @@
       "stall": "stall-row",
       "path": "/v1/repo-vitals",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/repo-vitals",
+      "resource": "https://stall-row.verdictrow.com/v1/repo-vitals",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -274,7 +274,7 @@
       "stall": "stall-row",
       "path": "/v1/repo-readme",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/repo-readme",
+      "resource": "https://stall-row.verdictrow.com/v1/repo-readme",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -284,7 +284,7 @@
       "stall": "stall-row",
       "path": "/v1/price-check",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/price-check",
+      "resource": "https://stall-row.verdictrow.com/v1/price-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -294,7 +294,7 @@
       "stall": "stall-row",
       "path": "/v1/card-smith",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/card-smith",
+      "resource": "https://stall-row.verdictrow.com/v1/card-smith",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -304,7 +304,7 @@
       "stall": "stall-row",
       "path": "/v1/job-scout",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/job-scout",
+      "resource": "https://stall-row.verdictrow.com/v1/job-scout",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -314,7 +314,7 @@
       "stall": "stall-row",
       "path": "/v1/recheck",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/recheck",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck",
       "price_display": "$0.005",
       "price_usd": "0.005",
       "amount_units_base": "5000"
@@ -324,7 +324,7 @@
       "stall": "stall-row",
       "path": "/v1/recheck/plus",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/recheck/plus",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck/plus",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -334,7 +334,7 @@
       "stall": "stall-row",
       "path": "/v1/index/changes",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/index/changes",
+      "resource": "https://stall-row.verdictrow.com/v1/index/changes",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -344,7 +344,7 @@
       "stall": "stall-row",
       "path": "/v1/index/history",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/index/history",
+      "resource": "https://stall-row.verdictrow.com/v1/index/history",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -354,7 +354,7 @@
       "stall": "stall-row",
       "path": "/v1/fleet-check",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/fleet-check",
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -364,7 +364,7 @@
       "stall": "stall-row",
       "path": "/v1/sign-read",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/sign-read",
+      "resource": "https://stall-row.verdictrow.com/v1/sign-read",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -374,7 +374,7 @@
       "stall": "stall-row",
       "path": "/v1/score-book",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/score-book",
+      "resource": "https://stall-row.verdictrow.com/v1/score-book",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -384,7 +384,7 @@
       "stall": "stall-row",
       "path": "/v1/guard",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/guard",
+      "resource": "https://stall-row.verdictrow.com/v1/guard",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -394,7 +394,7 @@
       "stall": "stall-row",
       "path": "/v1/physical",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/physical",
+      "resource": "https://stall-row.verdictrow.com/v1/physical",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -404,7 +404,7 @@
       "stall": "stall-row",
       "path": "/v1/payto-pin/verify",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/payto-pin/verify",
+      "resource": "https://stall-row.verdictrow.com/v1/payto-pin/verify",
       "price_display": "$0.01",
       "price_usd": "0.01",
       "amount_units_base": "10000"
@@ -414,7 +414,7 @@
       "stall": "stall-row",
       "path": "/v1/ledger-dataset",
       "method": "POST",
-      "resource": "https://stall-row-production.up.railway.app/v1/ledger-dataset",
+      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -424,7 +424,7 @@
       "stall": "route-verdict",
       "path": "/v1/check",
       "method": "POST",
-      "resource": "https://route-verdict-production.up.railway.app/v1/check",
+      "resource": "https://route-verdict.verdictrow.com/v1/check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -434,7 +434,7 @@
       "stall": "token-verdict",
       "path": "/v1/verdict",
       "method": "POST",
-      "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
+      "resource": "https://token-verdict.verdictrow.com/v1/verdict",
       "price_display": "$0.02",
       "price_usd": "0.02",
       "amount_units_base": "20000"
@@ -444,7 +444,7 @@
       "stall": "token-verdict",
       "path": "/v1/pre-trade",
       "method": "POST",
-      "resource": "https://token-verdict-production.up.railway.app/v1/pre-trade",
+      "resource": "https://token-verdict.verdictrow.com/v1/pre-trade",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -454,7 +454,7 @@
       "stall": "token-verdict",
       "path": "/v1/second-opinion",
       "method": "POST",
-      "resource": "https://token-verdict-production.up.railway.app/v1/second-opinion",
+      "resource": "https://token-verdict.verdictrow.com/v1/second-opinion",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -464,7 +464,7 @@
       "stall": "token-verdict",
       "path": "/v1/verdict-watch",
       "method": "POST",
-      "resource": "https://token-verdict-production.up.railway.app/v1/verdict-watch",
+      "resource": "https://token-verdict.verdictrow.com/v1/verdict-watch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -474,7 +474,7 @@
       "stall": "list-smith",
       "path": "/v1/grade",
       "method": "POST",
-      "resource": "https://list-smith-production.up.railway.app/v1/grade",
+      "resource": "https://list-smith.verdictrow.com/v1/grade",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -484,7 +484,7 @@
       "stall": "lock-smith",
       "path": "/v1/approval-check",
       "method": "POST",
-      "resource": "https://lock-smith-production.up.railway.app/v1/approval-check",
+      "resource": "https://lock-smith.verdictrow.com/v1/approval-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -494,7 +494,7 @@
       "stall": "lock-smith",
       "path": "/v1/re-audit",
       "method": "POST",
-      "resource": "https://lock-smith-production.up.railway.app/v1/re-audit",
+      "resource": "https://lock-smith.verdictrow.com/v1/re-audit",
       "price_display": "$0.05",
       "price_usd": "0.05",
       "amount_units_base": "50000"
@@ -504,7 +504,7 @@
       "stall": "lock-smith",
       "path": "/v1/contract-watch",
       "method": "POST",
-      "resource": "https://lock-smith-production.up.railway.app/v1/contract-watch",
+      "resource": "https://lock-smith.verdictrow.com/v1/contract-watch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -514,7 +514,7 @@
       "stall": "lock-smith",
       "path": "/v1/approval-watch",
       "method": "POST",
-      "resource": "https://lock-smith-production.up.railway.app/v1/approval-watch",
+      "resource": "https://lock-smith.verdictrow.com/v1/approval-watch",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -561,7 +561,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_tx_decoder",
-        "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Returns: a JSON object with fields: block_number, erc20_transfers, from, gas_used, method, method_description, method_id, status, summary, to, tx_hash, value_eth.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Returns: a JSON object with fields: block_number, erc20_transfers, from, gas_used, method, method_description, method_id, status, summary, to, tx_hash, value_eth.",
         "parameters": {
           "properties": {
             "tx_hash": {
@@ -579,7 +579,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_gas_oracle",
-        "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Returns: a JSON object with fields: as_of_epoch, base_fee_gwei, base_fee_max_gwei_20_blocks, base_fee_min_gwei_20_blocks, blocks_sampled, chain, cheapest_window_hint, gas_price_gwei, latest_block, note, trend.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Returns: a JSON object with fields: as_of_epoch, base_fee_gwei, base_fee_max_gwei_20_blocks, base_fee_min_gwei_20_blocks, blocks_sampled, chain, cheapest_window_hint, gas_price_gwei, latest_block, note, trend.",
         "parameters": {
           "properties": {},
           "required": [],
@@ -727,7 +727,7 @@
       "type": "function",
       "function": {
         "name": "stall_row_wallet_ping",
-        "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Wallet Ping \u2014 the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
+        "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Wallet Ping \u2014 a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
         "parameters": {
           "properties": {
             "address": {
@@ -1728,7 +1728,7 @@
         "parameters": {
           "properties": {
             "wallet_address": {
-              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
               "type": "string"
             }
           },
@@ -1785,7 +1785,7 @@
         "parameters": {
           "properties": {
             "wallet_address": {
-              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+              "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
               "type": "string"
             }
           },
@@ -1830,7 +1830,7 @@
     },
     {
       "name": "stall_row_tx_decoder",
-      "description": "$0.002 USDC per call via x402 on Base (2000 atomic units). Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Returns: a JSON object with fields: block_number, erc20_transfers, from, gas_used, method, method_description, method_id, status, summary, to, tx_hash, value_eth.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Returns: a JSON object with fields: block_number, erc20_transfers, from, gas_used, method, method_description, method_id, status, summary, to, tx_hash, value_eth.",
       "input_schema": {
         "properties": {
           "tx_hash": {
@@ -1845,7 +1845,7 @@
     },
     {
       "name": "stall_row_gas_oracle",
-      "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Returns: a JSON object with fields: as_of_epoch, base_fee_gwei, base_fee_max_gwei_20_blocks, base_fee_min_gwei_20_blocks, blocks_sampled, chain, cheapest_window_hint, gas_price_gwei, latest_block, note, trend.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Returns: a JSON object with fields: as_of_epoch, base_fee_gwei, base_fee_max_gwei_20_blocks, base_fee_min_gwei_20_blocks, blocks_sampled, chain, cheapest_window_hint, gas_price_gwei, latest_block, note, trend.",
       "input_schema": {
         "properties": {},
         "required": [],
@@ -1975,7 +1975,7 @@
     },
     {
       "name": "stall_row_wallet_ping",
-      "description": "$0.001 USDC per call via x402 on Base (1000 atomic units). Wallet Ping \u2014 the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a one-millidollar yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
+      "description": "$0.005 USDC per call via x402 on Base (5000 atomic units). Wallet Ping \u2014 a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Returns: a JSON object with fields: active, address, eth_balance_wei, exists, is_contract, last_activity, latest_block, latest_block_time, note, outgoing_tx_count_nonce, tx_count_band.",
       "input_schema": {
         "properties": {
           "address": {
@@ -2865,7 +2865,7 @@
       "input_schema": {
         "properties": {
           "wallet_address": {
-            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "type": "string"
           }
         },
@@ -2913,7 +2913,7 @@
       "input_schema": {
         "properties": {
           "wallet_address": {
-            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "type": "string"
           }
         },

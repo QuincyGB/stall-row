@@ -13,7 +13,7 @@ SOLANA_MAINNET = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
 
 # His payout wallet on Base (EVM) — the same payTo Token Verdict,
 # RouteVerdict and ListSmith use. Overridable via X402_PAY_TO.
-OWNER_WALLET = "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181"
+OWNER_WALLET = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 PLACEHOLDER_WALLETS = {"0x0000000000000000000000000000000000000000"}
 
 # His Solana wallet (Phantom; receiving only — the service never holds a

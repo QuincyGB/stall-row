@@ -163,7 +163,7 @@ def test_served_tools_equal_canonical_pack_when_present():
 
 GAS_CHALLENGE = {
     "x402Version": 2,
-    "resource": {"url": "https://stall-row-production.up.railway.app/v1/gas-oracle", "method": "POST"},
+    "resource": {"url": "https://stall-row.verdictrow.com/v1/gas-oracle", "method": "POST"},
     "accepts": [
         {
             "scheme": "exact",
@@ -295,7 +295,7 @@ def test_tools_call_cross_stall_proxies_to_that_stalls_origin(monkeypatch):
         monkeypatch=monkeypatch,
     )
     assert r.json()["result"]["structuredContent"]["verdict"] == "SAFE"
-    assert seen["url"] == "https://route-verdict-production.up.railway.app/v1/check"
+    assert seen["url"] == "https://route-verdict.verdictrow.com/v1/check"
 
 
 def test_tools_call_unknown_tool_and_bad_arguments(client):
