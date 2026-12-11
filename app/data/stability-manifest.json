@@ -3,7 +3,7 @@
   "change_policy": {
     "statement": "Prices and output schemas recorded here change only under a new signed manifest version, published before or with the change taking effect; changes are also announced in the fleet's public change record as they land. A served route whose price or schema fingerprint disagrees with the latest signed manifest is a defect — report it to patrol@verdictrow.com."
   },
-  "issued_at": "2026-12-10T18:18:58Z",
+  "issued_at": "2026-12-11T22:16:13Z",
   "manifest": "verdict-row-stability/v1",
   "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "routes": [
@@ -85,21 +85,6 @@
     {
       "accepts": [
         {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/pre-trade-guard",
-      "schema_fingerprint": "sha256:675b3a20cdd822b34f96c8d60659af2f18014e3592cf5a62f1c2fa6d72f65f4d"
-    },
-    {
-      "accepts": [
-        {
           "amount": "100000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "maxTimeoutSeconds": 300,
@@ -119,59 +104,6 @@
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/counterparty-report",
       "schema_fingerprint": "sha256:b9ecbde3a49925600e996d01fd154e27fa8f22e22f7048f4717f5d3869e137ee"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "250000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        },
-        {
-          "amount": "250000",
-          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "maxTimeoutSeconds": 300,
-          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-          "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/deep",
-      "schema_fingerprint": "sha256:17851be19725f4e84e52c3fdbfadcf4fcb615d5523b2ae377e170906adce6987"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "50000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/refresh",
-      "schema_fingerprint": "sha256:f14ea5705069c5919e98bfb3e545fdda6dcf59aa2f3a3170e1df56142f456bf1"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "500000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/batch",
-      "schema_fingerprint": "sha256:9d8fd5b2f961dbfe6b171e7aac8e1a90d9e43c65cef95b90e715911201160f77"
     },
     {
       "accepts": [
@@ -266,21 +198,6 @@
     {
       "accepts": [
         {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/grade-my-stall",
-      "schema_fingerprint": "sha256:028e7695071ac1ebe31169a7f6e6339d15b13c4f9b267c3fc73bea83eb9fc5ac"
-    },
-    {
-      "accepts": [
-        {
           "amount": "2000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "maxTimeoutSeconds": 300,
@@ -292,36 +209,6 @@
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/receipt-verify",
       "schema_fingerprint": "sha256:be03011f95f03ae74da6c9c886d1f76b9bac834223825a5834b07c610388366b"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/flagged-paytos",
-      "schema_fingerprint": "sha256:c88ae06ef23b5c39b1f3286fe1e9d41d837f810c8c9a69396341f4beb52bf726"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/agent-card-verify",
-      "schema_fingerprint": "sha256:1f996c27ea917104f635720d15db67cd395acd3229e1eb3d91757e042c9b0bac"
     },
     {
       "accepts": [
@@ -395,98 +282,8 @@
         }
       ],
       "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/page-metadata",
-      "schema_fingerprint": "sha256:d52cc34ee7acbea3c5396c66297e54ac2be22367e702c11a4787366406e13e3b"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "10000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/feed-digest",
-      "schema_fingerprint": "sha256:87dae4a65af409a15dac7e63599ad69e0ebb3057f00edb01046ca5b4973475b9"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/url-unshorten",
-      "schema_fingerprint": "sha256:8a9be0558250b92ebb35424b7c995133fe42e79cc815657879a1b92640836baf"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/tube-search/batch",
-      "schema_fingerprint": "sha256:e3827189ef0620d9953a12f7fea60fa994372e5df62a650573c624209e691f38"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown/batch",
-      "schema_fingerprint": "sha256:08991f8cf1b8b28daa8e9250f16e5cd331c88fdb33dfa846b6410510c5dcdb0f"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/repo-vitals",
       "schema_fingerprint": "sha256:0d617bb54861b39976e09d200d18684a32b4942c6f292b1a0389ee946a626701"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/repo-readme",
-      "schema_fingerprint": "sha256:dd649483af410a2491e306bc7081cfd4994de6b5496bee453111dc9539143573"
     },
     {
       "accepts": [
@@ -521,21 +318,6 @@
     {
       "accepts": [
         {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/job-scout",
-      "schema_fingerprint": "sha256:be1d8107bdc76c822c789ea1963f319838574af075aed486b4c7965ea040820f"
-    },
-    {
-      "accepts": [
-        {
           "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "maxTimeoutSeconds": 300,
@@ -547,66 +329,6 @@
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/recheck",
       "schema_fingerprint": "sha256:b834f7d61fd7e3fd729c7c5f0fd2712e14ae486fa9228c65afe68ebf7e1e9267"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/recheck/plus",
-      "schema_fingerprint": "sha256:b9a0ea523c47644c8f142c68f6b85d2f109f7066afc63e576a939183053b24fa"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "100000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/alert-pack",
-      "schema_fingerprint": "sha256:e0f4a22335643026b69b509ea02cdbd3a31eab5158eaddea8fa2ca1cc7379bdc"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "300000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/watch-subscription",
-      "schema_fingerprint": "sha256:faf3de91c3c1cd58a0686992ccfd16c0d20ca4bdd8457a773df2400526c03e24"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/index/changes",
-      "schema_fingerprint": "sha256:f3702354c61d4e23dd0e10f829e644d52578648a6cb5884bc71a36ab44ba3737"
     },
     {
       "accepts": [
@@ -637,21 +359,6 @@
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/orchestrate",
       "schema_fingerprint": "sha256:94f2e420fb755db50d7b1482014aeaca8e65ab25e7174a79ee3414cafb82b92e"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "250000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/orchestrate/deep",
-      "schema_fingerprint": "sha256:6b8d8019cface4fd9296670471c650d76af9dcb61dcfe64707a20e6955393158"
     },
     {
       "accepts": [
@@ -732,81 +439,6 @@
     {
       "accepts": [
         {
-          "amount": "20000000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/fleet-pass-20",
-      "schema_fingerprint": "sha256:b5d6c9ed38869311e55530f4d703274a1d17e712b9b0fffa2f8d3fdc5caac2d2"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "9000000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/entitlement-pass",
-      "schema_fingerprint": "sha256:0ca2fda7f66c120f5237417b837fff23fdad075ccadf393c26fba245e137ed17"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "5000000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/entitlement-pack",
-      "schema_fingerprint": "sha256:215d93c502157730b5171105de66aa1ec3cdda906d36098b8c17e0440d00b838"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "10000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/sign-read",
-      "schema_fingerprint": "sha256:145af6f91787d05c7305319c49c5ad99027dbc4b397eb83a65655855f565203e"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "10000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/score-book",
-      "schema_fingerprint": "sha256:c0dbca2823bf86904075c66ebc000e6523dfd56792e02f092fe9fd79a7701cd9"
-    },
-    {
-      "accepts": [
-        {
           "amount": "10000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "maxTimeoutSeconds": 300,
@@ -818,21 +450,6 @@
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/guard",
       "schema_fingerprint": "sha256:6e1cc8d5edc8b36c68db213863afbdcf828a7be8a6b3361750c1ff48cca8ea65"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "30000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/physical",
-      "schema_fingerprint": "sha256:eed5f6eafeec4dac06942ac32acf959eb085549fe522f66c9cbba3cf7f761e70"
     },
     {
       "accepts": [
@@ -861,8 +478,8 @@
         }
       ],
       "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/toolkit/pack",
-      "schema_fingerprint": "sha256:92c98d16ef79aae18a5abcbf57e2f477d6bb06eb7b5d8dbc7e5b8db71d18025b"
+      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full",
+      "schema_fingerprint": "sha256:dbab19c9ef1a15ee594d072892e7264e803bf1b17b777b850f8d1f17930c2a73"
     },
     {
       "accepts": [
@@ -876,23 +493,8 @@
         }
       ],
       "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset",
-      "schema_fingerprint": "sha256:2bb20ec7dd04217bbd9ac2c6174644592ca5246c57e17e431490d4b0d4bdd7a2"
-    },
-    {
-      "accepts": [
-        {
-          "amount": "100000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "maxTimeoutSeconds": 300,
-          "network": "eip155:8453",
-          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-          "scheme": "exact"
-        }
-      ],
-      "method": "POST",
-      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full",
-      "schema_fingerprint": "sha256:dbab19c9ef1a15ee594d072892e7264e803bf1b17b777b850f8d1f17930c2a73"
+      "resource": "https://stall-row.verdictrow.com/v1/company-lookup",
+      "schema_fingerprint": "sha256:c62d300eab13adb190ca5061495587d707fdb88356457dc7470c57e92f86ddc5"
     },
     {
       "accepts": null,
@@ -901,8 +503,8 @@
       "schema_fingerprint": "sha256:06334c74179fe04003e14ffd129c8518b8c3380bfea5e3d1308f4f4888c8f6e2"
     }
   ],
-  "signature": "0x58460d6496edc139ddd04e114eb9c544d4ba648afb6c4e265912f17084c416bd1f2cc71b3c4f1c1a111b2fb846241505cbf79baf2729b856f96aaaf8c16203191b",
+  "signature": "0x1fdbff15087f7243a083acfe6376f6c1d7eeaecfe69354d84dec4b27c047a214524a06d3c300b88059c4a8efa01817f554629d09e52b95e09906a85c4154c70c1b",
   "signer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "stall": "stall-row",
-  "version": "2026-12-10.1"
+  "version": "2026-12-11.1"
 }
