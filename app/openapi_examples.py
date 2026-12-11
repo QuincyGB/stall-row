@@ -12,7 +12,10 @@ OpenAPI example object is named "worked_example", its summary says
 x-worked-example: {fixture: true}. No grader should mistake them
 for live results; buy the route for live data.
 
-Only examples are added — no route, price, or schema shape changes.
+Round 6 (AgentCash): the 200 schema is the SAME output-schema object
+the bazaar extension publishes (discovery.ROUTES, single source — it
+was {}), and body-less pack/pass buys declare their real empty-object
+input schema. No route or price changes.
 """
 
 from __future__ import annotations
@@ -60,9 +63,19 @@ def add_worked_examples(schema: dict) -> dict:
             }
         else:
             # Body-less route (a pack/pass buy: the x402 payment alone
-            # creates it, the request example is the empty body). No
-            # requestBody is fabricated — the worked request example
-            # rides in the extension instead.
+            # creates it). Declare the route's real input schema from
+            # discovery.ROUTES (empty object for these buys), optional
+            # so unpaid/no-body calls still reach the 402.
+            _in = copy.deepcopy(ROUTES[path]["input_schema"])
+            _in.setdefault("additionalProperties", False)
+            op["requestBody"] = {
+                "required": False,
+                "content": {"application/json": {
+                    "schema": _in,
+                    "examples": {"worked_example": {
+                        "summary": FIXTURE_SUMMARY,
+                        "value": copy.deepcopy(request_example)}}}},
+            }
             extension["request_example"] = copy.deepcopy(request_example)
             extension["request_note"] = (
                 "This route takes no request body — the worked "
@@ -75,6 +88,7 @@ def add_worked_examples(schema: dict) -> dict:
         rcontent = ok.setdefault("content", {}).setdefault(
             "application/json", {}
         )
+        rcontent["schema"] = copy.deepcopy(ROUTES[path]["output_schema"])
         rcontent["examples"] = {
             "worked_example": {
                 "summary": FIXTURE_SUMMARY,

@@ -37,6 +37,8 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
+from ..config import PRICE_UNITS
+
 # Follow-up suggestions per paid route (subset: the counterparty
 # family + the new W2 routes + a few natural chains). Routes not
 # listed still carry the evidence block, just no next_check.
@@ -84,6 +86,74 @@ NEXT_CHECKS: dict[str, dict] = {
 }
 
 
+def _call(path, why, body=None, price_usd=None):
+    c = {"method": "POST", "path": path,
+         "price_usd": (PRICE_UNITS[path] / 1_000_000 if price_usd is None
+                       and path in PRICE_UNITS else price_usd),
+         "why": why}
+    if body is not None:
+        c["body_example"] = body
+    return c
+
+
+def _video_ids(result, route):
+    ids = []
+    rows = result.get("results") if isinstance(result.get("results"), list) else []
+    if route == "/v1/tube-search/batch":
+        rows = [r for q in rows if isinstance(q, dict)
+                for r in (q.get("results") or [])]
+    for r in rows:
+        if isinstance(r, dict) and r.get("video_id") and r["video_id"] not in ids:
+            ids.append(r["video_id"])
+    return ids[:3]
+
+
+def next_calls(result, route):
+    """Round 6 in-band next calls (suggestions only; each route keeps
+    its listed price and its own 402). Tube funnel: search -> shortlist
+    details/transcript; details -> transcript only when captions exist.
+    Diff/watch: recheck -> pack + CHANGED webhook (funding credential
+    required, stated); watch one-shots are already offered the
+    subscription in verdict_row_loop."""
+    if route in ("/v1/tube-search", "/v1/tube-search/batch"):
+        ids = _video_ids(result, route)
+        if not ids:
+            return []
+        calls = [_call("/v1/video-details",
+                       "shortlist first: full record + caption availability "
+                       "for a result before using it",
+                       {"video": ids[0]})]
+        calls[0]["shortlist_video_ids"] = ids
+        calls.append(_call("/v1/video-transcript",
+                           "caption text for a shortlisted result, if a "
+                           "track exists (check details first)",
+                           {"video": ids[0]}))
+        if route == "/v1/tube-search":
+            calls.append(_call("/v1/tube-search/batch",
+                               "7+ queries: up to 10 searches in one call"))
+        calls.append(_call("/v1/toolkit/pack",
+                           "repeat utility calls prepaid; batch rejects "
+                           "pack credits"))
+        return calls
+    if route == "/v1/video-details" and result.get("captions_available"):
+        return [_call("/v1/video-transcript",
+                      "captions_available is true: read the caption text",
+                      {"video": result.get("video_id")})]
+    if route == "/v1/video-transcript":
+        return [_call("/v1/tube-search",
+                      "find the next video; details only for shortlisted ids")]
+    if route in ("/v1/recheck", "/v1/recheck/plus"):
+        return [
+            _call("/v1/recheck/pack",
+                  "250 checks of one endpoint prepaid instead of per-call"),
+            _call("/v1/recheck/webhooks",
+                  "CHANGED-only signed webhook instead of polling; needs "
+                  "a live recheck pack_id or fleet_pass_id, registration "
+                  "and deliveries not debited", price_usd=0),
+        ]
+    return []
+
+
 def canonical_input_hash(input_obj) -> str:
     """sha256 hex of the canonical JSON encoding of a request input."""
     canonical = json.dumps(input_obj, sort_keys=True, separators=(",", ":"))
@@ -99,6 +169,9 @@ def attach_upgrades(result, route: str, input_obj, settlement_tx=None):
     next_check = NEXT_CHECKS.get(route)
     if next_check is not None:
         result["next_check"] = dict(next_check)
+    _nc = next_calls(result, route)
+    if _nc:
+        result["next_calls"] = _nc
     result["evidence"] = {
         "settlement_tx": settlement_tx,
         "input_hash": canonical_input_hash(input_obj),

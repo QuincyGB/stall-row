@@ -79,6 +79,20 @@ _REF_TABLES = {
 
 _SOURCE_VALUE_LIMIT = 512
 
+# Round 6 attribution: X-VerdictRow-Source, allow-list only (shelf/skill
+# names, never a person/query/wallet). Unknown/missing = "direct"; it
+# never affects price, terms, or whether a call is served.
+SOURCE_TAGS = frozenset({
+    "skill-youtube-research", "skill-x402-endpoint-watch", "skill-gateway",
+    "github-action", "npm-client", "pypi-client", "mcp", "agentcash",
+    "langchain", "crewai", "llamaindex", "ci", "direct",
+})
+
+
+def source_tag(value) -> str:
+    tag = str(value or "").strip()
+    return tag if tag in SOURCE_TAGS else "direct"
+
 
 def _source_value(request, name: str) -> str | None:
     """One attribution header value, trimmed and length-capped."""
@@ -97,6 +111,7 @@ def source_fields(request, facilitator: str | None = None) -> dict:
         "user_agent": _source_value(request, "user-agent"),
         "x_verified_by": _source_value(request, "x-verified-by"),
         "facilitator": facilitator or None,
+        "source_tag": source_tag(request.headers.get("x-verdictrow-source")),
     }
 
 
@@ -184,7 +199,7 @@ class DeliveryLedgerStore:
                 )
             }
             for column in ("user_agent", "x_verified_by", "facilitator",
-                           "channel"):
+                           "channel", "source_tag"):
                 if column not in existing:
                     self._conn.execute(
                         f"ALTER TABLE delivery_records ADD COLUMN {column} TEXT"
@@ -208,8 +223,8 @@ class DeliveryLedgerStore:
                 INSERT INTO delivery_records
                     (ts, service, route, payer, amount_units, tx,
                      network, funding, ref, verified,
-                     user_agent, x_verified_by, facilitator, channel)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     user_agent, x_verified_by, facilitator, channel, source_tag)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     record["ts"],
@@ -226,6 +241,7 @@ class DeliveryLedgerStore:
                     record.get("x_verified_by"),
                     record.get("facilitator"),
                     record.get("channel"),
+                    source_tag(record.get("source_tag")),
                 ),
             )
             self._conn.commit()
@@ -335,6 +351,7 @@ async def write_record(
         # fields above): "a2a" for A2A-dispatched deliveries, NULL
         # for the HTTP deliveries that predate / don't set it.
         "channel": _clean_source(payload.get("channel")),
+        "source_tag": source_tag(payload.get("source_tag")),
     }
     if not record["service"] or not record["route"] or not record["payer"]:
         raise RecordRejected("record is missing service, route, or payer")
@@ -505,6 +522,7 @@ def build_a2a_payload(
             "user_agent": None,
             "x_verified_by": None,
             "facilitator": facilitator or None,
+            "source_tag": "direct",
         }
     return {
         "service": service,

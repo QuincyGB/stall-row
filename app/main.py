@@ -424,7 +424,9 @@ routes = {
 }
 
 # --- app ---------------------------------------------------------------------
-app = FastAPI(title="stall-row", version="1.0.0")
+# openapi_url=None: /openapi.json is served by the cached route below
+# (Round 6 latency); app.openapi() itself is unchanged.
+app = FastAPI(title="stall-row", version="1.0.0", openapi_url=None)
 
 
 def _openapi_with_ownership_proofs():
@@ -7109,9 +7111,50 @@ async def fleet_card():
     return fleetcard_svc.build_card()
 
 
+# --- Round 6 discovery latency/cache ---------------------------------
+# Discovery + OpenAPI change only on deploy / env change (both restart
+# the service), so serialized bytes are cached in memory: manifest
+# precomputed here, OpenAPI on first request (sandbox twins register
+# after this point). ETag/304, Cache-Control, Server-Timing. No
+# per-request DB/ledger/schema work. Gzip stays at the edge.
+_DISCOVERY_CACHE: dict[str, tuple[bytes, str]] = {}
+
+
+def _cached_json(key: str, build, request: Request) -> Response:
+    start = time.perf_counter()
+    hit = key in _DISCOVERY_CACHE
+    if not hit:
+        body = json.dumps(build(), ensure_ascii=False, allow_nan=False,
+                          separators=(",", ":")).encode()
+        _DISCOVERY_CACHE[key] = (body, '"' + hashlib.sha256(body).hexdigest() + '"')
+    body, etag = _DISCOVERY_CACHE[key]
+    dur = (time.perf_counter() - start) * 1000
+    headers = {"ETag": etag, "Cache-Control": "public, max-age=300",
+               "Server-Timing": f'{"cache" if hit else "generate"};dur={dur:.2f}'}
+    inm = request.headers.get("if-none-match") or ""
+    if etag in [t.strip() for t in inm.split(",")]:
+        return Response(status_code=304, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+_DISCOVERY_CACHE["x402"] = (
+    lambda b: (b, '"' + hashlib.sha256(b).hexdigest() + '"')
+)(json.dumps(x402_manifest(settings, settings.canonical_base_url),
+             ensure_ascii=False, allow_nan=False,
+             separators=(",", ":")).encode())
+
+
 @app.get("/.well-known/x402")
 async def well_known(request: Request):
-    return JSONResponse(x402_manifest(settings, settings.canonical_base_url))
+    return _cached_json(
+        "x402",
+        lambda: x402_manifest(settings, settings.canonical_base_url),
+        request)
+
+
+@app.get("/openapi.json", include_in_schema=False)
+async def openapi_document(request: Request):
+    return _cached_json("openapi", app.openapi, request)
 
 
 @app.get("/.well-known/402index-verify.txt", response_class=PlainTextResponse)

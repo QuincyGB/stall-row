@@ -363,7 +363,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report": {
         "description": (
-            "Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that cannot run are marked as such. Use this when an agent is about to rely on a seller with no prior dealings."
+            "Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "due-diligence", "preflight"],
         "input_schema": _obj(
@@ -418,7 +418,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/deep": {
         "description": (
-            "Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment."
+            "Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in sampled transfers, and rug-history signals derived only from the legs read. Coverage windows stated. Use this when an agent needs the deepest one-call read on a seller before a large commitment."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "due-diligence", "deep"],
         "input_schema": _obj(
@@ -485,7 +485,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/refresh": {
         "description": (
-            "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment."
+            "Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; ineligible calls answer 403, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "refresh", "repeat-buyer"],
         "input_schema": _obj(
@@ -549,7 +549,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/counterparty-report/batch": {
         "description": (
-            "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay."
+            "Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a totally failed wallet is marked in its slot, the rest deliver; only total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay."
         ),
         "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "batch", "due-diligence"],
         "input_schema": _obj(
@@ -757,7 +757,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/grade-my-stall": {
         "description": (
-            "Grade My Stall — a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it."
+            "Grade My Stall — a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Unperformed checks report unverified. Use this when you run a stall and want to know how buyers' tools see it."
         ),
         "tags": ["x402", "sellers", "listings", "verification", "listing-grade", "preflight", "discovery", "endpoint-verification"],
         "input_schema": _obj(
@@ -793,7 +793,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/receipt-verify": {
         "description": (
-            "Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates — an amount alone is not proof of which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only."
+            "Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates — an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only."
         ),
         "tags": ["x402", "payments", "verification", "receipts", "settlement-proof", "tx-verification", "delivery-verified"],
         "input_schema": _obj({"tx_hash": _S}, ["tx_hash"]),
@@ -852,7 +852,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/flagged-paytos": {
         "description": (
-            "Bad-payTo Registry Feed — the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call."
+            "Bad-payTo Registry Feed — the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; caps stated. Use this when a router or guard wants the fleet's current avoid-list in one cheap call."
         ),
         "tags": ["x402", "security", "sanctions", "registry", "agents", "payto", "blocklist", "risk-feed"],
         "input_schema": _obj({}, []),
@@ -905,7 +905,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/agent-card-verify": {
         "description": (
-            "Agent-Card Verifier — an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do."
+            "Agent-Card Verifier — an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors. Use this when an agent's card claims more than its endpoints do."
         ),
         "tags": ["x402", "agents", "erc-8004", "verification", "identity", "agent-card", "manifest", "preflight"],
         "input_schema": _obj(
@@ -950,7 +950,7 @@ ROUTES: dict[str, dict] = {
             "one Toolkit Pack credit. Use this when an agent needs to find "
             "a video mid-task without a browser or a Google API key."
         ),
-        "tags": ["search", "youtube", "video", "data", "agents", "youtube-search", "video-search"],
+        "tags": ["youtube-search", "youtube", "video-search", "search", "agents"],
         "input_schema": _obj(
             {
                 "query": _S,
@@ -1049,7 +1049,7 @@ ROUTES: dict[str, dict] = {
             "credit. Use this when an agent found a video with "
             "/v1/tube-search and needs the full record before using it."
         ),
-        "tags": ["youtube", "video", "metadata", "data", "agents", "video-details", "captions"],
+        "tags": ["video-details", "youtube", "metadata", "captions", "agents"],
         "input_schema": _obj({"video": _S, "pack_id": _N}, ["video"]),
         "input_example": {"video": "dQw4w9WgXcQ"},
         "output_schema": _obj(
@@ -1113,7 +1113,7 @@ ROUTES: dict[str, dict] = {
             "this when an agent needs what a video says — to summarize, "
             "quote, or index it — not just that it exists."
         ),
-        "tags": ["youtube", "video", "transcript", "captions", "data", "agents", "video-transcript", "subtitles"],
+        "tags": ["video-transcript", "youtube", "transcript", "captions", "subtitles"],
         "input_schema": _obj(
             {"video": _S, "lang": _N, "pack_id": _N},
             ["video"],
@@ -1322,7 +1322,7 @@ ROUTES: dict[str, dict] = {
         "description": (
             'Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search.'
         ),
-        "tags": ["search", "youtube", "video", "batch", "agents", "youtube-search", "bulk"],
+        "tags": ["youtube-search", "youtube", "batch", "video", "agents"],
         "input_schema": _obj(
             {
                 "queries": {"type": "array", "items": _S, "minItems": 1, "maxItems": 10},
@@ -1691,7 +1691,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/recheck": {
         "description": (
-            'Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? A pack option exists — POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds.'
+            'Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Checking the same endpoint on a schedule? POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds.'
         ),
         "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "drift", "uptime", "endpoint-verification", "payto"],
         "input_schema": _obj({"url": _S, "watch_id": _S, "pack_id": _S}, ["url"]),
@@ -1746,7 +1746,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/recheck/plus": {
         "description": (
-            "Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call."
+            "Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the fingerprint payTo, its first funders and major inbound sources from sampled transfers, both flag sources cited. Non-x402 trace: not_applicable. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call."
         ),
         "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "funding-trace", "counterparty", "payto"],
         "input_schema": _obj({"url": _S, "watch_id": _S}, ["url"]),
@@ -1801,7 +1801,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/alert-pack": {
         "description": (
-            "Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert — pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget."
+            "Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, via Verdict Index subscriptions: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert — pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget."
         ),
         "tags": ["x402", "monitoring", "alerts", "prepaid", "agents", "index", "counterparty", "watch"],
         "input_schema": _obj(
@@ -1858,7 +1858,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/watch-subscription": {
         "description": (
-            "Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), each at the $0.03 one-shot list price, prepaid. First check baselines free; later checks run every interval_hours (1–168, default 24); only a CHANGED check is delivered — webhook plus free poll read at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched."
+            "Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), $0.03 each, prepaid. First check baselines free; later checks run every interval_hours (1–168, default 24); only CHANGED checks deliver — webhook plus free poll at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched."
         ),
         "tags": ["x402", "monitoring", "watch", "subscription", "prepaid", "agents", "contract", "approvals", "token"],
         "input_schema": _obj(
@@ -1938,7 +1938,7 @@ ROUTES: dict[str, dict] = {
             "between our two newest full-catalog snapshots (price, asset, "
             "network, payTo, description, service name), with added and "
             "removed resources counted. Snapshots refresh about every 6 "
-            "hours; until two exist this returns 502 and charges nothing. "
+            "hours; until two exist, 502. "
             "Filter by resource, payTo, service name, or network — every "
             "chain covered, Solana included; the summary breaks counts "
             "down by network. Use this when a router needs what changed "
@@ -2130,7 +2130,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/orchestrate/deep": {
         "description": (
-            "Orchestrate Deep — the premium combined answer ($0.25): every stall's check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) — composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt."
+            "Orchestrate Deep — the premium combined answer ($0.25): every stall's check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) — composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs cap it at CAUTION; total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt."
         ),
         "tags": ["bundle", "x402", "verdict", "audit", "agents", "fleet", "counterparty", "deep", "preflight"],
         "input_schema": _obj(
@@ -2181,8 +2181,8 @@ ROUTES: dict[str, dict] = {
              "($0.0004 per check instead of $0.005), good for 90 days. "
             "Returns an unguessable pack id — spend credits via POST "
             "/v1/recheck (body pack_id or X-Recheck-Pack header); read "
-            "the balance free at POST /v1/recheck/pack-balance, and an "
-            "exhausted pack returns 402 rather than charging per call. "
+            "the balance free at POST /v1/recheck/pack-balance; "
+            "exhausted packs return 402. "
             "Use this when anything checks the same endpoint more than "
             "~3 times a week."
         ),
@@ -2225,7 +2225,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/fleet-check": {
         "description": (
-            "Fleet Check — one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table — alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only — this route sends no payment to any route it checks. Use this when you run more than one x402 stall and want one honest answer about all of them."
+            "Fleet Check — one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table — alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only. Use this when you run more than one x402 stall and want one honest answer about all of them."
         ),
         "tags": ["x402", "monitoring", "health-check", "sellers", "agents", "fleet-health", "uptime", "endpoint-verification", "drift"],
         "input_schema": _obj(
@@ -2354,7 +2354,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/fleet-check/pack": {
         "description": (
-            'Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run — one credit per sweep, with no per-route charge — diff against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously.'   ),
+            'Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run — one credit per sweep, diffed against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously.'   ),
         "tags": ["x402", "monitoring", "prepaid", "health-check", "agents", "fleet-health", "uptime", "endpoint-verification", "drift"],
         "input_schema": _obj(
             {
@@ -2473,8 +2473,8 @@ ROUTES: dict[str, dict] = {
             "frameworks: one $20.00 payment buys a $20.00 prepaid "
             "balance that spends on any paid route across Token "
             "Verdict, RouteVerdict, ListSmith, StallRow and "
-            "LockSmith, each call debited at that route's listed "
-            "price — no holder discounts (90 days). Send the pass id "
+            "LockSmith, debited at list price, no holder discounts "
+            "(90 days). Send the pass id "
             "as the X-Fleet-Pass header; read the balance free at "
             "POST /v1/fleet-pass/balance. Use this when a framework "
             "loop calls the fleet often enough that a $5 pass would "
@@ -2672,7 +2672,7 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/score-book": {
         "description": (
-            "Score Book — an x402 target's track record: check history, prices/payTos carried, catalogue presence, and — for url/origin — patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic — facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign."
+            "Score Book — an x402 target's track record: check history, prices/payTos carried, catalogue presence, and — for url/origin — patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol facts are snapshot, not live; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign."
         ),
         "tags": ["x402", "inspector", "history", "reputation", "monitoring", "track-record", "drift", "catalogue-presence"],
         "input_schema": _obj(
@@ -2699,7 +2699,7 @@ ROUTES: dict[str, dict] = {
     "/v1/guard": {
         "description": (
             "Guard — one pay / caution / avoid verdict for one x402 "
-            "endpoint, composed from the row's inspector tools: the live "
+            "endpoint, from the row's inspector tools: the live "
             "402 sign read and SDK-checked, the payTo screened against "
             "the bad-payTo registry (OFAC plus rotation/vanishing "
             "flags, evidence attached), and the resource's recorded "
@@ -2748,14 +2748,14 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/physical": {
         "description": (
-            "Inspector Physical — the full pre-pay workup for one x402 "
+            "Inspector Physical — the pre-pay workup for one x402 "
              "resource in ONE $0.03 call (the singles sum to $0.075): "
             "Sign Reader's challenge report, Score Book's track "
             "record, Guard's PROCEED/CAUTION/ABORT verdict as the "
             "headline, and a Recheck that probes and records the "
             "target (BASELINE/UNCHANGED/CHANGED, in the public feed). "
-            "No RouteVerdict leg. Bad targets are delivered reports; "
-            "only SSRF refusals are 422. Use this when your agent "
+            "No RouteVerdict leg. Bad targets deliver reports; SSRF "
+            "refusals 422. Use this when your agent "
             "wants one endpoint's complete picture before paying it."
         ),
         "tags": ["x402", "inspector", "bundle", "pre-pay", "monitoring", "preflight", "endpoint-verification", "delivery-verified", "payto"],
@@ -3015,14 +3015,14 @@ ROUTES: dict[str, dict] = {
     },
     "/v1/ledger-dataset/full": {
         "description": (
-            "Ledger Dataset (full) — every route in the fleet's x402 "
+            "Ledger Dataset (full) — every fleet x402 "
             "observation ledger: observed/listed terms, latest "
             "status, check/change/recovery counts, derived defect "
             "class, catalogue listing + usage counters, and its "
             "patrol block (open defect by class, first/last seen; "
             "or recovery + receipt id), plus the per-origin rollup "
-            "and provenance. Sources: Recheck history, held CDP + "
-            "patrol snapshots; observation data only. Use this when "
+            "and provenance. Sources: Recheck, CDP + patrol "
+            "snapshots; observations only. Use this when "
             "you need route-level state for monitoring, grading, "
             "or dataset work."
         ),
@@ -3164,6 +3164,19 @@ ROUTES: dict[str, dict] = {
         },
     },
 }
+
+# Round 6 item 11, verified in code 2026-12-10 (not assumed): the
+# pinned x402==2.25.0 FastAPI middleware cancels settlement when the
+# handler raises or answers >=400 ("Don't settle on error responses");
+# app/main.py refunds Fleet-Pass / entitlement / comeback debits and
+# toolkit credits on >=400 or exception, and recheck pack credits are
+# refunded on failure (services/recheck.py). The claim is deliberately
+# narrow: a delivered 2xx report (including partial batch/bundle legs
+# marked failed in-band) settles, and delivery-ledger recording runs
+# after settlement, so a post-settlement ledger/transport failure can
+# be charged. Only handler errors are claimed unsettled.
+for _r in ROUTES.values():
+    _r["description"] += " Handler errors unsettled."
 
 for _path, _r in ROUTES.items():
     assert len(_r["description"]) < 500, f"{_path} description too long: {len(_r['description'])}"
