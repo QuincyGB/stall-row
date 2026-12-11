@@ -8,7 +8,7 @@ is live. The same path in Python and TypeScript:
   https://stall-row-production.up.railway.app/quickstart/typescript
 
 Fleet: StallRow https://stall-row-production.up.railway.app (Recheck,
-the $0.01 toolkit, packs, passes, watches, webhooks) and RouteVerdict
+packs, passes, watches, webhooks) and RouteVerdict
 https://route-verdict-production.up.railway.app (endpoint trust
 checks). Payments: x402 v2, exact scheme, USDC on Base — network
 eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.
@@ -142,12 +142,11 @@ buy itself is a paid call (same PAYMENT-SIGNATURE flow as step 2):
   # balance, free:  POST $SR/v1/recheck/pack-balance  {"pack_id": "..."}
   # an exhausted pack returns 402 — it never falls back to per-call billing.
 
-Fleet Pass instead: POST $SR/v1/fleet-pass ($5.00) or
-$SR/v1/fleet-pass-20 ($20.00) mints a USD balance spendable on any
+Fleet Pass instead: POST $SR/v1/fleet-pass ($5.00) mints a USD balance spendable on any
 fleet route via the X-Fleet-Pass header; balance free at
 POST $SR/v1/fleet-pass/balance {"pass_id": "..."}.
 
-Also on StallRow, $0.01 each: POST /v1/sign-read {"url"} (parse a
-402 challenge + SDK-compat verdict), POST /v1/score-book
-{"url"|"origin"|"pay_to"} (track record), POST /v1/guard {"url"}
-(one PROCEED / CAUTION / ABORT before you pay an endpoint).
+Also on StallRow: POST /v1/guard {"url"} ($0.01, one PROCEED /
+CAUTION / ABORT before you pay an endpoint), POST
+/v1/company-lookup {"query"} ($0.03, SEC EDGAR + GLEIF + Wikidata
++ OpenAlex public company identity).

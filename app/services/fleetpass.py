@@ -28,7 +28,7 @@ PASS_HEADER = "x-fleet-pass"
 # lock-smith config.py, stall-row config.PRICE_UNITS. The pack-buy
 # and pass-buy routes are deliberately absent — a pass cannot buy
 # prepaid products, only spend on calls.
-FLEET_ROUTES: dict[tuple[str, str], int] = {
+_ALL_FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("token-verdict", "/v1/verdict"): 20_000,
     ("token-verdict", "/v1/second-opinion"): 30_000,
     ("token-verdict", "/v1/pre-trade"): 30_000,
@@ -98,6 +98,22 @@ FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("stall-row", "/v1/ledger-dataset/full"): 100_000,
     ("stall-row", "/v1/physical"): 30_000,
     ("stall-row", "/v1/payto-pin/verify"): 10_000,
+    ("stall-row", "/v1/company-lookup"): 30_000,
+}
+
+
+# 2026-12-11 prune: a pruned route has NO pass price, so every debit
+# path (this stall's middleware, /v1/fleet-pass/debit, A2A) fails
+# closed before any balance moves. Sibling prunes ride along:
+# Token Verdict second-opinion (removed), LockSmith re-audit (hidden).
+from ..config import PRUNED_ROUTES as _STALLROW_PRUNED
+
+_PRUNED_FLEET = {("stall-row", r) for r in _STALLROW_PRUNED} | {
+    ("token-verdict", "/v1/second-opinion"),
+    ("lock-smith", "/v1/re-audit"),
+}
+FLEET_ROUTES: dict[tuple[str, str], int] = {
+    k: v for k, v in _ALL_FLEET_ROUTES.items() if k not in _PRUNED_FLEET
 }
 
 

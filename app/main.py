@@ -90,7 +90,7 @@ Free:   GET  /, /health, /quote, /.well-known/x402, /skill.md, /llms.txt,
              route, never listed; mutate it via the gated
              POST /v1/internal/sandbox/mutate — see
              services/sandbox.py)
-        POST /mcp (Hosted MCP, streamable HTTP — the fleet's 24
+        POST /mcp (Hosted MCP, streamable HTTP — the fleet's
              cheap tools for runtimes that cannot spawn the stdio
              MCP packages; free transport, never a priced resource:
              tools/call proxies to the target stall forwarding the
@@ -169,7 +169,7 @@ from x402.mechanisms.svm.exact.server import ExactSvmScheme as ExactSvmServerSch
 from x402.server import x402ResourceServer
 
 from .blockscout import Blockscout
-from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, load_settings
+from .config import PRICE_UNITS, PRUNED_ROUTES, SOLANA_ACCEPT_PATHS, load_settings
 from .solana_rail import SvmReplayGuard, is_valid_solana_address, make_after_settle_hook, make_before_verify_hook
 from .discovery import OWNERSHIP_PROOFS, ROUTES, agent_card, fleet_pass_extension, llms_txt, mini_bundle_extension, mini_bundles_landing, route_extension, skill_md, x402_manifest
 from . import a2a as a2a_svc
@@ -185,6 +185,7 @@ from .services import counterparty as counterparty_svc
 from .services import counterparty_deep as counterparty_deep_svc
 from .services import counterparty_solana as counterparty_solana_svc
 from .services import comeback as comeback_svc
+from .services import company_lookup as company_lookup_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -437,6 +438,10 @@ def _openapi_with_ownership_proofs():
     if app.openapi_schema:
         return app.openapi_schema
     schema = get_openapi(title=app.title, version=app.version, routes=app.routes)
+    # 2026-12-11 prune: pruned handlers stay in the tree (reprieve /
+    # redemption) but never appear in OpenAPI/AgentCash discovery.
+    for _pruned in PRUNED_ROUTES:
+        schema.get("paths", {}).pop(_pruned, None)
     add_worked_examples(schema)
     # AgentCash canonical discovery (W8 spec 3b): paid operations carry
     # x-payment-info + a declared 402 response, derived from settings --
@@ -738,10 +743,6 @@ def _record_loop_delivery(request: Request, credential: tuple[str, str] | None):
                 _recheck_store.record_offer_shown(
                     identity, path, "mini_bundle", bundle["id"]
                 )
-        if path in loop_offer_svc.WATCH_ONESHOT_ROUTES:
-            _recheck_store.record_offer_shown(
-                identity, path, "watch_subscription", "watch_subscription"
-            )
         if pre is not None and comeback_svc.eligible(pre, time.time()):
             snapshot["comeback_code"] = _recheck_store.mint_comeback_code(
                 identity
@@ -913,6 +914,29 @@ async def _attach_loop_offer(
 
 @app.middleware("http")
 async def x402_middleware(request: Request, call_next):
+    # 2026-12-11 prune gate, FIRST: a pruned route is not purchasable
+    # by any funding path (per-call, Fleet Pass, entitlement,
+    # comeback) and fails closed with 410 before any debit. The one
+    # exception is existing toolkit-pack redemption on the hidden
+    # toolkit handlers (sign-read / score-book / feed-digest): a call
+    # presenting a pack id falls through to the toolkit branch below,
+    # whose handler validates the pack before any work runs. Path is
+    # matched on its /v1/... tail (PC root-path prefix), exact only,
+    # so free redemption subpaths (pack-balance, alert-pack/run, ...)
+    # stay reachable.
+    _p = request.url.path
+    _i = _p.find("/v1/")
+    _rel = _p[_i:] if _i >= 0 else _p
+    if _rel in PRUNED_ROUTES and not (
+        request.method == "POST"
+        and _rel in TOOLKIT_PATHS
+        and await _request_toolkit_pack_id(request)
+    ):
+        return JSONResponse(
+            {"error": "route retired 2026-12-11 and no longer for sale",
+             "code": "route_retired"},
+            status_code=410,
+        )
     # Capture the parsed request body of a priced call for the
     # evidence block's input_hash (attached centrally in
     # _attach_loop_offer). Starlette caches the body, so downstream
@@ -1642,6 +1666,28 @@ class RecheckPackBalanceRequest(BaseModel):
 
 
 # --- paid routes ---------------------------------------------------------------
+
+
+class CompanyLookupRequest(BaseModel):
+    query: str = Field(description="Company name, ticker, SEC CIK, or LEI")
+    country: str | None = Field(default=None, description="Optional 2-letter country code")
+
+
+@app.post("/v1/company-lookup")
+async def company_lookup(req: CompanyLookupRequest):
+    """Company Lookup ($0.03): SEC EDGAR + GLEIF + Wikidata +
+    OpenAlex public identity read (services/company_lookup.py).
+    All sources failing is a 502 through _run, so the payment never
+    settles; ambiguous/no-match are delivered plain answers."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await company_lookup_svc.company_lookup(
+                client, req.query, req.country
+            )
+
+    return await _run(go)
+
 
 @app.post("/v1/wallet-snapshot")
 async def wallet_snapshot(req: AddressRequest):
@@ -6805,8 +6851,6 @@ A2A_SKILLS = {
                             "model": CounterpartyReportRequest, "handler": counterparty_report, "needs_request": True},
     "recheck": {"route": "/v1/recheck", "price": settings.prices["/v1/recheck"],
                 "model": RecheckRequest, "handler": recheck, "needs_request": True},
-    "recheck-plus": {"route": "/v1/recheck/plus", "price": settings.prices["/v1/recheck/plus"],
-                     "model": RecheckRequest, "handler": recheck_plus},
     "wallet-ping": {"route": "/v1/wallet-ping", "price": settings.prices["/v1/wallet-ping"],
                     "model": AddressRequest, "handler": wallet_ping},
 }
@@ -7177,7 +7221,7 @@ async def agent_card_document(request: Request):
 @app.post("/mcp")
 async def hosted_mcp_endpoint(request: Request):
     """Hosted MCP (Next-20 Item 2): streamable-HTTP MCP over the
-    fleet's 25 cheap tools — see app/services/hosted_mcp.py. Free
+    fleet's cheap tools — see app/services/hosted_mcp.py. Free
     transport (NOT a priced x402 resource, never in the manifest's
     resources): the JSON-RPC layer is stateless, and tools/call
     proxies to the target stall forwarding the caller's own

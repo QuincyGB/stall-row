@@ -352,19 +352,17 @@ async def test_repo_readme_missing_is_an_upstream_error():
 # --- HTTP: challenges, pack funding, loop offer -----------------------------------------
 
 
-def test_lane3_unpaid_challenges_carry_prices():
+
+def test_lane3_kept_402_pruned_410():
     client = TestClient(main.app, raise_server_exceptions=False)
-    for path, payload, amount in (
-        ("/v1/video-transcript", {"video": "dQw4w9WgXcQ"}, "5000"),
-        ("/v1/page-metadata", {"url": PAGE_URL}, "5000"),
-        ("/v1/feed-digest", {"url": PAGE_URL}, "10000"),
-        ("/v1/url-unshorten", {"url": PAGE_URL}, "5000"),
-        ("/v1/repo-readme", {"repo": "QuincyGB/token-verdict"}, "5000"),
-    ):
-        r = client.post(path, json=payload)
-        assert r.status_code == 402, (path, r.text)
-        amounts = [a.get("amount") for a in r.json().get("accepts", [])]
-        assert amount in amounts, (path, r.text)
+    r = client.post("/v1/video-transcript", json={"video": "dQw4w9WgXcQ"})
+    assert r.status_code == 402
+    assert "5000" in [a.get("amount") for a in r.json().get("accepts", [])]
+    for path, payload in (("/v1/page-metadata", {"url": PAGE_URL}),
+                          ("/v1/feed-digest", {"url": PAGE_URL}),
+                          ("/v1/url-unshorten", {"url": PAGE_URL}),
+                          ("/v1/repo-readme", {"repo": "QuincyGB/token-verdict"})):
+        assert client.post(path, json=payload).status_code == 410, path
 
 
 def _http_env(monkeypatch, tmp_path):
@@ -390,7 +388,7 @@ def test_toolkit_pack_funds_the_new_shelf_singles(monkeypatch, tmp_path):
     assert body["transcript"].startswith("Welcome back.")
     assert body["pack_credits_remaining"] == 124
     offer_ids = [o["id"] for o in body["verdict_row_loop"]["offers"]]
-    assert "toolkit_pack" in offer_ids
+    assert "toolkit_pack" not in offer_ids  # pack sale pruned; redemption only
 
     r = client.post(
         "/v1/feed-digest",
@@ -402,14 +400,11 @@ def test_toolkit_pack_funds_the_new_shelf_singles(monkeypatch, tmp_path):
     assert body["pack_credits_remaining"] == 123
 
 
-def test_loop_block_utility_offer_covers_lane3_routes():
-    for route in ("/v1/video-transcript", "/v1/feed-digest"):
-        block = loop_offer.loop_offer(route=route)
-        ids = [o["id"] for o in block["offers"]]
-        assert "toolkit_pack" in ids, route
-        tk = next(o for o in block["offers"] if o["id"] == "toolkit_pack")
-        assert "/v1/video-transcript" in tk["terms"]["routes"]
-        assert "/v1/feed-digest" in tk["terms"]["routes"]
+
+def test_loop_block_never_upsells_pruned_toolkit_pack():
+    for route in ("/v1/video-transcript", "/v1/feed-digest", None):
+        ids = [o["id"] for o in loop_offer.loop_offer(route=route)["offers"]]
+        assert "toolkit_pack" not in ids, route
 
 
 # --- timedtext wire formats (json3 asked for; XML is YouTube's default) --

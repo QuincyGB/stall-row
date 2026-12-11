@@ -110,8 +110,11 @@ def build_card() -> dict:
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
         "fleet": {
-            "services": fleet.get("stall_count"),
-            "priced_routes": fleet.get("priced_route_count"),
+            # Counted from the routes actually listed (the signed
+            # bundle is regenerated VM-side after a prune; the card
+            # must never claim routes it does not list).
+            "services": len(index.get("stalls") or []) or fleet.get("stall_count"),
+            "priced_routes": len(routes),
         },
         "routes": routes,
     }

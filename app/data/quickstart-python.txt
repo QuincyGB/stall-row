@@ -129,12 +129,12 @@ signing the challenge's Base accept and retrying automatically:
   asyncio.run(main())
 
 Fleet Pass instead of per-call payment: buy POST $SR/v1/fleet-pass
-($5.00) or /v1/fleet-pass-20 ($20.00) through the same paid client,
+($5.00) through the same paid client,
 then call any fleet route with plain httpx and header
 X-Fleet-Pass: <pass_id> — each call debits that route's listed
 price. Balance free at POST /v1/fleet-pass/balance {"pass_id": ...}.
 
-Also on StallRow, $0.01 each, same paid client: POST /v1/sign-read
-{"url"} (parse a 402 challenge + SDK-compat verdict), POST
-/v1/score-book {"url"|"origin"|"pay_to"} (track record), POST
-/v1/guard {"url"} (one PROCEED / CAUTION / ABORT before you pay).
+Also on StallRow: POST /v1/guard {"url"} ($0.01, one PROCEED /
+CAUTION / ABORT before you pay an endpoint), POST
+/v1/company-lookup {"query"} ($0.03, SEC EDGAR + GLEIF + Wikidata
++ OpenAlex public company identity).

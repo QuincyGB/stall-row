@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 
-from .config import PRICE_UNITS, SOLANA_ACCEPT_PATHS, Settings, units_to_price
+from .config import PRICE_UNITS, PRUNED_ROUTES, SOLANA_ACCEPT_PATHS, Settings, units_to_price
 from .services.hosted_mcp import hosted_extension as hosted_mcp_extension
 from .services.nudge import nudge_extension
 
@@ -51,7 +51,7 @@ def _obj(props: dict, required: list[str]) -> dict:
 # in tests) and contain a "Use ... when" sentence.
 # ---------------------------------------------------------------------------
 
-ROUTES: dict[str, dict] = {
+_ALL_ROUTES: dict[str, dict] = {
     "/v1/wallet-snapshot": {
         "description": (
             "Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values."
@@ -3165,6 +3165,71 @@ ROUTES: dict[str, dict] = {
     },
 }
 
+
+_ALL_ROUTES["/v1/company-lookup"] = {
+    "description": (
+        "Company Lookup — resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence."
+    ),
+    "tags": ["company", "sec", "edgar", "gleif", "lei", "wikidata", "openalex", "entity-resolution", "agents"],
+    "input_schema": _obj(
+        {"query": _S, "country": _N}, ["query"]
+    ),
+    "input_example": {"query": "Apple Inc."},
+    "output_schema": _obj(
+        {
+            "query": _S, "country": _N,
+            "status": {"type": "string", "enum": ["matched", "ambiguous", "no_match"]},
+            "confidence": {"type": "number"}, "confidence_basis": _S,
+            "company": {"type": ["object", "null"], "properties": {
+                "name": _N, "lei": _N, "cik": _IN, "ticker": _N,
+                "jurisdiction": _N, "country": _N, "city": _N,
+                "legal_form": _N, "entity_status": _N,
+                "registration_status": _N, "sic": _N,
+                "sic_description": _N,
+                "exchanges": {"type": "array", "items": _S},
+                "wikidata_id": _N, "description": _N,
+                "openalex_id": _N, "website": _N, "works_count": _IN}},
+            "candidates": {"type": "array", "items": {"type": "object"}},
+            "sources": {"type": "array", "items": _obj(
+                {"source": _S, "status": _S, "candidates": _I, "detail": _N},
+                ["source", "status", "candidates"])},
+            "attribution": _S, "limits": _S, "checked_at": _S,
+        },
+        ["query", "status", "confidence", "company", "candidates", "sources", "attribution", "limits"],
+    ),
+    "output_example": {
+        "query": "Apple Inc.", "country": None, "status": "matched",
+        "confidence": 0.96,
+        "confidence_basis": "best name score 1.0 from gleif, 3 source(s) at or above 0.9",
+        "company": {
+            "name": "Apple Inc.", "lei": "HWUPKR0MPOU8FGXBT394",
+            "cik": 320193, "ticker": "AAPL", "jurisdiction": "US-CA",
+            "country": "US", "city": "Cupertino", "legal_form": None,
+            "entity_status": "ACTIVE", "registration_status": "ISSUED",
+            "sic": "3571", "sic_description": "Electronic Computers",
+            "exchanges": ["Nasdaq"], "wikidata_id": "Q312",
+            "description": "American multinational technology company",
+            "openalex_id": None, "website": None, "works_count": None},
+        "candidates": [{"source": "gleif", "name": "Apple Inc.", "score": 1.0, "lei": "HWUPKR0MPOU8FGXBT394"}],
+        "sources": [
+            {"source": "sec_edgar", "status": "ok", "candidates": 1, "detail": None},
+            {"source": "gleif", "status": "ok", "candidates": 1, "detail": None},
+            {"source": "wikidata", "status": "ok", "candidates": 1, "detail": None},
+            {"source": "openalex", "status": "ok", "candidates": 0, "detail": None}],
+        "attribution": "SEC EDGAR (public filings data), GLEIF LEI data, Wikidata (CC0), OpenAlex (CC0)",
+        "limits": "Public-registry identity only; absence is not proof a company does not exist.",
+        "checked_at": "2026-12-11T12:00:00+00:00",
+    },
+}
+
+# 2026-12-11 prune: sale/discovery carry only unpruned routes. The
+# full table stays above so one reprieved route returns by deleting
+# its line from config.REMOVED_ROUTES / HIDDEN_ROUTES.
+ROUTES: dict[str, dict] = {
+    path: route for path, route in _ALL_ROUTES.items()
+    if path not in PRUNED_ROUTES
+}
+
 # Round 6 item 11, verified in code 2026-12-10 (not assumed): the
 # pinned x402==2.25.0 FastAPI middleware cancels settlement when the
 # handler raises or answers >=400 ("Don't settle on error responses");
@@ -3201,13 +3266,12 @@ def fleet_pass_extension(
     """Fleet Pass value line for the 402 challenge (Next-20 item 13).
 
     Fleet Pass is the prepaid USDC balance sold HERE
-    (POST /v1/fleet-pass $5 / /v1/fleet-pass-20 $20, 90-day expiry)
+    (POST /v1/fleet-pass $5, 90-day expiry)
     that spends at list price on every per-call route across all
     five fleet stalls, debited per call from the pass balance when
     the buyer presents the pass id in the x-fleet-pass header.
-    StallRow routes additionally honor entitlement credits (one
-    credit per call): /v1/entitlement-pack $5 = 1,000 credits / 90
-    days, /v1/entitlement-pass $9 = 1,800 credits / 30 days. The
+    Existing entitlement credits are still honored (one credit
+    per call); entitlement issuance was pruned 2026-12-11. The
     line lives in its own challenge extension (the x402 v2
     extensions map is the protocol's extensibility point) rather
     than in resource.description, which CDP caps at 500 chars.
@@ -3230,15 +3294,12 @@ def fleet_pass_extension(
             "90-day expiry) spends at list price on every per-call "
             "route across all five fleet stalls, so at this route's "
             f"{price_display} list price a $5 pass covers {calls_5} "
-            f"calls and a $20 pass covers {calls_20} \u2014 this call is "
+            f"calls \u2014 this call is "
             "free with a Fleet Pass once you hold one. Present the "
             "pass id in the x-fleet-pass header instead of paying "
             "per call. Full pass catalogue + per-route math: GET "
             "https://stall-row-production.up.railway.app/fleet-pass. "
-            "On StallRow, entitlement credits also pay 1 credit per "
-            "call: $5 pack = 1,000 credits / 90 days (POST "
-            "/v1/entitlement-pack), $9 pass = 1,800 credits / 30 days "
-            "(POST /v1/entitlement-pass)."
+            "Existing entitlement credits are still honored, 1 per call."
         )
     else:
         line = (
@@ -3246,12 +3307,10 @@ def fleet_pass_extension(
             "prepaid credit (POST /v1/fleet-pass here, 90-day expiry) "
             "spends at list price on every per-call route across all five "
             f"fleet stalls; at this route's {price_display} list price a "
-            f"$5 pass covers {calls_5} calls and a $20 pass covers "
-            f"{calls_20}. Present the pass id in the x-fleet-pass header "
-            "instead of paying per call. On StallRow, entitlement credits "
-            "also pay 1 credit per call: $5 pack = 1,000 credits / 90 days "
-            "(POST /v1/entitlement-pack), $9 pass = 1,800 credits / 30 "
-            "days (POST /v1/entitlement-pass)."
+            f"$5 pass covers {calls_5} calls. Present the pass id "
+            "in the x-fleet-pass header "
+            "instead of paying per call. Existing entitlement credits "
+            "are still honored, 1 per call."
         )
     info = {
         "description": line,
@@ -3260,17 +3319,16 @@ def fleet_pass_extension(
         "landing": "GET https://stall-row-production.up.railway.app/fleet-pass",
         "pass_price_usd": "5.00",
         "pass_credit_usd": "5.00",
-        "working_pass_price_usd": "20.00",
         "expiry_days": 90,
         "debit": "list price per call, from pass balance",
         "header": "x-fleet-pass",
-        "entitlement": "StallRow also honors entitlement credits, 1 per call: pack $5 = 1,000 credits / 90 days; pass $9 = 1,800 credits / 30 days",
+        "entitlement": "Existing StallRow entitlement credits are still honored, 1 per call; new entitlement issuance was pruned 2026-12-11",
     }
     if pass_first:
         info["presentation"] = "pass_first"
         info["comparison"] = (
             f"per-call {price_display} vs $5 Fleet Pass covering "
-            f"{calls_5} calls of this route ($20 pass: {calls_20})"
+            f"{calls_5} calls of this route"
         )
     return {"info": info}
 
@@ -3456,8 +3514,8 @@ def x402_manifest(settings: Settings, base_url: str) -> dict:
             "reads (wallet snapshot, allowance audit, transaction decoder, "
             "gas oracle), a wallet trust verdict, fetch tools (YouTube "
             "search, page-to-Markdown, GitHub repo vitals), seller tools "
-            "(Bazaar price-check, agent-card smith), a digest of open "
-            "agent jobs, and scheduled change detection for x402 "
+            "(Bazaar price-check, agent-card smith), company lookup "
+            "(SEC/GLEIF/Wikidata/OpenAlex), and scheduled change detection for x402 "
             "resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest "
             "fact mid-task and cannot run the source itself."
         ),
@@ -3496,7 +3554,7 @@ CARD_PROVIDER = {"organization": "Verdict Row", "url": "https://github.com/Quinc
 # server's tool list predates the utility routes joining the pack
 # family and is refreshed separately) plus the free
 # Recheck feed v2 read. The HOSTED streamable-HTTP endpoint (POST /mcp,
-# app/services/hosted_mcp.py — the fleet's 25 cheap tools for runtimes
+# app/services/hosted_mcp.py — the fleet's cheap tools for runtimes
 # that cannot spawn stdio) rides additively as this block's "hosted"
 # entry in the manifest extensions only, so the name / manifest the
 # registry compiler checks stay exactly here.
@@ -3677,15 +3735,6 @@ def skill_md(settings: Settings, base_url: str) -> str:
         "call. Check a pack's balance free at POST "
         "/v1/recheck/pack-balance.",
         "",
-         "Toolkit Pack: buy POST /v1/toolkit/pack once ($0.10 = 125 "
-        "calls spendable on Sign Reader, Score Book, Guard, Tube "
-        "Search, Page to Markdown, or Video Details in any mix — the "
-        "pack binds to the toolkit family, not one target — 90-day "
-        "expiry), then call those routes with the pack id in "
-        "the body (pack_id) or the X-Toolkit-Pack header to spend "
-        "credits instead of paying per call. Check the balance free "
-        "at POST /v1/toolkit/pack-balance.",
-        "",
         "Fleet Pass: buy POST /v1/fleet-pass once ($5.00 = a $5.00 "
         "USD balance, 90-day expiry) and spend it on ANY paid route "
         "across all five fleet services (Token Verdict, RouteVerdict, "
@@ -3753,18 +3802,15 @@ def skill_md(settings: Settings, base_url: str) -> str:
         "the pass. Read state via POST /v1/watchlist/status.",
         "",
         "Index Subscription: register POST /v1/index/subscribe "
-        "(free) with the same filters POST /v1/index/changes accepts "
-        "(resource_contains, pay_to, service_name, network), a "
+        "(free) with catalog filters (resource_contains, pay_to, "
+        "service_name, network), a "
         "webhook, and a Fleet Pass — each new catalog snapshot's "
         "filtered diff (empty diffs included, as the feed's "
         "heartbeat) is POSTed to your webhook. The first evaluation "
         "is a free silent baseline; each later evaluation debits "
-        "$0.03 from the pass — the listed price of one "
-        "/v1/index/changes call. Run one now via POST "
+        "$0.03 from the pass. Run one now via POST "
         "/v1/index/subscription/run; read state via POST "
-        "/v1/index/subscription/status. A $20 Fleet Pass v2 (POST "
-        "/v1/fleet-pass-20, same ledger and 90-day expiry, debits at "
-        "listed prices) funds longer subscriptions.",
+        "/v1/index/subscription/status.",
         "",
         "Index Subscription v2: subscriptions can slice per "
         "catalogue — pass catalogue=\"cdp_bazaar\" (the catalogue "
@@ -3779,52 +3825,10 @@ def skill_md(settings: Settings, base_url: str) -> str:
         "catalogue, webhook_url, email — a named field set to null "
         "clears it). v1 registrations keep working unchanged.",
         "",
-        "Alert Pack: buy POST /v1/alert-pack once ($0.10 = 10 change "
-        "alerts on ONE wallet or token, 90-day expiry) — the prepaid, "
-        "finite form of an Index Subscription. Evaluations ride the "
-        "same snapshot machinery: first evaluation is a silent "
-        "baseline, each later change event for the target consumes "
-        "one alert, pushed to the pack's webhook when registered "
-        "and always recorded. Read the balance + full alert history "
-        "free at POST /v1/alert-pack/balance; run one evaluation "
-        "now via POST /v1/alert-pack/run.",
-        "",
-        "Watch Subscription: buy POST /v1/watch-subscription once "
-        "($0.30 = 10 recurring checks, 90-day expiry) — the "
-        "subscription form of the fleet's watch one-shots. "
-        "watch_kind 'contract' watches one Base contract via "
-        "LockSmith's contract-watch, 'approval' watches one Base "
-        "wallet's approvals via LockSmith's approval-watch, and "
-        "'verdict' watches one token via Token Verdict's "
-        "verdict-watch (chain base / ethereum / solana). Each check "
-        "costs exactly the $0.03 one-shot list price, prepaid; the "
-        "first check establishes the engine baseline free, later "
-        "checks run every interval_hours (1–168, default 24), and "
-        "only a CHANGED check is delivered — pushed to the "
-        "subscription's webhook when registered and always "
-        "recorded. Read status + the full delivery history free at "
-        "POST /v1/watch-subscription/status; run one check now via "
-        "POST /v1/watch-subscription/run; cancel (terminal) via "
-        "POST /v1/watch-subscription/cancel.",
-        "",
-        "Counterparty Report tiers: the standard report ($0.10) "
-        "screens its subject against TWO independent flag sources "
-        "(the bundled OFAC SDN snapshot and the GoPlus "
-        "address-security dataset, cited per address). A buyer who "
-        "bought a report for the same payTo within 7 days re-runs "
-        "it for $0.05 at POST /v1/counterparty-report/refresh "
-        "(ineligible calls answer 403 and do not settle). Screening "
-        "a shortlist costs a flat $0.50 for up to 10 wallets at "
-        "POST /v1/counterparty-report/batch ($0.05/report volume "
-        "price).",
-        "",
-        "Recheck Plus: POST /v1/recheck/plus ($0.03) is Recheck "
-        "plus a funding-source trace — the target's payTo, its "
-        "first funders and major inbound sources from sampled "
-        "transfers. Orchestrate Deep: POST /v1/orchestrate/deep "
-        "($0.25) runs every stall's check plus the Counterparty "
-        "Report on one target and returns one overall verdict "
-        "(AVOID / CAUTION / PROCEED) with reasons.",
+        "Counterparty Report: the standard report ($0.10) screens "
+        "its subject against TWO independent flag sources (the "
+        "bundled OFAC SDN snapshot and the GoPlus address-security "
+        "dataset, cited per address).",
         "",
         "Index History: POST /v1/index/history ($0.01, or funded "
         "from a Fleet Pass at the same price) reads the Index as a "
@@ -3898,8 +3902,8 @@ def skill_md(settings: Settings, base_url: str) -> str:
         f"- `GET {base_url}/v1/fleet-card` — Fleet Card: the whole fleet in one free call — every priced route (all five stalls) with service, method, path, price, short description and a worked input example where carried, as machine-readable JSON",
         f"- `GET {base_url}/.well-known/a2a-agent-card.json` — A2A agent card (registry-generated dialect twin of /.well-known/agent-card.json: skills mirror the priced routes at their registry prices, free)",
         f"- `GET {base_url}/llms-full.txt` — llms-full.txt, the long-form companion to llms.txt (full route docs with worked request/response examples, pack mechanics, Recheck feed + hash-chain spec, watch/corrections policy; generated from the fleet route registry, free)",
-        f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (sign-read / score-book / guard included) plus the free Recheck feed read",
-        f"- Hosted MCP (streamable HTTP, no local install): `POST {base_url}/mcp` — the fleet's 25 cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
+        f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (guard included) plus the free Recheck feed read",
+        f"- Hosted MCP (streamable HTTP, no local install): `POST {base_url}/mcp` — the fleet's cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
         "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row-production.up.railway.app/quickstart/curl · https://stall-row-production.up.railway.app/quickstart/python · https://stall-row-production.up.railway.app/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
         "- Verdict Row Public Changelog: https://stall-row-production.up.railway.app/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row-production.up.railway.app/changelog.json)",
         "- Verdict Row Tools Index: https://stall-row-production.up.railway.app/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row-production.up.railway.app/tools.json",
@@ -3966,15 +3970,6 @@ def llms_txt(settings: Settings, base_url: str) -> str:
                 "POST /v1/recheck/pack-balance. Exhausted packs return 402 — they",
                 "never fall back to per-call billing. Renewal is a new pack purchase.",
             ]
-        if path == "/v1/toolkit/pack":
-            lines += [
-                "Inspector loop? The Toolkit Pack is the default: $0.10 = 125 calls",
-                "spendable on Sign Reader, Score Book, Guard, Tube Search, Page to",
-                "Markdown, or Video Details in any mix for 90 days ($0.0008/call).",
-                "Spend with pack_id on those routes; check",
-                "the balance free at POST /v1/toolkit/pack-balance. Exhausted packs",
-                "return 402 — they never fall back to per-call billing.",
-            ]
     lines += [
         f"- GET {base_url}/quote — free price quote",
         f"- GET {base_url}/health — free liveness check",
@@ -3986,8 +3981,8 @@ def llms_txt(settings: Settings, base_url: str) -> str:
         f"- GET {base_url}/v1/fleet-card — Fleet Card: the whole fleet in one free call (every priced route on all five stalls: service, method, path, price, short description, worked input example where carried; machine-readable JSON, free)",
         f"- GET {base_url}/.well-known/a2a-agent-card.json — A2A agent card (registry-generated dialect twin of /.well-known/agent-card.json: skills mirror the priced routes at their registry prices, free)",
         f"- GET {base_url}/llms-full.txt — llms-full.txt, the long-form companion to llms.txt (full route docs with worked request/response examples, pack mechanics, Recheck feed + hash-chain spec, watch/corrections policy; generated from the fleet route registry, free)",
-        f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (sign-read / score-book / guard included) plus the free Recheck feed read",
-        f"- Hosted MCP (streamable HTTP, no local install): POST {base_url}/mcp — the fleet's 25 cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
+        f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (guard included) plus the free Recheck feed read",
+        f"- Hosted MCP (streamable HTTP, no local install): POST {base_url}/mcp — the fleet's cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
         "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row-production.up.railway.app/quickstart/curl · https://stall-row-production.up.railway.app/quickstart/python · https://stall-row-production.up.railway.app/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
         "- Verdict Row Public Changelog: https://stall-row-production.up.railway.app/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row-production.up.railway.app/changelog.json)",
         "- Verdict Row Tools Index: https://stall-row-production.up.railway.app/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row-production.up.railway.app/tools.json",

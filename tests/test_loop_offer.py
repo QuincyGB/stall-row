@@ -54,9 +54,7 @@ def test_block_terms_match_the_enforcing_constants():
     assert fpass["price_usd"] == fleetpass.PASS_PRICE_UNITS / 1_000_000 == 5.0
     assert fpass["terms"]["ttl_days"] == fleetpass.PASS_TTL_DAYS == 90
 
-    fpass20 = offers["fleet_pass_20"]
-    assert fpass20["route"] == "/v1/fleet-pass-20"
-    assert fpass20["price_usd"] == fleetpass.PASS_V2_PRICE_UNITS / 1_000_000 == 20.0
+    assert "fleet_pass_20" not in offers  # pruned 2026-12-11
 
     feed = offers["recheck_feed"]
     assert feed["route"] == "/v1/recheck/feed"

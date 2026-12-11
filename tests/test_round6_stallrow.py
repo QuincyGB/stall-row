@@ -9,8 +9,8 @@ from app.services import deliveryledger as dl
 from app.services.response_upgrades import attach_upgrades, next_calls
 
 
-def test_phrase_all_57_under_cap():
-    assert len(ROUTES) == 57
+def test_phrase_all_31_under_cap():
+    assert len(ROUTES) == 31
     for r in ROUTES.values():
         assert r["description"].endswith("Handler errors unsettled.")
         assert len(r["description"]) < 500
@@ -18,7 +18,7 @@ def test_phrase_all_57_under_cap():
 
 def test_tube_tags_five_specific_first():
     for p in ("/v1/tube-search", "/v1/video-details",
-              "/v1/video-transcript", "/v1/tube-search/batch"):
+              "/v1/video-transcript"):
         assert len(ROUTES[p]["tags"]) == 5
     assert ROUTES["/v1/tube-search"]["tags"][0] == "youtube-search"
 
@@ -28,7 +28,7 @@ def test_tube_funnel_every_delivery():
     calls = next_calls(r, "/v1/tube-search")
     assert [c["path"] for c in calls] == [
         "/v1/video-details", "/v1/video-transcript",
-        "/v1/tube-search/batch", "/v1/toolkit/pack"]
+        ]
     assert calls[0]["shortlist_video_ids"] == ["a", "b"]
     assert calls[0]["body_example"] == {"video": "a"}
     assert calls[0]["price_usd"] == 0.005
@@ -69,7 +69,7 @@ def test_discovery_cache_etag_304_and_openapi_schemas():
         doc = c.get("/openapi.json").json()
         disc = c.get("/.well-known/x402").json()
     assert sum("Handler errors unsettled." in x.get("description", "")
-               for x in disc["resources"]) == 57
+               for x in disc["resources"]) == 31
     for path in PRICE_UNITS:
         op = doc["paths"][path]["post"]
         schema = op["responses"]["200"]["content"]["application/json"]["schema"]
@@ -77,8 +77,7 @@ def test_discovery_cache_etag_304_and_openapi_schemas():
         assert schema == route_extension(path)["info"]["output"]["schema"]
         assert "requestBody" in op, path
         assert op["requestBody"]["content"]["application/json"]["schema"], path
-    for path in ("/v1/toolkit/pack", "/v1/fleet-pass", "/v1/entitlement-pass",
-                 "/v1/entitlement-pack", "/v1/fleet-pass-20"):
+    for path in ("/v1/fleet-pass",):
         rb = doc["paths"][path]["post"]["requestBody"]
         assert rb["required"] is False
         assert rb["content"]["application/json"]["schema"]["type"] == "object"

@@ -27,8 +27,8 @@ CASES = {
     "/v1/gas-oracle": {},
     "/v1/recheck": {"url": "https://www.x402.org/"},
     "/v1/fleet-check": {"origins": ["https://www.x402.org"]},
-    "/v1/ledger-dataset": {},
-    "/v1/toolkit/pack": {},
+    "/v1/ledger-dataset/full": {},
+    "/v1/company-lookup": {"query": "Apple Inc."},
 }
 
 

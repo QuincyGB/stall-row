@@ -77,7 +77,7 @@ CODE_PREFIX = "comeback_"
 # The routes the comeback price applies to: the radar's home
 # routes — Recheck is the monitoring-loop product the quiet buyers
 # were buying, and its Plus tier rides along.
-COMEBACK_ROUTES = ("/v1/recheck", "/v1/recheck/plus")
+COMEBACK_ROUTES = ("/v1/recheck",)  # recheck/plus pruned 2026-12-11
 
 
 def list_units(route: str) -> int:
@@ -131,10 +131,9 @@ def extension() -> dict:
         "quiet-buyer flag), its return delivery carries a one-call "
         "comeback code in its own paid delivery's repeat-buyer "
         f"block. Present the code in the {CODE_HEADER} header on "
-        "POST /v1/recheck or "
-        "POST /v1/recheck/plus and that call is charged at the "
-        "comeback price — half list ($0.0025 instead of $0.005; "
-        "$0.015 instead of $0.03) — paid from the comeback credit, "
+        "POST /v1/recheck and that call is charged at the "
+        "comeback price — half list ($0.0025 instead of $0.005) "
+        "— paid from the comeback credit, "
         "no per-call payment for that call. Codes are bound to the "
         f"wallet they were issued to, single-use, {CODE_TTL_DAYS}-day "
         "expiry; an invalid code is refused, never silently charged "

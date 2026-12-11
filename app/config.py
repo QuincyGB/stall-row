@@ -1,4 +1,4 @@
-"""Settings for the stall-row x402 service (one deployment, 42 paid routes)."""
+"""Settings for the stall-row x402 service (one deployment, 31 paid routes)."""
 
 from __future__ import annotations
 
@@ -25,19 +25,18 @@ SOLANA_OWNER_WALLET = "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
 SOLANA_USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 # The only routes on the row that also accept Solana USDC: the two
-# Fleet Check routes and the two Counterparty Report routes. They gain
+# Fleet Check routes and the Counterparty Report. They gain
 # a second accept, not a sibling route — the priced route count does
 # not move. Per-route Solana pricing needs no separate table: the
 # accepts builder prices every Solana accept from settings.prices[path]
 # (derived from PRICE_UNITS below), so each route's Solana accept
 # carries that route's own price — $0.10 for /v1/counterparty-report,
-# $0.25 for /v1/counterparty-report/deep.
+# (the deep tier was pruned 2026-12-11).
 SOLANA_ACCEPT_PATHS = frozenset(
     {
         "/v1/fleet-check",
         "/v1/fleet-check/pack",
         "/v1/counterparty-report",
-        "/v1/counterparty-report/deep",
     }
 )
 
@@ -82,7 +81,7 @@ CDP_DISCOVERY_RESOURCES_URL = (
 
 # Route prices in USDC smallest units (6 decimals) — the single source of
 # truth; discovery.py renders the "$x.xx" strings from these.
-PRICE_UNITS: dict[str, int] = {
+_PRICE_CATALOG: dict[str, int] = {
     "/v1/wallet-snapshot": 5_000,      # $0.005
     "/v1/allowance-audit": 5_000,      # $0.005
     "/v1/tx-decoder": 5_000,           # $0.005 — pricing test 2026-12-08: $0.005 floor (Round 3 item 10)
@@ -140,6 +139,41 @@ PRICE_UNITS: dict[str, int] = {
     "/v1/ledger-dataset/full": 100_000,   # $0.10 — Ledger Dataset (full): per-route records (dataset band, price card 2026-10-30)
     "/v1/physical": 30_000,            # $0.03 — Inspector Physical: sign + book + guard + recheck on one target, one call (singles sum $0.075)
     "/v1/payto-pin/verify": 10_000,    # $0.01 — PayTo Pin verify: live payTo set vs the pin's first-seen set (new-check-tool band)
+    "/v1/company-lookup": 30_000,      # $0.03 — Company Lookup: SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read (2026-12-11)
+}
+
+# --- 2026-12-11 route prune --------------------------------------------------
+# Owner order: get rid of routes we don't need (audit: 20 remove + 7
+# hide on StallRow, 57 -> 30 for sale, plus company-lookup = 31).
+# REMOVED routes leave sale and discovery; HIDDEN routes also leave
+# sale and discovery but their handlers/services stay for internal
+# legs and existing pack/pass/entitlement redemption. The catalog
+# above keeps every historical price and the handlers stay in the
+# tree behind main.py's prune gate, so reprieving ONE route is one
+# line deleted from a set below (plus regenerating the data
+# surfaces) — never a rebuild. PRICE_UNITS, discovery.ROUTES, the
+# paywall, OpenAPI and the Fleet Pass price table all derive from
+# these sets, and a pruned route fails closed (410, no debit).
+REMOVED_ROUTES = frozenset({
+    "/v1/agent-card-verify", "/v1/alert-pack",
+    "/v1/counterparty-report/batch", "/v1/counterparty-report/deep",
+    "/v1/counterparty-report/refresh", "/v1/grade-my-stall",
+    "/v1/index/changes", "/v1/job-scout", "/v1/ledger-dataset",
+    "/v1/orchestrate/deep", "/v1/page-metadata",
+    "/v1/page-to-markdown/batch", "/v1/physical", "/v1/pre-trade-guard",
+    "/v1/recheck/plus", "/v1/repo-readme", "/v1/toolkit/pack",
+    "/v1/tube-search/batch", "/v1/url-unshorten", "/v1/watch-subscription",
+})
+HIDDEN_ROUTES = frozenset({
+    "/v1/sign-read", "/v1/score-book", "/v1/flagged-paytos",
+    "/v1/feed-digest", "/v1/entitlement-pack", "/v1/entitlement-pass",
+    "/v1/fleet-pass-20",
+})
+PRUNED_ROUTES = REMOVED_ROUTES | HIDDEN_ROUTES
+
+PRICE_UNITS: dict[str, int] = {
+    path: units for path, units in _PRICE_CATALOG.items()
+    if path not in PRUNED_ROUTES
 }
 
 

@@ -174,14 +174,9 @@ def test_recheck_drifted_schema_scenario():
     assert body["current"]["schema_hash"] == DRIFTED_SCHEMA_HASH
 
 
-def test_sign_read_rotated_payto_scenario():
-    body = client.post(
-        "/sandbox/v1/sign-read",
-        json={"url": URL},
-        headers={"X-Sandbox-Scenario": "rotated_payto"},
-    ).json()
-    assert body["sandbox_scenario_applied"] is True
-    assert body["accepts"][0]["payTo"] == ROTATED_PAYTO
+
+def test_sign_read_rotated_payto_scenario_pruned():
+    assert client.post("/sandbox/v1/sign-read", json={"url": URL}).status_code == 410
 
 
 def test_guard_flagged_wallet_scenario():
@@ -196,14 +191,9 @@ def test_guard_flagged_wallet_scenario():
     assert body["verdict"] == "CAUTION"  # fixture verdict, unchanged
 
 
-def test_pre_trade_guard_flagged_wallet_scenario():
-    body = client.post(
-        "/sandbox/v1/pre-trade-guard",
-        json={"resource": URL, "pay_to": ADDR},
-        headers={"X-Sandbox-Scenario": "flagged_wallet"},
-    ).json()
-    assert body["sandbox_scenario_applied"] is True
-    assert body["pay_to"] == FLAGGED_PAYTO
+
+def test_pre_trade_guard_flagged_wallet_scenario_pruned():
+    assert client.post("/sandbox/v1/pre-trade-guard", json={"resource": URL, "pay_to": ADDR}).status_code == 410
 
 
 def test_tube_search_rotated_payto_scenario_does_not_apply():

@@ -20,7 +20,7 @@ import app.main as main
 from app.services import recheck
 from app.services.recheck import PackError
 
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 WEB_URL = "https://93.184.216.34/story"
 OTHER_URL = "https://93.184.216.34/other"
 

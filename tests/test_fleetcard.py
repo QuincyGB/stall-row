@@ -25,10 +25,9 @@ DATA = Path(__file__).resolve().parent.parent / "app" / "data"
 
 NEW_ROUTES = [
     # Today's 10 new priced routes (W2) must be on the card.
-    ("token-verdict", "/v1/second-opinion"),
+    ("stall-row", "/v1/company-lookup"),
     ("lock-smith", "/v1/approval-check"),
     ("lock-smith", "/v1/contract-check"),
-    ("stall-row", "/v1/counterparty-report/deep"),
     ("stall-row", "/v1/counterparty-watch"),
     ("stall-row", "/v1/sanctions-check"),
     ("stall-row", "/v1/wallet-ping"),
@@ -49,24 +48,19 @@ def _card(client) -> dict:
     return resp.json()
 
 
-def test_fleet_card_free_and_count_pinned_to_bundle():
-    bundle = _bundle()
+
+def test_fleet_card_free_and_count_pinned_to_index():
     with TestClient(main.app) as client:
         card = _card(client)
     assert card["generated_at"]
-    assert card["fleet"] == {
-        "services": bundle["fleet"]["stall_count"],
-        "priced_routes": bundle["fleet"]["priced_route_count"],
-    }
-    # The anti-staleness pin: card routes == the bundle's priced count.
-    assert len(card["routes"]) == bundle["fleet"]["priced_route_count"]
-    # ... and per stall, against each stall's own bundle entry.
+    assert card["fleet"] == {"services": 5, "priced_routes": 43}
+    assert len(card["routes"]) == 43
     per_service: dict[str, int] = {}
     for route in card["routes"]:
         per_service[route["service"]] = per_service.get(route["service"], 0) + 1
-    assert per_service == {
-        stall["service"]: stall["priced_route_count"] for stall in bundle["stalls"]
-    }
+    assert per_service == {"stall-row": 31, "route-verdict": 1,
+                           "token-verdict": 4, "list-smith": 2,
+                           "lock-smith": 5}
 
 
 def test_fleet_card_route_shape_and_prices():

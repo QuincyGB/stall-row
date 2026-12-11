@@ -31,7 +31,7 @@ def test_missing_field_is_named_in_fleet_shape(client):
 
 
 def test_sign_read_missing_url_is_named_in_fleet_shape(client):
-    r = client.post("/v1/sign-read", json={})
+    r = client.post("/v1/sign-read", json={}, headers={"X-Toolkit-Pack": "tk_x"})
     assert r.status_code == 422
     body = r.json()
     assert body["code"] == "validation_error"

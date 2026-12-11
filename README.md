@@ -1,6 +1,6 @@
 # StallRow — a row of x402 micro-services in one deployment
 
-Thirty-three small paid endpoints under one roof, one facilitator
+Thirty-one small paid endpoints under one roof, one facilitator
 configuration, one Railway service. The strategy is a portfolio: many
 real stalls, each independently priced, listed, and settled, expecting
 one or two to hit — instead of betting the season on a single route.
@@ -12,6 +12,12 @@ authentication** (x402 v2, exact scheme, USDC on Base).
 
 ## The row
 
+2026-12-11 route prune: 57 priced routes → 31 for sale (20 removed,
+7 hidden with handlers retained for internal/redemption use, plus
+company-lookup). Pruned routes fail closed with 410 and no debit;
+see `/changelog.json` for the retirement entries. The live priced
+list is always `GET /quote` / `/.well-known/x402`.
+
 | Route | Price | What it does |
 |---|---|---|
 | `POST /v1/wallet-snapshot` | $0.005 | Base wallet: ETH balance, top token holdings, first/last activity, nonce |
@@ -21,15 +27,11 @@ authentication** (x402 v2, exact scheme, USDC on Base).
 | `POST /v1/wallet-verdict` | $0.02 | SAFE/CAUTION/AVOID: OFAC match, wallet age, activity, poisoning scan |
 | `POST /v1/tube-search` | $0.005 | YouTube search results as JSON (public page scrape, no API key) |
 | `POST /v1/page-to-markdown` | $0.005 | One page → clean Markdown (SSRF-guarded) |
+| `POST /v1/company-lookup` | $0.03 | Company identity from SEC EDGAR + GLEIF + Wikidata + OpenAlex: LEI/CIK/ticker, jurisdiction, status, confidence; ambiguous/no-match stated plainly |
 | `POST /v1/repo-vitals` | $0.005 | GitHub repo vitals + health score |
 | `POST /v1/video-transcript` | $0.005 | One YouTube video's full caption text with timed segments (Toolkit Pack credit OK) |
-| `POST /v1/page-metadata` | $0.005 | One page's title / description / canonical / OpenGraph + heading outline |
-| `POST /v1/feed-digest` | $0.01 | One RSS/Atom feed's newest items normalized + a Markdown digest (Toolkit Pack credit OK) |
-| `POST /v1/url-unshorten` | $0.005 | A URL's full redirect chain, SSRF-checked hop by hop, + the final URL report |
-| `POST /v1/repo-readme` | $0.005 | One GitHub repo's README as Markdown |
 | `POST /v1/price-check` | $0.03 | Live CDP Bazaar comps + a recommended listing price |
 | `POST /v1/card-smith` | $0.03 | Generate/grade `agent-card.json` for A2A/AgentWorld registries |
-| `POST /v1/job-scout` | $0.03 | Digest of open agent jobs from our own marketplace sweeps |
 | `POST /v1/recheck` | $0.005 | Scheduled change detection: BASELINE / UNCHANGED / CHANGED diff for one x402 resource or web page, probed unpaid |
 | `POST /v1/index/history` | $0.01 | Verdict Index History: first-seen / delisted / relisted / price-payTo changes across ALL retained catalog snapshots (Next-20 #6) |
 | `GET /v1/drift/feed` | free first 100 events, then $0.005/event from a Fleet Pass | Drift Event Feed: payTo rotations, amount/terms + schema/description drift from Index diffs + patrol records, hash-chained cursor feed (Next-20 #8) |

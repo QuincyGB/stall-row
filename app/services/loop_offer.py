@@ -137,10 +137,7 @@ UTILITY_ROUTES = frozenset(
         "/v1/tube-search",
         "/v1/page-to-markdown",
         "/v1/video-details",
-        "/v1/tube-search/batch",
-        "/v1/page-to-markdown/batch",
         "/v1/video-transcript",
-        "/v1/feed-digest",
     }
 )
 
@@ -228,9 +225,9 @@ def _comeback_offer(payer: dict) -> dict | None:
         f"{comeback_svc.QUIET_DAYS}+ days after repeat purchases, so "
         "this delivery carries a comeback code: present it in the "
         f"{comeback_svc.CODE_HEADER} header on your next POST "
-        "/v1/recheck or /v1/recheck/plus and that call is charged "
-        "at half list ($0.0025 instead of $0.005; $0.015 instead of "
-        "$0.03), paid from the comeback credit — no per-call "
+        "/v1/recheck and that call is charged "
+        "at half list ($0.0025 instead of $0.005), paid from the "
+        "comeback credit — no per-call "
         "payment for that call. Single-use, bound to this wallet, "
         f"expires {code['expires_at']}."
     )
@@ -260,7 +257,7 @@ NUDGE_ROUTES = frozenset({"/v1/recheck", "/v1/tube-search"})
 # the subscription itself covers the fleet's three $0.03 watch
 # one-shots (services/watchsubs.py).
 WATCH_ONESHOT_ROUTES = frozenset(
-    {"/v1/recheck", "/v1/recheck/plus", "/v1/counterparty-watch"}
+    {"/v1/recheck", "/v1/counterparty-watch"}
 )
 
 
@@ -292,18 +289,18 @@ def _first_purchase_nudge(payer: dict, route: str | None) -> dict | None:
                 ),
             },
             {
-                "route": "/v1/index/changes",
-                "price_usd": _usd(PRICE_UNITS["/v1/index/changes"]),
-                "deep_link": link("/v1/index/changes"),
-                "why": "the change feed this check reads from",
+                "route": "/v1/index/history",
+                "price_usd": _usd(PRICE_UNITS["/v1/index/history"]),
+                "deep_link": link("/v1/index/history"),
+                "why": "the index history this check reads from",
             },
         ]
         message = (
             "First purchase at this stall — buyers who check once "
             f"usually check again: the Recheck pack does "
             f"{recheck_svc.PACK_CREDITS} checks for ${pack_usd:.2f} "
-            f"(${per_check:.4f} a check), and /v1/index/changes "
-            "carries the change feed this check reads from."
+            f"(${per_check:.4f} a check), and /v1/index/history "
+            "carries the index history this check reads from."
         )
     else:  # /v1/tube-search
         suggested = [
@@ -316,14 +313,12 @@ def _first_purchase_nudge(payer: dict, route: str | None) -> dict | None:
             for r, w in (
                 ("/v1/video-transcript", "the transcript for a result you just found"),
                 ("/v1/video-details", "the full details for a result you just found"),
-                ("/v1/tube-search/batch", "many queries in one call, for batch buyers"),
             )
         ]
         message = (
             "First purchase at this stall — you searched; the "
             "transcript and details for a result are on the same "
-            "shelf, and tube-search/batch takes many queries in "
-            "one call."
+            "shelf."
         )
     return {
         "nudge_version": 1,
@@ -525,21 +520,6 @@ def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
                 },
             },
             {
-                "id": "fleet_pass_20",
-                "route": "/v1/fleet-pass-20",
-                "method": "POST",
-                "price_usd": _usd(fleetpass_svc.PASS_V2_PRICE_UNITS),
-                "what_it_is": (
-                    "The $20 Fleet Pass: the same prepaid balance "
-                    "ledger and terms as /v1/fleet-pass, sized as a "
-                    "framework working balance."
-                ),
-                "terms": {
-                    "ttl_days": fleetpass_svc.PASS_TTL_DAYS,
-                    "balance_route": "/v1/fleet-pass/balance",
-                },
-            },
-            {
                 "id": "recheck_feed",
                 "route": "/v1/recheck/feed",
                 "method": "GET",
@@ -553,10 +533,9 @@ def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
             },
         ],
     }
-    if route in UTILITY_ROUTES:
-        block["offers"].append(_toolkit_pack_offer())
-    if route in WATCH_ONESHOT_ROUTES:
-        block["watch_subscription_offer"] = _watch_subscription_offer(payer)
+    # 2026-12-11 prune: toolkit pack and watch subscription are off
+    # sale, so their offers are no longer attached (the builders
+    # above stay for an easy reprieve; existing credits redeem).
     if payer is not None and payer.get("is_first_purchase"):
         # Item 19: a first-ever delivery carries the nudge INSTEAD
         # of any returning-payer section — no payer sees both.
@@ -565,8 +544,6 @@ def loop_offer(payer: dict | None = None, route: str | None = None) -> dict:
             block["first_purchase_nudge"] = nudge
     elif payer is not None:
         block["returning_payer"] = _returning_payer_block(payer, route)
-        if route in UTILITY_ROUTES:
-            block["returning_payer"]["utility_offer"] = _utility_offer(payer)
         comeback_offer = _comeback_offer(payer)
         if comeback_offer is not None:
             block["returning_payer"]["comeback_offer"] = comeback_offer

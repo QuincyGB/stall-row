@@ -18,7 +18,7 @@ import app.main as main
 from app.services import fleetpass, recheck
 from app.services.recheck import PackError
 
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 WEB_URL = "https://93.184.216.34/story"
 
 
@@ -244,12 +244,7 @@ def test_mint_pass_v2_denomination(store):
     assert debit["balance_units"] == 20_000_000 - 100_000
 
 
-def test_fleet_pass_20_unpaid_402(http_env):
+
+def test_fleet_pass_20_pruned_410(http_env):
     client = TestClient(main.app, raise_server_exceptions=False)
-    r = client.post("/v1/fleet-pass-20", json={})
-    assert r.status_code == 402
-    required = r.headers.get("payment-required")
-    assert required
-    challenge = json.loads(base64.b64decode(required))
-    amounts = {a["amount"] for a in challenge["accepts"]}
-    assert "20000000" in amounts
+    assert client.post("/v1/fleet-pass-20", json={}).status_code == 410

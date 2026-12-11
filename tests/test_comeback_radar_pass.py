@@ -83,10 +83,10 @@ def _settled_client(monkeypatch, tmp_path, wallet=WALLET):
 
 
 def _score_book(client):
-    return client.post("/v1/score-book", json={"pay_to": WALLET})
+    return client.post("/v1/sanctions-check", json={"address": WALLET})
 
 
-def _seed(store, wallet, calls, age_days, route="/v1/score-book"):
+def _seed(store, wallet, calls, age_days, route="/v1/sanctions-check"):
     now = time.time()
     for i in range(calls):
         store.record_payer_delivery(
@@ -100,8 +100,7 @@ def _seed(store, wallet, calls, age_days, route="/v1/score-book"):
 def test_comeback_prices_are_half_list():
     assert comeback.list_units("/v1/recheck") == 5_000
     assert comeback.comeback_units("/v1/recheck") == 2_500
-    assert comeback.list_units("/v1/recheck/plus") == 30_000
-    assert comeback.comeback_units("/v1/recheck/plus") == 15_000
+    assert comeback.COMEBACK_ROUTES == ("/v1/recheck",)
     for route in comeback.COMEBACK_ROUTES:
         assert comeback.comeback_units(route) * 2 == PRICE_UNITS[route]
 
@@ -163,13 +162,13 @@ def test_spend_refusals(store):
 
 def test_refund_restores_code(store):
     code = store.mint_comeback_code(WALLET)["code"]
-    red = store.spend_comeback_code(code, "/v1/recheck/plus")
-    assert red["comeback_units"] == 15_000
+    red = store.spend_comeback_code(code, "/v1/recheck")
+    assert red["comeback_units"] == 2_500
     assert store.refund_comeback_redemption(red["redemption_id"]) is True
     assert store.get_comeback_code(code)["redeemed"] is False
     assert store.refund_comeback_redemption(red["redemption_id"]) is False
     # And the restored code spends again.
-    store.spend_comeback_code(code, "/v1/recheck/plus")
+    store.spend_comeback_code(code, "/v1/recheck")
 
 
 # --- delivery layer: issuance + second-purchase offer ----------------------
@@ -184,7 +183,6 @@ def test_quiet_returning_wallet_gets_code_in_its_delivery(monkeypatch, tmp_path)
     assert offer["code"] == fresh.live_comeback_code(WALLET)["code"]
     assert offer["header"] == "x-comeback-code"
     assert offer["routes"]["/v1/recheck"] == {"list_usd": 0.005, "comeback_usd": 0.0025}
-    assert offer["routes"]["/v1/recheck/plus"] == {"list_usd": 0.03, "comeback_usd": 0.015}
     # A second-purchase offer is NOT this wallet's moment (3rd purchase).
     assert "fleet_pass_offer" not in block
 
@@ -298,7 +296,7 @@ def test_code_does_not_bypass_other_routes(monkeypatch, tmp_path):
         json={"pay_to": WALLET},
         headers={"X-Comeback-Code": code},
     )
-    assert r.status_code == 402  # the ordinary paywall, untouched
+    assert r.status_code == 410  # pruned route, fail closed
     assert fresh.get_comeback_code(code)["redeemed"] is False
 
 
@@ -328,12 +326,11 @@ def _challenge(client, path, body=None):
 
 def test_recheck_challenges_carry_comeback_extension():
     client = TestClient(main.app, raise_server_exceptions=False)
-    for path in ("/v1/recheck", "/v1/recheck/plus"):
+    for path in ("/v1/recheck",):
         ch = _challenge(client, path, {"url": WEB_URL})
         ext = ch["extensions"]["comeback"]["info"]
         assert ext["header"] == "x-comeback-code"
         assert ext["routes"]["/v1/recheck"]["comeback_usd"] == "0.0025"
-        assert ext["routes"]["/v1/recheck/plus"]["comeback_usd"] == "0.015"
         assert "second_purchase_offer" in ch["extensions"]["fleet-pass"]["info"]
         # List price in the accepts is unchanged for everyone.
         amounts = {a["amount"] for a in ch["accepts"] if a["network"].startswith("eip155")}
@@ -347,41 +344,13 @@ def test_other_routes_have_no_comeback_extension():
     assert "second_purchase_offer" not in ch["extensions"]["fleet-pass"]["info"]
 
 
-def test_orchestrate_deep_pass_first_extension():
-    # UPDATED Round 3 item 7 (was: pass-first Fleet Pass extension):
-    # deep's 402 carries NO fleet-pass pitch at all — it carries
-    # the mini-bundle extension instead. The base route keeps the
-    # standard fleet-pass line (item 7's stall scope is deep only).
+
+def test_orchestrate_deep_pruned_and_base_keeps_pass_line():
     client = TestClient(main.app, raise_server_exceptions=False)
-    ch = _challenge(
-        client,
-        "/v1/orchestrate/deep",
-        {
-            "address": WALLET,
-            "service_url": "https://example.app/v1/call",
-            "listing_url": "https://example.app/.well-known/x402",
-        },
-    )
-    assert "fleet-pass" not in ch["extensions"]
-    info = ch["extensions"]["mini-bundle"]["info"]
-    assert info["presentation"] == "mini_bundle"
-    assert "Fleet Pass" not in info["description"]
-    assert "pass_first" not in str(info)
-    bundle = info["bundle"]
-    assert bundle["id"] == "deep-research-pair"
-    assert bundle["total_usd"] == (
-        PRICE_UNITS["/v1/orchestrate/deep"] + PRICE_UNITS["/v1/due-diligence-pack"]
-    ) / 1_000_000 < 5
-    assert info["bundles_landing"].endswith("/fleet-pass")
-    ch2 = _challenge(
-        client,
-        "/v1/orchestrate",
-        {
-            "address": WALLET,
-            "service_url": "https://example.app/v1/call",
-            "listing_url": "https://example.app/.well-known/x402",
-        },
-    )
+    body = {"address": WALLET, "service_url": "https://example.app/v1/call",
+            "listing_url": "https://example.app/.well-known/x402"}
+    assert client.post("/v1/orchestrate/deep", json=body).status_code == 410
+    ch2 = _challenge(client, "/v1/orchestrate", body)
     assert "presentation" not in ch2["extensions"]["fleet-pass"]["info"]
 
 
@@ -402,14 +371,14 @@ def test_fleet_pass_landing_json_math():
         total = sum(c["price_usd"] for c in b["components"])
         assert b["total_usd"] == round(total, 6) < 5
     deep = next(b for b in doc["bundles"] if b["id"] == "deep-research-pair")
-    assert deep["total_usd"] == 0.35
+    assert deep["total_usd"] == 0.2
 
 
 def test_fleet_pass_landing_html_and_not_priced():
     client = TestClient(main.app, raise_server_exceptions=False)
     r = client.get("/fleet-pass", headers={"Accept": "text/html"})
     assert r.status_code == 200
-    assert "Mini-Bundles" in r.text and "/v1/orchestrate/deep" in r.text
+    assert "Mini-Bundles" in r.text and "/v1/orchestrate" in r.text
     # A free landing is not a priced route — the priced counts stay honest.
     assert "/fleet-pass" not in PRICE_UNITS
     assert "/fleet-pass" not in discovery.ROUTES

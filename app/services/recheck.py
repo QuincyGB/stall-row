@@ -3966,8 +3966,7 @@ class WatchStore:
             if not comeback_svc.is_comeback_route(route):
                 raise PackError(
                     "comeback_route_not_eligible",
-                    "comeback codes fund /v1/recheck and "
-                    "/v1/recheck/plus only",
+                    "comeback codes fund /v1/recheck only",
                     422,
                 )
             redemption_id = "cbr_" + secrets.token_hex(12)

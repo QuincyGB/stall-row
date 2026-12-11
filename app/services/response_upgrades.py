@@ -44,19 +44,14 @@ from ..config import PRICE_UNITS
 # listed still carry the evidence block, just no next_check.
 NEXT_CHECKS: dict[str, dict] = {
     "/v1/counterparty-report": {
-        "name": "counterparty-report-deep",
-        "path": "/v1/counterparty-report/deep",
-        "price_usd": 0.25,
-    },
-    "/v1/counterparty-report/deep": {
         "name": "counterparty-watch",
         "path": "/v1/counterparty-watch",
         "price_usd": 0.03,
     },
     "/v1/counterparty-watch": {
-        "name": "counterparty-report-deep",
-        "path": "/v1/counterparty-report/deep",
-        "price_usd": 0.25,
+        "name": "counterparty-watch",
+        "path": "/v1/counterparty-watch",
+        "price_usd": 0.03,
     },
     "/v1/sanctions-check": {
         "name": "counterparty-report",
@@ -73,10 +68,10 @@ NEXT_CHECKS: dict[str, dict] = {
         "path": "/v1/counterparty-report",
         "price_usd": 0.10,
     },
-    "/v1/pre-trade-guard": {
-        "name": "counterparty-report",
-        "path": "/v1/counterparty-report",
-        "price_usd": 0.10,
+    "/v1/company-lookup": {
+        "name": "repo-vitals",
+        "path": "/v1/repo-vitals",
+        "price_usd": 0.005,
     },
     "/v1/gas-oracle": {
         "name": "wallet-ping",
@@ -115,7 +110,7 @@ def next_calls(result, route):
     Diff/watch: recheck -> pack + CHANGED webhook (funding credential
     required, stated); watch one-shots are already offered the
     subscription in verdict_row_loop."""
-    if route in ("/v1/tube-search", "/v1/tube-search/batch"):
+    if route == "/v1/tube-search":
         ids = _video_ids(result, route)
         if not ids:
             return []
@@ -128,12 +123,6 @@ def next_calls(result, route):
                            "caption text for a shortlisted result, if a "
                            "track exists (check details first)",
                            {"video": ids[0]}))
-        if route == "/v1/tube-search":
-            calls.append(_call("/v1/tube-search/batch",
-                               "7+ queries: up to 10 searches in one call"))
-        calls.append(_call("/v1/toolkit/pack",
-                           "repeat utility calls prepaid; batch rejects "
-                           "pack credits"))
         return calls
     if route == "/v1/video-details" and result.get("captions_available"):
         return [_call("/v1/video-transcript",
@@ -142,7 +131,7 @@ def next_calls(result, route):
     if route == "/v1/video-transcript":
         return [_call("/v1/tube-search",
                       "find the next video; details only for shortlisted ids")]
-    if route in ("/v1/recheck", "/v1/recheck/plus"):
+    if route == "/v1/recheck":
         return [
             _call("/v1/recheck/pack",
                   "250 checks of one endpoint prepaid instead of per-call"),

@@ -188,7 +188,7 @@ def test_response_upgrades_blocks_and_prices():
 
 
 def test_new_route_prices():
-    assert PRICE_UNITS["/v1/counterparty-report/deep"] == 250_000
+    assert "/v1/counterparty-report/deep" not in PRICE_UNITS  # pruned 2026-12-11
     assert PRICE_UNITS["/v1/counterparty-watch"] == 30_000
     assert PRICE_UNITS["/v1/sanctions-check"] == 30_000
     assert PRICE_UNITS["/v1/wallet-ping"] == 5_000

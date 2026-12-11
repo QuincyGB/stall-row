@@ -445,7 +445,7 @@ def test_toolkit_pack_debits_across_two_utility_routes(monkeypatch, tmp_path):
     assert body["pack_credits_remaining"] == 124
     # The delivery's loop block names the pack that funds this shelf.
     offer_ids = [o["id"] for o in body["verdict_row_loop"]["offers"]]
-    assert "toolkit_pack" in offer_ids
+    assert "toolkit_pack" not in offer_ids
     assert offer_ids[0] == "recheck_pack"
 
     r = client.post(
@@ -471,74 +471,40 @@ def test_toolkit_pack_funds_video_details(monkeypatch, tmp_path):
     assert body["pack_credits_remaining"] == 124
 
 
-def test_batch_routes_refuse_pack_ids_cleanly(monkeypatch, tmp_path):
+
+def test_batch_routes_pruned_410(monkeypatch, tmp_path):
     _http_env(monkeypatch, tmp_path)
     client = TestClient(main.app, raise_server_exceptions=False)
-    r = client.post(
-        "/v1/tube-search/batch",
-        json={"queries": ["x402"], "pack_id": "tkpack_whatever"},
-    )
-    assert r.status_code == 422, r.text
-    assert r.json()["code"] == "pack_not_accepted"
-    r = client.post(
-        "/v1/page-to-markdown/batch",
-        json={"urls": [PAGE_URL], "pack_id": "tkpack_whatever"},
-    )
-    assert r.status_code == 422, r.text
-    assert r.json()["code"] == "pack_not_accepted"
+    assert client.post("/v1/tube-search/batch", json={"queries": ["x402"], "pack_id": "tkpack_whatever"}).status_code == 410
+    assert client.post("/v1/page-to-markdown/batch", json={"urls": [PAGE_URL], "pack_id": "tkpack_whatever"}).status_code == 410
 
 
-def test_batch_validation(monkeypatch, tmp_path):
+
+def test_batch_validation_gate_first(monkeypatch, tmp_path):
     _http_env(monkeypatch, tmp_path)
-
-    async def passthrough(request, call_next):
-        return await call_next(request)
-
-    # Validation lives behind the paywall (an unpaid caller gets the
-    # 402 first, by design) — settle the middleware away to reach it.
-    monkeypatch.setattr(main, "_payment_middleware", passthrough)
     client = TestClient(main.app, raise_server_exceptions=False)
-    r = client.post("/v1/tube-search/batch", json={"queries": ["  "]})
-    assert r.status_code == 422
-    r = client.post(
-        "/v1/tube-search/batch", json={"queries": [f"q{i}" for i in range(11)]}
-    )
-    assert r.status_code == 422
+    assert client.post("/v1/tube-search/batch", json={"queries": ["  "]}).status_code == 410
 
 
-def test_new_routes_unpaid_challenges_carry_prices():
+
+def test_new_routes_kept_402_batches_410():
     client = TestClient(main.app, raise_server_exceptions=False)
-    for path, payload, amount in (
-        ("/v1/video-details", {"video": "dQw4w9WgXcQ"}, "5000"),
-        ("/v1/tube-search/batch", {"queries": ["x402"]}, "30000"),
-        ("/v1/page-to-markdown/batch", {"urls": [PAGE_URL]}, "30000"),
-    ):
-        r = client.post(path, json=payload)
-        assert r.status_code == 402, (path, r.text)
-        body = r.json()  # body-mirror: the challenge rides the body too
-        amounts = [a.get("amount") for a in body.get("accepts", [])]
-        assert amount in amounts, (path, body)
+    r = client.post("/v1/video-details", json={"video": "dQw4w9WgXcQ"})
+    assert r.status_code == 402
+    assert "5000" in [a.get("amount") for a in r.json().get("accepts", [])]
+    assert client.post("/v1/tube-search/batch", json={"queries": ["x402"]}).status_code == 410
+    assert client.post("/v1/page-to-markdown/batch", json={"urls": [PAGE_URL]}).status_code == 410
 
 
 # --- loop offer: utility wiring ---------------------------------------------------
 
 
-def test_loop_block_utility_offer_only_on_utility_routes():
-    utility = loop_offer.loop_offer(route="/v1/tube-search")
-    ids = [o["id"] for o in utility["offers"]]
-    assert ids[0] == "recheck_pack"
-    assert "toolkit_pack" in ids
-    tk = next(o for o in utility["offers"] if o["id"] == "toolkit_pack")
-    assert tk["price_usd"] == 0.10
-    assert tk["terms"]["credits"] == 125
-    assert "/v1/tube-search" in tk["terms"]["routes"]
-    assert "/v1/page-to-markdown" in tk["terms"]["routes"]
 
-    inspector = loop_offer.loop_offer(route="/v1/score-book")
-    assert "toolkit_pack" not in [o["id"] for o in inspector["offers"]]
-
-    plain = loop_offer.loop_offer()
-    assert "toolkit_pack" not in [o["id"] for o in plain["offers"]]
+def test_loop_block_no_toolkit_upsell_anywhere():
+    for route in ("/v1/tube-search", "/v1/sanctions-check", None):
+        ids = [o["id"] for o in loop_offer.loop_offer(route=route)["offers"]]
+        assert ids[0] == "recheck_pack"
+        assert "toolkit_pack" not in ids
 
 
 def test_loop_block_returning_utility_payer_gets_utility_offer():
@@ -552,10 +518,7 @@ def test_loop_block_returning_utility_payer_gets_utility_offer():
         "routes": {"/v1/tube-search": {"calls": 3}},
     }
     block = loop_offer.loop_offer(payer=payer, route="/v1/tube-search")
-    uo = block["returning_payer"]["utility_offer"]
-    assert uo["offer_id"] == "toolkit_pack"
-    assert uo["price_usd"] == 0.10
-    assert "payer=0x1111" in uo["deep_link"]
+    assert "utility_offer" not in block["returning_payer"]
 
-    other = loop_offer.loop_offer(payer=payer, route="/v1/score-book")
+    other = loop_offer.loop_offer(payer=payer, route="/v1/sanctions-check")
     assert "utility_offer" not in other["returning_payer"]

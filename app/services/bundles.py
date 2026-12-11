@@ -68,14 +68,14 @@ _BUNDLE_DEFS = [
         "id": "change-watcher-starter",
         "name": "Change-Watcher Starter",
         "why": (
-            "One change check, the change feed it reads from, and "
-            "ten scheduled watch checks — the whole monitoring loop "
+            "One change check, the index history it reads from, and "
+            "a prepaid recheck pack — the whole monitoring loop "
             "for one target, each leg at its listed price."
         ),
         "components": [
             _sr("/v1/recheck"),
-            _sr("/v1/index/changes"),
-            _sr("/v1/watch-subscription"),
+            _sr("/v1/index/history"),
+            _sr("/v1/recheck/pack"),
         ],
     },
     {
@@ -112,12 +112,12 @@ _BUNDLE_DEFS = [
         "id": "deep-research-pair",
         "name": "Deep Research Pair",
         "why": (
-            "The deep orchestration run plus the full due-diligence "
+            "The orchestration run plus the full due-diligence "
             "pack on the same target — the fleet's two heaviest "
             "one-shot reads, together still under $0.50."
         ),
         "components": [
-            _sr("/v1/orchestrate/deep"),
+            _sr("/v1/orchestrate"),
             _sr("/v1/due-diligence-pack"),
         ],
     },

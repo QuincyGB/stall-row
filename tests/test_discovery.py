@@ -43,67 +43,42 @@ def _settings(**env):
                 os.environ[k] = v
 
 
-def test_fifty_one_routes_priced_as_specified():
+
+def test_thirty_one_routes_priced_as_specified():
     assert PRICE_UNITS == {
         "/v1/wallet-snapshot": 5000,
         "/v1/allowance-audit": 5000,
         "/v1/tx-decoder": 5000,
         "/v1/gas-oracle": 5000,
         "/v1/wallet-verdict": 20000,
-        "/v1/pre-trade-guard": 5000,
         "/v1/tube-search": 5000,
         "/v1/page-to-markdown": 5000,
         "/v1/video-details": 5000,
         "/v1/video-transcript": 5000,
-        "/v1/page-metadata": 5000,
-        "/v1/feed-digest": 10000,
-        "/v1/url-unshorten": 5000,
-        "/v1/repo-readme": 5000,
-        "/v1/tube-search/batch": 30000,
-        "/v1/page-to-markdown/batch": 30000,
         "/v1/repo-vitals": 5000,
         "/v1/price-check": 30000,
         "/v1/card-smith": 30000,
-        "/v1/job-scout": 30000,
         "/v1/recheck": 5000,
-        "/v1/recheck/plus": 30000,
-        "/v1/alert-pack": 100000,
-        "/v1/watch-subscription": 300000,
-        "/v1/index/changes": 30000,
         "/v1/index/history": 10000,
         "/v1/orchestrate": 100000,
-        "/v1/orchestrate/deep": 250_000,
-        "/v1/counterparty-report": 100_000,
-        "/v1/counterparty-report/deep": 250_000,
-        "/v1/counterparty-report/refresh": 50_000,
-        "/v1/counterparty-report/batch": 500_000,
-        "/v1/counterparty-watch": 30_000,
-        "/v1/sanctions-check": 30_000,
-        "/v1/wallet-ping": 5_000,
-        "/v1/liquidity-check": 30_000,
-        "/v1/pre-trade-pack": 100_000,
-        "/v1/due-diligence-pack": 100_000,
-        "/v1/grade-my-stall": 5000,
+        "/v1/counterparty-report": 100000,
+        "/v1/counterparty-watch": 30000,
+        "/v1/sanctions-check": 30000,
+        "/v1/wallet-ping": 5000,
+        "/v1/liquidity-check": 30000,
+        "/v1/pre-trade-pack": 100000,
+        "/v1/due-diligence-pack": 100000,
         "/v1/receipt-verify": 2000,
-        "/v1/flagged-paytos": 5000,
-        "/v1/agent-card-verify": 5000,
-        "/v1/recheck/pack": 100_000,
-        "/v1/toolkit/pack": 100_000,
-        "/v1/fleet-check": 30_000,
-        "/v1/fleet-check/pack": 100_000,
-        "/v1/fleet-pass": 5_000_000,
-        "/v1/fleet-pass-20": 20_000_000,
-        "/v1/entitlement-pass": 9_000_000,
-        "/v1/entitlement-pack": 5_000_000,
-        "/v1/sign-read": 10_000,
-        "/v1/score-book": 10_000,
-        "/v1/guard": 10_000,
-        "/v1/ledger-dataset": 30_000,
-        "/v1/ledger-dataset/full": 100_000,
-        "/v1/physical": 30_000,
-        "/v1/payto-pin/verify": 10_000,
+        "/v1/recheck/pack": 100000,
+        "/v1/fleet-check": 30000,
+        "/v1/fleet-check/pack": 100000,
+        "/v1/fleet-pass": 5000000,
+        "/v1/guard": 10000,
+        "/v1/ledger-dataset/full": 100000,
+        "/v1/payto-pin/verify": 10000,
+        "/v1/company-lookup": 30000,
     }
-    assert sum(PRICE_UNITS.values()) == 41_812_000  # $41.812 to catalog the row (+ pricing test 2026-12-08: probe routes to $0.005 floor, +$0.011)
+    assert sum(PRICE_UNITS.values()) == 6017000  # after 2026-12-11 prune + company-lookup
     assert set(ROUTES) == set(PRICE_UNITS)
 
 
@@ -166,7 +141,7 @@ def test_output_schema_types_real_fields(path):
 def test_manifest_lists_all_thirty_seven_with_matching_accepts():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 57
+    assert len(paid) == 31
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         a = r["accepts"][0]
@@ -189,13 +164,13 @@ def test_live_manifest_endpoint_matches():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     assert body["service"] == "stall-row"
-    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 57
+    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 31
 
 
 def test_manifest_embeds_worked_examples_for_every_priced_route():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 57
+    assert len(paid) == 31
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         assert "example" in r["inputSchema"], path
@@ -211,7 +186,7 @@ def test_live_manifest_embeds_worked_examples_for_every_priced_route():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     paid = [r for r in body["resources"] if r["method"] == "POST"]
-    assert len(paid) == 57
+    assert len(paid) == 31
     for r in paid:
         path = r["resource"][r["resource"].index("/v1/") :]
         assert r["inputSchema"]["example"] == ROUTES[path]["input_example"], path

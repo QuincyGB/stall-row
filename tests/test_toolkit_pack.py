@@ -168,27 +168,21 @@ def test_buy_handler_mints_and_replay_returns_same_pack(monkeypatch, tmp_path):
     assert fresh.toolkit_pack_count() == 1
 
 
-def test_unpaid_pack_buy_challenge_is_exactly_ten_cents():
+
+def test_toolkit_pack_buy_pruned_410():
     client = TestClient(main.app, raise_server_exceptions=False)
-    r = client.post("/v1/toolkit/pack", json={})
+    assert client.post("/v1/toolkit/pack", json={}).status_code == 410
+
+
+
+def test_unpaid_hidden_tools_410_kept_guard_402():
+    client = TestClient(main.app, raise_server_exceptions=False)
+    for path in ("/v1/sign-read", "/v1/score-book"):
+        assert client.post(path, json={"url": TARGET}).status_code == 410, path
+    r = client.post("/v1/guard", json={"url": TARGET})
     assert r.status_code == 402
     challenge = json.loads(base64.b64decode(r.headers["payment-required"]))
-    accept = challenge["accepts"][0]
-    assert accept["amount"] == "100000"
-    assert accept["payTo"] == OWNER
-
-
-def test_unpaid_toolkit_tools_still_challenge_at_one_cent():
-    client = TestClient(main.app, raise_server_exceptions=False)
-    for path, body in (
-        ("/v1/sign-read", {"url": TARGET}),
-        ("/v1/score-book", {"url": TARGET}),
-        ("/v1/guard", {"url": TARGET}),
-    ):
-        r = client.post(path, json=body)
-        assert r.status_code == 402, path
-        challenge = json.loads(base64.b64decode(r.headers["payment-required"]))
-        assert challenge["accepts"][0]["amount"] == "10000", path
+    assert challenge["accepts"][0]["amount"] == "10000"
 
 
 @pytest.fixture()

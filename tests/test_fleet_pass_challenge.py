@@ -67,20 +67,19 @@ def test_every_per_call_challenge_carries_fleet_pass_math():
         units = PRICE_UNITS[path]
         assert "Fleet Pass" in line and "90-day" in line, (path, line)
         assert f"{5_000_000 // units} calls" in line, (path, line)
-        assert f"{20_000_000 // units}" in line, (path, line)
         assert "x-fleet-pass" in line, (path, line)
         # StallRow-only entitlement math (1 credit per call).
-        assert "1,000 credits" in line and "1,800 credits" in line, (path, line)
+        assert "Existing entitlement credits" in line, (path, line)
         assert len(ch["resource"]["description"]) <= 500, path
 
 
 def test_pass_table_prices_newly_covered_routes():
-    assert fleetpass_svc.price_for("lock-smith", "/v1/re-audit") == 50_000
+    assert fleetpass_svc.price_for("lock-smith", "/v1/re-audit") is None  # pruned
     assert fleetpass_svc.price_for("lock-smith", "/v1/contract-watch") == 30_000
     assert fleetpass_svc.price_for("lock-smith", "/v1/approval-watch") == 30_000
     assert fleetpass_svc.price_for("stall-row", "/v1/video-details") == 5_000
-    assert fleetpass_svc.price_for("stall-row", "/v1/tube-search/batch") == 30_000
-    assert fleetpass_svc.price_for("stall-row", "/v1/page-to-markdown/batch") == 30_000
+    assert fleetpass_svc.price_for("stall-row", "/v1/tube-search/batch") is None
+    assert fleetpass_svc.price_for("stall-row", "/v1/page-to-markdown/batch") is None
     # Prepaid products stay unpriceable by the pass, by design.
     for path in EXEMPT:
         assert fleetpass_svc.price_for("stall-row", path) is None, path

@@ -20,7 +20,7 @@
   "stalls": [
     {
       "base_url": "https://stall-row-production.up.railway.app",
-      "description": "A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), a digest of open agent jobs, and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.",
+      "description": "A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), company lookup (SEC/GLEIF/Wikidata/OpenAlex), and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.",
       "free_surfaces": [
         {
           "label": "GET https://stall-row.verdictrow.com/quote \u2014 free (Free price quote for every route on the row)",
@@ -179,7 +179,7 @@
       "name": "stall-row",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 57,
+      "priced_route_count": 31,
       "priced_routes": [
         {
           "accepts": [
@@ -259,21 +259,6 @@
         {
           "accepts": [
             {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Pre-Trade Guard \u2014 before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo with no prior payment history.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/pre-trade-guard"
-        },
-        {
-          "accepts": [
-            {
               "amount_decimal": "0.1",
               "amount_units": "100000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -292,58 +277,6 @@
           "method": "POST",
           "price_display": "$0.1",
           "resource": "https://stall-row.verdictrow.com/v1/counterparty-report"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.25",
-              "amount_units": "250000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            },
-            {
-              "amount_decimal": "0.25",
-              "amount_units": "250000",
-              "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-              "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-              "pay_to": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
-            }
-          ],
-          "description": "Counterparty Report, full tier \u2014 everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.",
-          "method": "POST",
-          "price_display": "$0.25",
-          "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/deep"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.05",
-              "amount_units": "50000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Counterparty Report refresh \u2014 the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment.",
-          "method": "POST",
-          "price_display": "$0.05",
-          "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/refresh"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.5",
-              "amount_units": "500000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Batch Counterparty Report \u2014 one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.",
-          "method": "POST",
-          "price_display": "$0.5",
-          "resource": "https://stall-row.verdictrow.com/v1/counterparty-report/batch"
         },
         {
           "accepts": [
@@ -438,21 +371,6 @@
         {
           "accepts": [
             {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Grade My Stall \u2014 a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/grade-my-stall"
-        },
-        {
-          "accepts": [
-            {
               "amount_decimal": "0.002",
               "amount_units": "2000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -464,36 +382,6 @@
           "method": "POST",
           "price_display": "$0.002",
           "resource": "https://stall-row.verdictrow.com/v1/receipt-verify"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Bad-payTo Registry Feed \u2014 the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/flagged-paytos"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Agent-Card Verifier \u2014 an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/agent-card-verify"
         },
         {
           "accepts": [
@@ -565,100 +453,10 @@
               "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
             }
           ],
-          "description": "One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/page-metadata"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.01",
-              "amount_units": "10000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "One RSS or Atom feed digested in one call: the feed's title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a ready-to-read Markdown digest of the same items. Pays per call or with one Toolkit Pack credit. Use this when an agent monitors a feed inside a workflow and wants the items, not a parser project.",
-          "method": "POST",
-          "price_display": "$0.01",
-          "resource": "https://stall-row.verdictrow.com/v1/feed-digest"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "The full redirect chain of one URL, walked server-side: every hop's URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery \u2014 a final 404 still resolves honestly. Use this when an agent needs to know where a short or wrapped link really goes before trusting or fetching it.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/url-unshorten"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/tube-search/batch"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the batch only fails when every URL does. Pack credits are not accepted on batch routes. Use this when an agent reads pages in bulk instead of paying settlement overhead on every fetch.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown/batch"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
           "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one.",
           "method": "POST",
           "price_display": "$0.005",
           "resource": "https://stall-row.verdictrow.com/v1/repo-vitals"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.005",
-              "amount_units": "5000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "One GitHub repository's README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes 'owner/name' or a github.com URL. Use this when Repo Vitals scored a repo and the agent needs to read what the project says it does, not just how it scores.",
-          "method": "POST",
-          "price_display": "$0.005",
-          "resource": "https://stall-row.verdictrow.com/v1/repo-readme"
         },
         {
           "accepts": [
@@ -693,21 +491,6 @@
         {
           "accepts": [
             {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/job-scout"
-        },
-        {
-          "accepts": [
-            {
               "amount_decimal": "0.005",
               "amount_units": "5000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -719,66 +502,6 @@
           "method": "POST",
           "price_display": "$0.005",
           "resource": "https://stall-row.verdictrow.com/v1/recheck"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Recheck Plus \u2014 everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/recheck/plus"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.1",
-              "amount_units": "100000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Alert Pack \u2014 pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert \u2014 pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget.",
-          "method": "POST",
-          "price_display": "$0.1",
-          "resource": "https://stall-row.verdictrow.com/v1/alert-pack"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.3",
-              "amount_units": "300000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Watch Subscription \u2014 pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), each at the $0.03 one-shot list price, prepaid. First check baselines free; later checks run every interval_hours (1\u2013168, default 24); only a CHANGED check is delivered \u2014 webhook plus free poll read at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched.",
-          "method": "POST",
-          "price_display": "$0.3",
-          "resource": "https://stall-row.verdictrow.com/v1/watch-subscription"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Verdict Index \u2014 the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network \u2014 every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/index/changes"
         },
         {
           "accepts": [
@@ -809,21 +532,6 @@
           "method": "POST",
           "price_display": "$0.1",
           "resource": "https://stall-row.verdictrow.com/v1/orchestrate"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.25",
-              "amount_units": "250000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Orchestrate Deep \u2014 the premium combined answer ($0.25): every stall's check on one target \u2014 Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) \u2014 composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt.",
-          "method": "POST",
-          "price_display": "$0.25",
-          "resource": "https://stall-row.verdictrow.com/v1/orchestrate/deep"
         },
         {
           "accepts": [
@@ -902,81 +610,6 @@
         {
           "accepts": [
             {
-              "amount_decimal": "20",
-              "amount_units": "20000000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Fleet Pass v2 \u2014 the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price \u2014 no holder discounts (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a framework loop calls the fleet often enough that a $5 pass would run dry mid-run.",
-          "method": "POST",
-          "price_display": "$20",
-          "resource": "https://stall-row.verdictrow.com/v1/fleet-pass-20"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "9",
-              "amount_units": "9000000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Prepaid Entitlement (30 days) \u2014 one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop calls the row steadily for a month and wants one payment, not eighteen hundred.",
-          "method": "POST",
-          "price_display": "$9",
-          "resource": "https://stall-row.verdictrow.com/v1/entitlement-pass"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "5",
-              "amount_units": "5000000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Prepaid Entitlement (credit pack) \u2014 one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop wants a bulk credit bundle without a time-boxed pass.",
-          "method": "POST",
-          "price_display": "$5",
-          "resource": "https://stall-row.verdictrow.com/v1/entitlement-pack"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.01",
-              "amount_units": "10000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Sign Reader \u2014 read one x402 endpoint's 402 challenge: both wire formats (v2 PAYMENT-REQUIRED header, v1 JSON body) parsed and normalized (network, asset, amount atomic and exact decimal, payTo, scheme), malformed fields named, declared-vs-live mismatches (method included) when you pass your catalogue entry, and a compatibility verdict for the official Python and TypeScript x402 SDKs. Probe is unpaid. Use this when a checker's parser keeps choking on sellers' signs.",
-          "method": "POST",
-          "price_display": "$0.01",
-          "resource": "https://stall-row.verdictrow.com/v1/sign-read"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.01",
-              "amount_units": "10000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Score Book \u2014 an x402 target's track record: check history, prices/payTos carried, catalogue presence, and \u2014 for url/origin \u2014 patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic \u2014 facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign.",
-          "method": "POST",
-          "price_display": "$0.01",
-          "resource": "https://stall-row.verdictrow.com/v1/score-book"
-        },
-        {
-          "accepts": [
-            {
               "amount_decimal": "0.01",
               "amount_units": "10000",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -988,21 +621,6 @@
           "method": "POST",
           "price_display": "$0.01",
           "resource": "https://stall-row.verdictrow.com/v1/guard"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Inspector Physical \u2014 the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/physical"
         },
         {
           "accepts": [
@@ -1029,10 +647,10 @@
               "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
             }
           ],
-          "description": "Toolkit Pack \u2014 one $0.10 payment buys 125 prepaid calls ($0.0008 each instead of the $0.01 singles) spendable on Sign Reader, Score Book, Guard, Tube Search, Page to Markdown, or Video Details in any mix, good for 90 days. Spend via pack_id (body or X-Toolkit-Pack header) on those routes; read the balance free at POST /v1/toolkit/pack-balance. An exhausted pack returns 402 rather than charging per call. Use this when your agent runs these tools regularly.",
+          "description": "Ledger Dataset (full) \u2014 every route in the fleet's x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck history, held CDP + patrol snapshots; observation data only. Use this when you need route-level state for monitoring, grading, or dataset work.",
           "method": "POST",
           "price_display": "$0.1",
-          "resource": "https://stall-row.verdictrow.com/v1/toolkit/pack"
+          "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full"
         },
         {
           "accepts": [
@@ -1044,25 +662,10 @@
               "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
             }
           ],
-          "description": "Ledger Dataset (summary) \u2014 per-origin rollup of the fleet's x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open defects and recoveries by class, last-seen times, provenance. Observation data only \u2014 no operator contacts. Use this when you want the town-wide state of the x402 catalogue before buying the full per-route pull.",
+          "description": "Company Lookup \u2014 resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence.",
           "method": "POST",
           "price_display": "$0.03",
-          "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.1",
-              "amount_units": "100000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Ledger Dataset (full) \u2014 every route in the fleet's x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck history, held CDP + patrol snapshots; observation data only. Use this when you need route-level state for monitoring, grading, or dataset work.",
-          "method": "POST",
-          "price_display": "$0.1",
-          "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full"
+          "resource": "https://stall-row.verdictrow.com/v1/company-lookup"
         }
       ],
       "quickstart": {
@@ -1227,7 +830,7 @@
       "name": "token-verdict",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 5,
+      "priced_route_count": 4,
       "priced_routes": [
         {
           "accepts": [
@@ -1294,28 +897,6 @@
           "method": "POST",
           "price_display": "$0.10",
           "resource": "https://token-verdict.verdictrow.com/v1/batch-verdict"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            },
-            {
-              "amount_decimal": "0.03",
-              "amount_units": "30000",
-              "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-              "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-              "pay_to": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"
-            }
-          ],
-          "description": "Second opinion on one token: the standard verdict plus a consensus block of independent in-house signals (liquidity exit-depth, trader flow, and a Base contract-risk read), each with its own BUY / CAUTION / AVOID call and an agreement summary. Use this when a token screen is borderline and you want a cross-check before trading. Payable in USDC on Base or Solana.",
-          "method": "POST",
-          "price_display": "$0.03",
-          "resource": "https://token-verdict.verdictrow.com/v1/second-opinion"
         },
         {
           "accepts": [
@@ -1509,7 +1090,7 @@
       "name": "lock-smith",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 6,
+      "priced_route_count": 5,
       "priced_routes": [
         {
           "accepts": [
@@ -1555,21 +1136,6 @@
           "method": "POST",
           "price_display": "$0.10",
           "resource": "https://lock-smith.verdictrow.com/v1/contract-check"
-        },
-        {
-          "accepts": [
-            {
-              "amount_decimal": "0.05",
-              "amount_units": "50000",
-              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "network": "eip155:8453",
-              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
-            }
-          ],
-          "description": "Re-audit one x402 endpoint and report ONLY what changed since its last audit: verdict change, observed challenge-term changes (price, payTo, network, asset), and per-check status/severity changes across the same eight checks /v1/audit runs. The baseline is the stored snapshot of the prior audit; with no audit on record this call runs the audit, stores the baseline, and says so.",
-          "method": "POST",
-          "price_display": "$0.05",
-          "resource": "https://lock-smith.verdictrow.com/v1/re-audit"
         },
         {
           "accepts": [
@@ -1624,7 +1190,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 71,
+    "priced_routes": 43,
     "stalls": 5
   }
 }

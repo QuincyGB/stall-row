@@ -1,0 +1,73 @@
+{
+  "attribution": "SEC EDGAR (public filings data), GLEIF LEI data, Wikidata (CC0), OpenAlex (CC0)",
+  "candidates": [
+    {
+      "lei": "HWUPKR0MPOU8FGXBT394",
+      "name": "Apple Inc.",
+      "score": 1.0,
+      "source": "gleif"
+    }
+  ],
+  "checked_at": "2026-12-11T12:00:00+00:00",
+  "company": {
+    "cik": 320193,
+    "city": "Cupertino",
+    "country": "US",
+    "description": "American multinational technology company",
+    "entity_status": "ACTIVE",
+    "exchanges": [
+      "Nasdaq"
+    ],
+    "jurisdiction": "US-CA",
+    "legal_form": null,
+    "lei": "HWUPKR0MPOU8FGXBT394",
+    "name": "Apple Inc.",
+    "openalex_id": null,
+    "registration_status": "ISSUED",
+    "sic": "3571",
+    "sic_description": "Electronic Computers",
+    "ticker": "AAPL",
+    "website": null,
+    "wikidata_id": "Q312",
+    "works_count": null
+  },
+  "confidence": 0.96,
+  "confidence_basis": "best name score 1.0 from gleif, 3 source(s) at or above 0.9",
+  "country": null,
+  "limits": "Public-registry identity only; absence is not proof a company does not exist.",
+  "live": false,
+  "query": "Apple Inc.",
+  "recorded_at": null,
+  "route": "/v1/company-lookup",
+  "sample": true,
+  "sample_note": "Shape example built from this route's documented output example (validated against its outputSchema) with real fleet subjects \u2014 not a recorded result. Buy the route for live data.",
+  "source": "schema-example",
+  "sources": [
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "sec_edgar",
+      "status": "ok"
+    },
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "gleif",
+      "status": "ok"
+    },
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "wikidata",
+      "status": "ok"
+    },
+    {
+      "candidates": 0,
+      "detail": null,
+      "source": "openalex",
+      "status": "ok"
+    }
+  ],
+  "status": "matched",
+  "target": "Apple Inc."
+}

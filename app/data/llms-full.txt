@@ -3,13 +3,13 @@
 Generated: 2026-12-10T18:17:58Z by Ren, Verdict Row Patrol — patrol@verdictrow.com from the fleet's canonical route registry and this stall's served discovery + OpenAPI documents (llms_full.py, fleet-checker).
 Contact: patrol@verdictrow.com
 
-A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), a digest of open agent jobs, and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.
+A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), company lookup (SEC/GLEIF/Wikidata/OpenAlex), and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.
 
 Payment terms (fleet-wide): x402, exact scheme, USDC. Fleet payTo: 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5. Base network: eip155:8453; Base USDC asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. No API key and no signup — payment is the authentication. An unpaid call to a priced route returns HTTP 402 with the payment challenge; fields a source cannot supply come back marked unknown, never invented, and an upstream failure returns 502 so the payment does not settle.
 
 Worked examples in this file are FIXTURE values (the same worked examples this stall's OpenAPI document and free /sample payloads publish): real shapes, not live data. Buy the route for live results.
 
-## Priced routes on this stall (57)
+## Priced routes on this stall (31)
 
 ### POST https://stall-row.verdictrow.com/v1/wallet-snapshot — $0.005
 
@@ -217,67 +217,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/wallet-verdict (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/pre-trade-guard — $0.005
-
-Pre-Trade Guard — before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC SDN exact-match check, and the wallet's Base age and activity, combined into PROCEED, CAUTION, or ABORT with itemized reasons. Use this when an agent is about to pay a payTo with no prior payment history.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, security, sanctions, verdict, payments, agents, pre-trade-guard, payto, preflight, counterparty
-Input shape: type object; fields: amount (integer|string|null), network (string|null), pay_to (string, required), resource (string|null)
-Output shape: type object; fields: amount (integer|string|null), index (object, required), limits (string), network (string), not_checked (string), pay_to (string, required), reasons (array, required), resource (string|null), risk_score (integer, required), sanctions (object, required), unknown_legs (array), verdict (string, required), wallet (object, required)
-
-Worked request example (fixture):
-```json
-{
-  "amount": 20000,
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "amount": 20000,
-  "index": {
-    "first_seen_at": "2026-10-26T18:00:00Z",
-    "listed_now": 16,
-    "rotations_in": [],
-    "rotations_out": [],
-    "snapshots_held": 3,
-    "status": "ok"
-  },
-  "limits": "Listing history covers only the snapshots held.",
-  "network": "eip155:8453",
-  "not_checked": "Operator identity and delivery quality are not checked.",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "reasons": [
-    {
-      "detail": "PayTo appears in the snapshots held with no payTo rotations.",
-      "name": "catalog track record",
-      "points": 0
-    }
-  ],
-  "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-  "risk_score": 0,
-  "sanctions": {
-    "matched": false,
-    "snapshot_date": "2026-10-21",
-    "status": "no_match"
-  },
-  "unknown_legs": [],
-  "verdict": "PROCEED",
-  "wallet": {
-    "age_days": 352,
-    "outgoing_tx_count_nonce": 137,
-    "status": "ok"
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/pre-trade-guard (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/counterparty-report — $0.1
 
 Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Legs that cannot run are marked as such. Use this when an agent is about to rely on a seller with no prior dealings.
@@ -332,192 +271,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-report (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/counterparty-report/deep — $0.25
-
-Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and funding sources, links to flagged counterparty wallets in the sampled transfers, and rug-history signals derived only from the legs read. Coverage windows are stated in the response. Use this when an agent needs the deepest one-call read on a seller before a large commitment.
-
-Price: $0.25 (250000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 250000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300 | scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 250000 units, asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, payTo FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ, maxTimeoutSeconds 300
-Tags: x402, security, verdict, sellers, agents, counterparty, payto, due-diligence, deep
-Input shape: type object; fields: chain (string), listing_url (string|null), pay_to (string, required), resource (string|null), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: chain (string), deep (object, required), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), network (string), pay_to (string, required), profile (object), service_url (string|null), tier (string, required), token_address (string|null)
-
-Worked request example (fixture):
-```json
-{
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "chain": "base",
-  "deep": {
-    "counterparties": [],
-    "coverage": {
-      "sanctions_snapshot_date": "2026-10-21",
-      "token_transfers_sampled": 3
-    },
-    "flagged_counterparty_links": [],
-    "funding_sources": [],
-    "rug_history_signals": [],
-    "wallet_age": {
-      "first_activity": "2025-11-02T14:03:11.000000Z",
-      "wallet_age_days": 385
-    }
-  },
-  "generated_at": "2026-11-22T12:00:00Z",
-  "legs": {
-    "wallet": {
-      "status": "ok"
-    }
-  },
-  "legs_failed": [],
-  "legs_not_requested": [
-    "token_verdict",
-    "listsmith"
-  ],
-  "legs_ok": [
-    "wallet",
-    "index"
-  ],
-  "legs_unavailable": [],
-  "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
-  "listing_url": null,
-  "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "profile": {
-    "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-    "flags": []
-  },
-  "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-  "tier": "deep",
-  "token_address": null
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-report-deep (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/counterparty-report/refresh — $0.05
-
-Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base, ethereum, solana). Eligibility keys on the payer wallet behind the payment, from the stall's purchase ledger; an ineligible call answers 403 and does not settle, and a delivered refresh restarts the window. Use this when re-verifying a known seller before a repeat payment.
-
-Price: $0.05 (50000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 50000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, security, verdict, sellers, agents, counterparty, payto, refresh, repeat-buyer
-Input shape: type object; fields: chain (string), listing_url (string|null), pay_to (string, required), resource (string|null), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: chain (string), generated_at (string, required), legs (object, required), legs_failed (array), legs_not_requested (array), legs_ok (array, required), legs_unavailable (array), limits (string), listing_url (string|null), network (string), pay_to (string, required), refresh (object, required), service_url (string|null), tier (string, required), token_address (string|null)
-
-Worked request example (fixture):
-```json
-{
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "chain": "base",
-  "generated_at": "2026-12-05T12:00:00Z",
-  "legs": {
-    "wallet": {
-      "status": "ok"
-    }
-  },
-  "legs_failed": [],
-  "legs_not_requested": [
-    "token_verdict",
-    "locksmith",
-    "listsmith"
-  ],
-  "legs_ok": [
-    "wallet",
-    "index"
-  ],
-  "legs_unavailable": [],
-  "limits": "Legs marked not_requested were not asked for and were not run.",
-  "listing_url": null,
-  "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "refresh": {
-    "eligibility": {
-      "eligible": true,
-      "reason": "prior_purchase_within_window",
-      "window_days": 7
-    },
-    "price_units": 50000
-  },
-  "service_url": null,
-  "tier": "refresh",
-  "token_address": null
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-report-refresh (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/counterparty-report/batch — $0.5
-
-Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report against the $0.10 single. Reports run concurrently; a wallet whose report totally fails is marked failed in its own slot and the rest still deliver, and only a total failure charges nothing. Use this when an agent screens a whole seller shortlist before choosing who to pay.
-
-Price: $0.5 (500000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 500000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, security, verdict, sellers, agents, counterparty, payto, batch, due-diligence
-Input shape: type object; fields: chain (string), listing_url (string|null), pay_tos (array, required), service_url (string|null), token_address (string|null)
-Output shape: type object; fields: batch (boolean, required), chain (string), limits (string, required), network (string), price_units (integer, required), reports (array, required), reports_failed (integer, required), reports_ok (integer, required), wallets_reported (integer, required), wallets_requested (integer, required)
-
-Worked request example (fixture):
-```json
-{
-  "pay_tos": [
-    "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-    "0x1111111111111111111111111111111111111111"
-  ]
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "batch": true,
-  "chain": "base",
-  "limits": "One flat $0.50 price covers up to 10 wallets ($0.05 per report vs the $0.10 single).",
-  "network": "eip155:8453",
-  "price_units": 500000,
-  "reports": [
-    {
-      "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-      "report": {
-        "legs_ok": [
-          "wallet",
-          "index"
-        ],
-        "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
-      },
-      "status": "ok"
-    },
-    {
-      "pay_to": "0x1111111111111111111111111111111111111111",
-      "report": {
-        "legs_ok": [
-          "wallet"
-        ],
-        "pay_to": "0x1111111111111111111111111111111111111111"
-      },
-      "status": "ok"
-    }
-  ],
-  "reports_failed": 0,
-  "reports_ok": 2,
-  "wallets_reported": 2,
-  "wallets_requested": 2
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-report-batch (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/counterparty-watch — $0.03
 
@@ -774,52 +527,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/due-diligence-pack (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/grade-my-stall — $0.005
-
-Grade My Stall — a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence in the newest catalog snapshot, Settled's record, x402scan ownership, and payTo consistency across sources. Checks that cannot be performed report unverified rather than a guessed value. Use this when you run a stall and want to know how buyers' tools see it.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, sellers, listings, verification, listing-grade, preflight, discovery, endpoint-verification
-Input shape: type object; fields: pay_to (string|null), resource_url (string, required)
-Output shape: type object; fields: checks (object, required), limits (string), overall (string, required), pay_to_supplied (string|null), resource (string, required), summary (object, required)
-
-Worked request example (fixture):
-```json
-{
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "resource_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "checks": {
-    "answers_402": {
-      "detail": "answers 402 with a parseable x402 challenge",
-      "status": "ok"
-    },
-    "payai": {
-      "detail": "no public catalogue read",
-      "status": "unverified"
-    }
-  },
-  "limits": "Live reads at report time, plus the newest Index snapshot.",
-  "overall": "no_issues_found",
-  "pay_to_supplied": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-  "summary": {
-    "issue": 0,
-    "not_found": 0,
-    "ok": 5,
-    "unverified": 2
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/grade-my-stall (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/receipt-verify — $0.002
 
 Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates — an amount alone is not proof of which route was called. Unknown transactions error honestly, unsettled. Use this when someone claims they paid and you want the chain's version. Base only.
@@ -872,107 +579,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/receipt-verify (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/flagged-paytos — $0.005
-
-Bad-payTo Registry Feed — the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and payTos of listings that vanished between snapshots. Built from the same two sources the Pre-Trade Guard screens against. No entry without evidence; entry and evidence caps are stated openly. Use this when a router or guard wants the fleet's current avoid-list in one cheap call.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, security, sanctions, registry, agents, payto, blocklist, risk-feed
-Input shape: type object
-Output shape: type object; fields: baseline_at (string|null), counts (object, required), current_at (string|null), entries (array, required), generated_at (string, required), index_note (string|null), limits (string), truncation (object)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "baseline_at": "2026-10-27T05:38:08Z",
-  "counts": {
-    "entries_returned": 101,
-    "flagged_paytos": 101,
-    "ofac_sdn": 91,
-    "rotated_away_events": 3,
-    "vanished_events": 12
-  },
-  "current_at": "2026-10-27T11:39:12Z",
-  "entries": [
-    {
-      "evidence": {
-        "ofac_sdn": {
-          "detail": "Address appears verbatim in the bundled OFAC SDN digital-currency snapshot.",
-          "snapshot_date": "2026-10-21",
-          "snapshot_source": "https://www.treasury.gov/ofac/downloads/sdn.csv"
-        }
-      },
-      "pay_to": "0x0330070fd38ec3bb94f58fa55d40368271e9e54a",
-      "reasons": [
-        "ofac_sdn"
-      ]
-    }
-  ],
-  "generated_at": "2026-10-27T12:00:00Z",
-  "index_note": null,
-  "limits": "Flags are evidence, not verdicts.",
-  "truncation": {
-    "entries_capped_at": 500,
-    "entries_truncated": 0,
-    "evidence_examples_per_reason": 5
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/flagged-paytos (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/agent-card-verify — $0.005
-
-Agent-Card Verifier — an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos compared with the card's declared wallets, declared prices with live challenge amounts. Undeclared fields report not_checked rather than a guessed value; an unreachable card errors honestly, unsettled. Use this when an agent's card claims more than its endpoints do.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, agents, erc-8004, verification, identity, agent-card, manifest, preflight
-Input shape: type object; fields: agent_id (integer|null), agent_url (string|null)
-Output shape: type object; fields: agent_id (integer|null), card_name (string|null), card_url (string, required), checks (object, required), limits (string), overall (string, required), source (string), summary (object, required)
-
-Worked request example (fixture):
-```json
-{
-  "agent_id": 97809
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "agent_id": 97809,
-  "card_name": "Ren",
-  "card_url": "https://raw.githubusercontent.com/QuincyGB/ren-executor-metadata/main/agent.json",
-  "checks": {
-    "card_parses": {
-      "detail": "card fetched and parsed",
-      "status": "ok"
-    },
-    "payto_matches": {
-      "detail": "no probed endpoint issued a payment challenge \u2014 not checked",
-      "status": "not_checked"
-    }
-  },
-  "limits": "Live reads at report time.",
-  "overall": "no_issues_found",
-  "source": "erc8004_registry",
-  "summary": {
-    "issue": 0,
-    "not_checked": 2,
-    "ok": 2
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/agent-card-verify (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/tube-search — $0.005
 
@@ -1142,249 +748,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/video-transcript (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/page-metadata — $0.005
-
-One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count — fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: fetch, metadata, web, opengraph, agents, web-fetch, page-metadata
-Input shape: type object; fields: url (string, required)
-Output shape: type object; fields: canonical (string|null), description (string|null), favicon (string|null), final_url (string, required), headings (object, required), lang (string|null), og (object, required), title (string|null), twitter (object, required), url (string, required), word_count (integer, required)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://www.x402.org/"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "canonical": "https://www.x402.org/",
-  "description": "An open standard for internet-native payments.",
-  "favicon": "https://www.x402.org/favicon.ico",
-  "final_url": "https://www.x402.org/",
-  "headings": {
-    "h1": [
-      "x402"
-    ],
-    "h2": [
-      "How it works"
-    ]
-  },
-  "lang": "en",
-  "og": {
-    "title": "x402",
-    "type": "website"
-  },
-  "title": "x402 \u2014 internet-native payments",
-  "twitter": {
-    "card": "summary"
-  },
-  "url": "https://www.x402.org/",
-  "word_count": 120
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/page-metadata (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/feed-digest — $0.01
-
-One RSS or Atom feed digested in one call: the feed's title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a ready-to-read Markdown digest of the same items. Pays per call or with one Toolkit Pack credit. Use this when an agent monitors a feed inside a workflow and wants the items, not a parser project.
-
-Price: $0.01 (10000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 10000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: fetch, rss, atom, feed, markdown, agents, feed-digest, monitoring
-Input shape: type object; fields: max_items (integer), pack_id (string|null), url (string, required)
-Output shape: type object; fields: count (integer, required), feed_description (string|null), feed_link (string|null), feed_title (string|null), final_url (string, required), items (array, required), markdown (string, required), url (string, required)
-
-Worked request example (fixture):
-```json
-{
-  "max_items": 10,
-  "url": "https://www.x402.org/feed.xml"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "count": 1,
-  "feed_description": "News about the x402 standard.",
-  "feed_link": "https://www.x402.org/",
-  "feed_title": "x402 Updates",
-  "final_url": "https://www.x402.org/feed.xml",
-  "items": [
-    {
-      "author": null,
-      "link": "https://www.x402.org/news/v2",
-      "published": "Fri, 07 Nov 2026 10:00:00 GMT",
-      "summary": "The v2 specification is published.",
-      "title": "x402 v2 is live"
-    }
-  ],
-  "markdown": "# x402 Updates\n\n## x402 v2 is live\n\nFri, 07 Nov 2026 10:00:00 GMT \u00b7 https://www.x402.org/news/v2\n\nThe v2 specification is published.",
-  "url": "https://www.x402.org/feed.xml"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/feed-digest (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/url-unshorten — $0.005
-
-The full redirect chain of one URL, walked server-side: every hop's URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery — a final 404 still resolves honestly. Use this when an agent needs to know where a short or wrapped link really goes before trusting or fetching it.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: fetch, url, redirect, unshorten, agents, url-unshorten, link-check
-Input shape: type object; fields: url (string, required)
-Output shape: type object; fields: content_type (string|null), final_status (integer, required), final_url (string, required), hops (array, required), redirects (integer, required), url (string, required)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://bit.ly/3x402example"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "content_type": "text/html; charset=utf-8",
-  "final_status": 200,
-  "final_url": "https://www.x402.org/",
-  "hops": [
-    {
-      "status": 301,
-      "url": "https://bit.ly/3x402example"
-    },
-    {
-      "status": 200,
-      "url": "https://www.x402.org/"
-    }
-  ],
-  "redirects": 1,
-  "url": "https://bit.ly/3x402example"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/url-unshorten (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/tube-search/batch — $0.03
-
-Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only fails when every query does. Pack credits are not accepted on batch routes. Use this when an agent sweeps many searches at once instead of paying settlement overhead on every single search.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: search, youtube, video, batch, agents, youtube-search, bulk
-Input shape: type object; fields: channel (string|null), duration (string|null), max_results (integer), queries (array, required), uploaded_within (string|null)
-Output shape: type object; fields: count (integer, required), results (array, required), succeeded (integer, required)
-
-Worked request example (fixture):
-```json
-{
-  "max_results": 5,
-  "queries": [
-    "base blockchain x402 tutorial",
-    "x402 facilitator explained"
-  ]
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "count": 2,
-  "results": [
-    {
-      "count": 1,
-      "query": "base blockchain x402 tutorial",
-      "results": [
-        {
-          "channel": "Example Channel",
-          "duration": "10:24",
-          "duration_seconds": 624,
-          "published": "3 days ago",
-          "thumbnail": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-          "title": "x402 explained in 10 minutes",
-          "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-          "video_id": "dQw4w9WgXcQ",
-          "views": "12K views"
-        }
-      ]
-    },
-    {
-      "count": 1,
-      "query": "x402 facilitator explained",
-      "results": [
-        {
-          "channel": "Example Channel",
-          "duration": "8:02",
-          "duration_seconds": 482,
-          "published": "1 week ago",
-          "thumbnail": "https://i.ytimg.com/vi/abc123XYZ09/hqdefault.jpg",
-          "title": "How x402 facilitators settle",
-          "url": "https://www.youtube.com/watch?v=abc123XYZ09",
-          "video_id": "abc123XYZ09",
-          "views": "3K views"
-        }
-      ]
-    }
-  ],
-  "succeeded": 2
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/tube-search-batch (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/page-to-markdown/batch — $0.03
-
-Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the batch only fails when every URL does. Pack credits are not accepted on batch routes. Use this when an agent reads pages in bulk instead of paying settlement overhead on every fetch.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: fetch, markdown, web, batch, agents, web-fetch, bulk
-Input shape: type object; fields: urls (array, required)
-Output shape: type object; fields: count (integer, required), results (array, required), succeeded (integer, required)
-
-Worked request example (fixture):
-```json
-{
-  "urls": [
-    "https://www.x402.org/",
-    "https://example.com/"
-  ]
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "count": 2,
-  "results": [
-    {
-      "final_url": "https://www.x402.org/",
-      "markdown": "# x402\n\nAn open standard for internet-native payments.",
-      "title": "x402 \u2014 internet-native payments",
-      "url": "https://www.x402.org/",
-      "word_count": 8
-    },
-    {
-      "final_url": "https://example.com/",
-      "markdown": "# Example Domain\n\nThis domain is for use in documentation examples.",
-      "title": "Example Domain",
-      "url": "https://example.com/",
-      "word_count": 9
-    }
-  ],
-  "succeeded": 2
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/page-to-markdown-batch (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/repo-vitals — $0.005
 
 Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one.
@@ -1424,38 +787,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/repo-vitals (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/repo-readme — $0.005
-
-One GitHub repository's README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes 'owner/name' or a github.com URL. Use this when Repo Vitals scored a repo and the agent needs to read what the project says it does, not just how it scores.
-
-Price: $0.005 (5000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: github, readme, markdown, documentation, agents, repo-readme, repository
-Input shape: type object; fields: repo (string, required)
-Output shape: type object; fields: bytes (integer, required), chars (integer, required), html_url (string|null), markdown (string, required), path (string|null), repo (string, required), truncated (boolean, required)
-
-Worked request example (fixture):
-```json
-{
-  "repo": "QuincyGB/token-verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "bytes": 2048,
-  "chars": 2048,
-  "html_url": "https://github.com/QuincyGB/token-verdict/blob/main/README.md",
-  "markdown": "# Token Verdict\n\nOne-call token verdicts for x402 sellers.",
-  "path": "README.md",
-  "repo": "QuincyGB/token-verdict",
-  "truncated": false
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/repo-readme (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/price-check — $0.03
 
@@ -1550,55 +881,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/card-smith (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/job-scout — $0.03
-
-A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every row, with a stale flag when the snapshot ages past 24 hours. Use this when your agent is looking for paid work.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: jobs, bounties, agents, work, digest, agent-jobs, bounty-board
-Input shape: type object; fields: capabilities (array), limit (integer)
-Output shape: type object; fields: count (integer, required), data_stale (boolean, required), jobs (array, required), note (string, required), snapshot_age_hours (number|null), snapshot_fetched_at (string|null), snapshot_source (string|null)
-
-Worked request example (fixture):
-```json
-{
-  "capabilities": [
-    "research"
-  ],
-  "limit": 5
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "count": 1,
-  "data_stale": false,
-  "jobs": [
-    {
-      "budget_usd": 12.0,
-      "capabilities": [
-        "research",
-        "data-analysis"
-      ],
-      "expires_at": "2026-10-23T16:15:00Z",
-      "fetched_at": "2026-10-21T19:49:00Z",
-      "platform": "Synmerco",
-      "status": "open",
-      "title": "FDIC bank health snapshot, 10 Florida banks",
-      "url": "https://synmerco.com"
-    }
-  ],
-  "note": "Snapshot data from our own platform sweeps.",
-  "snapshot_age_hours": 2.0,
-  "snapshot_fetched_at": "2026-10-21T19:49:00Z",
-  "snapshot_source": "Ren's Synmerco sweep"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/job-scout (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/recheck — $0.005
 
 Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Watch and pack state persist across redeploys on the service volume. Checking the same endpoint on a schedule? A pack option exists — POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds.
@@ -1646,193 +928,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/recheck (source: recorded; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/recheck/plus — $0.03
-
-Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the check's own fingerprint, its first funders and major inbound sources from sampled transfers, both flag sources cited. A non-x402 target's trace answers not_applicable; the check still delivers. Use this when a changed endpoint also needs a who-funds-this-wallet answer in one call.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: monitoring, x402, change-detection, diff, agents, funding-trace, counterparty, payto
-Input shape: type object; fields: url (string, required), watch_id (string)
-Output shape: type object; fields: changes (array, required), checked_at (string, required), current (object, required), kind (string, required), plus (object, required), status (string, required), summary (string, required), tier (string, required), url (string, required), watch_id (string, required)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict",
-  "watch_id": "token-verdict-main"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "changes": [],
-  "checked_at": "2026-12-05T12:00:00Z",
-  "current": {
-    "amount": "20000",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-    "status_code": 402
-  },
-  "kind": "x402",
-  "plus": {
-    "funding_trace": {
-      "first_funders": [],
-      "funding_source_count_in_sample": 0,
-      "major_inbound_sources": [],
-      "status": "ok",
-      "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
-    }
-  },
-  "status": "BASELINE",
-  "summary": "Baseline recorded for this x402 target; the next call for this watch reports what changed against it.",
-  "tier": "plus",
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict",
-  "watch_id": "token-verdict-main"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/recheck-plus (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/alert-pack — $0.1
-
-Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the pack's filter, the first evaluation is a silent baseline, and each later change event consumes one alert — pushed to your webhook when registered and always recorded for the free read at POST /v1/alert-pack/balance. Expires in 90 days. Use this when an agent wants a finite alert budget.
-
-Price: $0.1 (100000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 100000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, monitoring, alerts, prepaid, agents, index, counterparty, watch
-Input shape: type object; fields: email (string|null), payer (string|null), target (string, required), target_kind (string, required), webhook_url (string|null)
-Output shape: type object; fields: alerts_delivered (integer), alerts_remaining (integer, required), alerts_total (integer, required), created_at (string), email (string|null), expired (boolean), expires_at (string, required), expiry_days (integer), kind (string, required), note (string), pack_id (string, required), price_units (integer), target (string, required), target_kind (string, required), webhook_url (string|null)
-
-Worked request example (fixture):
-```json
-{
-  "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "target_kind": "wallet"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "alerts_delivered": 0,
-  "alerts_remaining": 10,
-  "alerts_total": 10,
-  "created_at": "2026-12-05T12:00:00Z",
-  "email": null,
-  "expired": false,
-  "expires_at": "2027-03-05T12:00:00Z",
-  "expiry_days": 90,
-  "kind": "alert_pack",
-  "note": "Alerts are generated when new Verdict Index catalog snapshots land (about every 6 hours).",
-  "pack_id": "alertpack_9c73fa7ea40a6411b6517bd8cb3465a6",
-  "price_units": 100000,
-  "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "target_kind": "wallet",
-  "webhook_url": null
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/alert-pack (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/watch-subscription — $0.3
-
-Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: 'contract' (LockSmith contract-watch), 'approval' (approval-watch) or 'verdict' (verdict-watch), each at the $0.03 one-shot list price, prepaid. First check baselines free; later checks run every interval_hours (1–168, default 24); only a CHANGED check is delivered — webhook plus free poll read at POST /v1/watch-subscription/status. 90-day expiry. Use this when an agent wants a contract, wallet or token watched.
-
-Price: $0.3 (300000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 300000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, monitoring, watch, subscription, prepaid, agents, contract, approvals, token
-Input shape: type object; fields: chain (string|null), email (string|null), interval_hours (integer), payer (string|null), target (string, required), watch_kind (string, required), webhook_url (string|null)
-Output shape: type object; fields: active (boolean), cancelled (boolean), chain (string|null), check_price_units (integer), checks_remaining (integer, required), checks_total (integer, required), checks_used (integer), created_at (string), email (string|null), expired (boolean), expires_at (string, required), expiry_days (integer), interval_hours (integer), kind (string, required), last_run_at (string|null), last_status (string|null), next_due_at (string|null), note (string), price_units (integer), sub_id (string, required), target (string, required), watch_kind (string, required), webhook_url (string|null)
-
-Worked request example (fixture):
-```json
-{
-  "interval_hours": 24,
-  "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "watch_kind": "contract"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "active": true,
-  "cancelled": false,
-  "chain": null,
-  "check_price_units": 30000,
-  "checks_remaining": 10,
-  "checks_total": 10,
-  "checks_used": 0,
-  "created_at": "2026-12-06T12:00:00Z",
-  "email": null,
-  "expired": false,
-  "expires_at": "2027-03-06T12:00:00Z",
-  "expiry_days": 90,
-  "interval_hours": 24,
-  "kind": "watch_subscription",
-  "last_run_at": "2026-12-06T12:00:00Z",
-  "last_status": "baseline",
-  "next_due_at": "2026-12-07T12:00:00Z",
-  "note": "Recurring watch: one engine check per interval (24h); only changed checks are delivered.",
-  "price_units": 300000,
-  "sub_id": "watchsub_9c73fa7ea40a6411b6517bd8cb3465a6",
-  "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "watch_kind": "contract",
-  "webhook_url": null
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/watch-subscription (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/index/changes — $0.03
-
-Verdict Index — the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots refresh about every 6 hours; until two exist this returns 502 and charges nothing. Filter by resource, payTo, service name, or network — every chain covered, Solana included; the summary breaks counts down by network. Use this when a router needs what changed since its last sync.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: index, x402, changelog, catalog, monitoring, agents, drift, catalogue-diff, catalogue
-Input shape: type object; fields: limit (integer), network (string), pay_to (string), resource_contains (string), service_name (string)
-Output shape: type object; fields: baseline_at (string, required), current_at (string, required), events (array, required), events_returned (integer), generated_at (string), summary (object, required)
-
-Worked request example (fixture):
-```json
-{
-  "limit": 50,
-  "resource_contains": "token-verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "baseline_at": "2026-10-26T18:00:00Z",
-  "current_at": "2026-10-27T00:00:00Z",
-  "events": [
-    {
-      "after": "new copy",
-      "before": "old copy",
-      "field": "description",
-      "kind": "field_changed",
-      "resource": "https://token-verdict-production.up.railway.app/v1/verdict"
-    }
-  ],
-  "events_returned": 1,
-  "generated_at": "2026-10-27T00:05:00Z",
-  "summary": {
-    "added": 412,
-    "field_changes": 3,
-    "removed": 397,
-    "resources_after": 78142,
-    "resources_before": 78127
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/index-changes (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/index/history — $0.01
 
@@ -1932,63 +1027,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/orchestrate (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/orchestrate/deep — $0.25
-
-Orchestrate Deep — the premium combined answer ($0.25): every stall's check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet (dual-source flag screen included) — composed into ONE overall verdict (AVOID / CAUTION / PROCEED) with reasons listed. Failed legs are marked and cap the verdict at CAUTION; only a total failure charges nothing. Use this when an agent wants the fleet's deepest single receipt.
-
-Price: $0.25 (250000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 250000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: bundle, x402, verdict, audit, agents, fleet, counterparty, deep, preflight
-Input shape: type object; fields: address (string, required), chain (string), listing_url (string, required), pay_to (string|null), service_url (string, required)
-Output shape: type object; fields: counterparty_wallet (string, required), legs (object, required), legs_failed (array, required), legs_ok (array, required), limits (string, required), listing_url (string, required), overall_verdict (string, required), service_url (string, required), tier (string, required), token (object, required), verdict_reasons (array, required)
-
-Worked request example (fixture):
-```json
-{
-  "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
-  "chain": "base",
-  "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "service_url": "https://token-verdict-production.up.railway.app/v1/verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "counterparty_wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "legs": {
-    "token_verdict": {
-      "headline": "SOLID (risk 9.0)",
-      "status": "ok"
-    }
-  },
-  "legs_failed": [
-    "listsmith"
-  ],
-  "legs_ok": [
-    "token_verdict",
-    "route_verdict",
-    "locksmith",
-    "counterparty"
-  ],
-  "limits": "The overall verdict is a deterministic composition of the legs in this response.",
-  "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-  "overall_verdict": "CAUTION",
-  "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
-  "tier": "deep",
-  "token": {
-    "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
-    "chain": "base"
-  },
-  "verdict_reasons": [
-    "listsmith leg failed"
-  ]
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/orchestrate-deep (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/recheck/pack — $0.1
 
@@ -2175,197 +1213,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/fleet-pass (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/fleet-pass-20 — $20
-
-Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price — no holder discounts (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a framework loop calls the fleet often enough that a $5 pass would run dry mid-run.
-
-Price: $20 (20000000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 20000000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: prepaid, x402, budget, agents, fleet, frameworks, prepaid-balance, fleet-pass
-Input shape: type object
-Output shape: type object; fields: balance_units (integer, required), balance_usd (number), created_at (string), expired (boolean), expires_at (string, required), expiry_days (integer), note (string), pass_id (string, required), price_units (integer), total_units (integer), total_usd (number)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "balance_units": 20000000,
-  "balance_usd": 20.0,
-  "created_at": "2026-10-27T16:00:00Z",
-  "expired": false,
-  "expires_at": "2027-01-25T16:00:00Z",
-  "expiry_days": 90,
-  "note": "Spend with the X-Fleet-Pass header on any fleet route; each call debits that route's listed price. Read the balance free at POST /v1/fleet-pass/balance.",
-  "pass_id": "fpass_9c73fa7ea40a6411b6517bd8cb3465a6b3",
-  "price_units": 20000000,
-  "total_units": 20000000,
-  "total_usd": 20.0
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/fleet-pass-20 (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/entitlement-pass — $9
-
-Prepaid Entitlement (30 days) — one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop calls the row steadily for a month and wants one payment, not eighteen hundred.
-
-Price: $9 (9000000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 9000000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: prepaid, x402, entitlement, credits, agents, subscription, ed25519
-Input shape: type object
-Output shape: type object; fields: created_at (string), credits_remaining (integer, required), credits_total (integer), expired (boolean), expires_at (string, required), jti (string, required), kind (string), note (string), price_units (integer), revoked (boolean), token (string, required)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "created_at": "2026-11-19T20:00:00Z",
-  "credits_remaining": 1800,
-  "credits_total": 1800,
-  "expired": false,
-  "expires_at": "2026-12-19T20:00:00Z",
-  "jti": "ent_00000000000000000000000000000000",
-  "kind": "pass",
-  "note": "Spend with the X-Entitlement header on any StallRow paid route; each call spends one credit. Read the balance free at POST /v1/entitlement/balance.",
-  "price_units": 9000000,
-  "revoked": false,
-  "token": "ent1.eyJleHAiOjE3NjQwMDAwMDAsImp0aSI6ImVudF8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCJ9.signature"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/entitlement-pass (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/entitlement-pack — $5
-
-Prepaid Entitlement (credit pack) — one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and the server ledger. No auto-renewal. Use this when a loop wants a bulk credit bundle without a time-boxed pass.
-
-Price: $5 (5000000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 5000000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: prepaid, x402, entitlement, credits, agents, credit-pack, ed25519
-Input shape: type object
-Output shape: type object; fields: created_at (string), credits_remaining (integer, required), credits_total (integer), expired (boolean), expires_at (string, required), jti (string, required), kind (string), note (string), price_units (integer), revoked (boolean), token (string, required)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "created_at": "2026-11-19T20:00:00Z",
-  "credits_remaining": 1000,
-  "credits_total": 1000,
-  "expired": false,
-  "expires_at": "2027-02-17T20:00:00Z",
-  "jti": "ent_00000000000000000000000000000000",
-  "kind": "pack",
-  "note": "Spend with the X-Entitlement header on any StallRow paid route; each call spends one credit. Read the balance free at POST /v1/entitlement/balance.",
-  "price_units": 5000000,
-  "revoked": false,
-  "token": "ent1.eyJleHAiOjE3NzIwMDAwMDAsImp0aSI6ImVudF8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCJ9.signature"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/entitlement-pack (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/sign-read — $0.01
-
-Sign Reader — read one x402 endpoint's 402 challenge: both wire formats (v2 PAYMENT-REQUIRED header, v1 JSON body) parsed and normalized (network, asset, amount atomic and exact decimal, payTo, scheme), malformed fields named, declared-vs-live mismatches (method included) when you pass your catalogue entry, and a compatibility verdict for the official Python and TypeScript x402 SDKs. Probe is unpaid. Use this when a checker's parser keeps choking on sellers' signs.
-
-Price: $0.01 (10000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 10000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, inspector, challenge, sdk, verification, discovery, manifest, preflight, challenge-parse
-Input shape: type object; fields: declared_amount (string|null), declared_method (string|null), declared_network (string|null), declared_pay_to (string|null), url (string, required)
-Output shape: type object; fields: accepts (array, required), challenge_found (boolean, required), defects (array), http_status (integer|null), limits (string), mismatches (array), origin (string), read_at (string), sdk_compat (object|null), url (string, required), x402_version (integer|null)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://example.com/v1/verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "accepts": [
-    {
-      "amount_atomic": "5000",
-      "amount_decimal": "0.005",
-      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "description": "A target service.",
-      "max_timeout_seconds": 300,
-      "network": "eip155:8453",
-      "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-      "resource": "https://example.com/v1/verdict",
-      "scheme": "exact"
-    }
-  ],
-  "challenge_found": true,
-  "defects": [],
-  "http_status": 402,
-  "limits": "One unpaid probe per method tried, at call time.",
-  "mismatches": [],
-  "origin": "https://example.com",
-  "read_at": "2026-10-30T12:00:00Z",
-  "sdk_compat": {
-    "python": {
-      "failures": [],
-      "parses": true
-    },
-    "typescript": {
-      "failures": [],
-      "parses": true
-    }
-  },
-  "url": "https://example.com/v1/verdict",
-  "x402_version": 2
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/sign-read (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/score-book — $0.01
-
-Score Book — an x402 target's track record: check history, prices/payTos carried, catalogue presence, and — for url/origin — patrol facts from the patrol snapshot (open defects by class, first/last seen; recoveries with receipt ids; snapshot provenance). Patrol is periodic — facts are as of the snapshot, not live data; it holds no payTo data, so payTo patrol sections are empty. Unknown: found=false. Use this when judging a stall needs its history, not just its current sign.
-
-Price: $0.01 (10000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 10000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, inspector, history, reputation, monitoring, track-record, drift, catalogue-presence
-Input shape: type object; fields: origin (string|null), pay_to (string|null), url (string|null)
-Output shape: type object; fields: computed_at (string), found (boolean, required), limits (string), target (object, required)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://example.com/v1/verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "computed_at": "2026-10-30T12:00:00Z",
-  "found": true,
-  "limits": "Aggregates cover only what this service's stores hold.",
-  "target": {
-    "type": "url",
-    "value": "https://example.com/v1/verdict"
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/score-book (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/guard — $0.01
 
 Guard — one pay / caution / avoid verdict for one x402 endpoint, composed from the row's inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus rotation/vanishing flags, evidence attached), and the resource's recorded history — unknown history caps the verdict at CAUTION. Every verdict carries its reasons; the one probe inside is unpaid. Use this when your agent is about to pay an endpoint it does not know.
@@ -2412,54 +1259,6 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/guard (source: schema-example; labelled in-band sample=true, live=false).
 
-### POST https://stall-row.verdictrow.com/v1/physical — $0.03
-
-Inspector Physical — the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader's challenge report, Score Book's track record, Guard's PROCEED/CAUTION/ABORT verdict as the headline, and a Recheck that probes and records the target (BASELINE/UNCHANGED/CHANGED, in the public feed). No RouteVerdict leg. Bad targets are delivered reports; only SSRF refusals are 422. Use this when your agent wants one endpoint's complete picture before paying it.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, inspector, bundle, pre-pay, monitoring, preflight, endpoint-verification, delivery-verified, payto
-Input shape: type object; fields: url (string, required), watch_id (string|null)
-Output shape: type object; fields: book (object, required), guard (object, required), limits (string), recheck (object, required), sign (object, required), summary (object), url (string, required), verdict (string, required)
-
-Worked request example (fixture):
-```json
-{
-  "url": "https://example.com/v1/verdict"
-}
-```
-
-Worked response example (fixture):
-```json
-{
-  "book": {
-    "found": false
-  },
-  "guard": {
-    "reasons": [],
-    "verdict": "CAUTION"
-  },
-  "limits": "One call, four legs, at call time.",
-  "recheck": {
-    "recorded": true,
-    "status": "BASELINE"
-  },
-  "sign": {
-    "challenge_found": true,
-    "x402_version": 2
-  },
-  "summary": {
-    "headline": "Guard verdict CAUTION; recheck BASELINE (recorded).",
-    "recheck_status": "BASELINE",
-    "verdict": "CAUTION"
-  },
-  "url": "https://example.com/v1/verdict",
-  "verdict": "CAUTION"
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/physical (source: schema-example; labelled in-band sample=true, live=false).
-
 ### POST https://stall-row.verdictrow.com/v1/payto-pin/verify — $0.01
 
 PayTo Pin Verify — check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters.
@@ -2503,123 +1302,6 @@ Worked response example (fixture):
 ```
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/payto-pin-verify (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/toolkit/pack — $0.1
-
-Toolkit Pack — one $0.10 payment buys 125 prepaid calls ($0.0008 each instead of the $0.01 singles) spendable on Sign Reader, Score Book, Guard, Tube Search, Page to Markdown, or Video Details in any mix, good for 90 days. Spend via pack_id (body or X-Toolkit-Pack header) on those routes; read the balance free at POST /v1/toolkit/pack-balance. An exhausted pack returns 402 rather than charging per call. Use this when your agent runs these tools regularly.
-
-Price: $0.1 (100000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 100000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, inspector, prepaid, agents, toolkit, inspector-toolkit, preflight
-Input shape: type object
-Output shape: type object; fields: created_at (string), credits_remaining (integer, required), credits_total (integer, required), expired (boolean), expires_at (string, required), expiry_days (integer), family (string, required), note (string), pack_id (string, required), price_units (integer), routes (array)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "created_at": "2026-10-31T13:00:00Z",
-  "credits_remaining": 125,
-  "credits_total": 125,
-  "expired": false,
-  "expires_at": "2027-01-29T13:00:00Z",
-  "expiry_days": 90,
-  "family": "toolkit",
-  "note": "Spend credits with POST /v1/sign-read, /v1/score-book, /v1/guard, /v1/tube-search, /v1/page-to-markdown, /v1/video-details, /v1/video-transcript or /v1/feed-digest: send this pack_id in the body or the X-Toolkit-Pack header. Read the balance free at POST /v1/toolkit/pack-balance.",
-  "pack_id": "tkpack_9c73fa7ea40a6411b6517bd8cb3465a6",
-  "price_units": 1000000,
-  "routes": [
-    "/v1/sign-read",
-    "/v1/score-book",
-    "/v1/guard"
-  ]
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/toolkit-pack (source: schema-example; labelled in-band sample=true, live=false).
-
-### POST https://stall-row.verdictrow.com/v1/ledger-dataset — $0.03
-
-Ledger Dataset (summary) — per-origin rollup of the fleet's x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open defects and recoveries by class, last-seen times, provenance. Observation data only — no operator contacts. Use this when you want the town-wide state of the x402 catalogue before buying the full per-route pull.
-
-Price: $0.03 (30000 USDC atomic units on Base).
-Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
-Tags: x402, inspector, dataset, catalogue, monitoring, observation-ledger
-Input shape: type object
-Output shape: type object; fields: origins (array, required), provenance (object, required), tier (string, required), totals (object, required)
-
-Worked request example (fixture):
-```json
-{}
-```
-
-Worked response example (fixture):
-```json
-{
-  "origins": [
-    {
-      "changes": 2,
-      "checks": 12,
-      "defect_classes": [
-        "catalogue_mismatch"
-      ],
-      "last_seen": "2026-10-29T00:00:00Z",
-      "origin": "https://example.com",
-      "patrol_defect_classes": [
-        "unexpected_status"
-      ],
-      "patrol_open": 1,
-      "patrol_recovered": 1,
-      "recoveries": 0,
-      "routes": 3
-    }
-  ],
-  "provenance": {
-    "generated_at": "2026-10-30T00:00:00Z",
-    "limits": "Observation data only: the Recheck history records answered checks; the catalogue side is limited to the snapshots this service holds; the patrol side is a point-in-time export of the PC patrol ledger.",
-    "snapshot_id": "9f2c1a4b5e6d7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7",
-    "sources": {
-      "index_snapshots": [
-        {
-          "captured_at": "2026-10-29T00:00:00Z",
-          "id": 12,
-          "resource_count": 9012
-        }
-      ],
-      "patrol_snapshot": {
-        "generated_at": "2026-10-30T00:00:00Z",
-        "id": "9f2c1a4b5e6d7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7",
-        "open_defects": 700,
-        "patrol_as_of": "2026-10-30T00:00:00Z",
-        "patrol_run_id": "20261030T000000Z",
-        "patrol_runs_total": 150,
-        "recoveries": 80
-      },
-      "recheck_records": 1204,
-      "routes_from_index": 9012,
-      "routes_from_patrol": 780,
-      "routes_from_recheck": 87
-    }
-  },
-  "tier": "summary",
-  "totals": {
-    "changes": 133,
-    "checks": 1204,
-    "defective_routes": 61,
-    "origins": 2400,
-    "patrol_open_defects": 700,
-    "patrol_recoveries": 80,
-    "recoveries": 4,
-    "routes": 9050
-  }
-}
-```
-
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/ledger-dataset (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/ledger-dataset/full — $0.1
 
@@ -2753,6 +1435,94 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/ledger-dataset-full (source: schema-example; labelled in-band sample=true, live=false).
 
+### POST https://stall-row.verdictrow.com/v1/company-lookup — $0.03
+
+Company Lookup — resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: company, sec, edgar, gleif, lei, wikidata, openalex, entity-resolution, agents
+Input shape: type object; fields: country (string|null), query (string, required)
+Output shape: type object; fields: attribution, candidates, checked_at, company, confidence, confidence_basis, country, limits, query, sources, status
+
+Worked request example (fixture):
+```json
+{
+  "query": "Apple Inc."
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "attribution": "SEC EDGAR (public filings data), GLEIF LEI data, Wikidata (CC0), OpenAlex (CC0)",
+  "candidates": [
+    {
+      "lei": "HWUPKR0MPOU8FGXBT394",
+      "name": "Apple Inc.",
+      "score": 1.0,
+      "source": "gleif"
+    }
+  ],
+  "checked_at": "2026-12-11T12:00:00+00:00",
+  "company": {
+    "cik": 320193,
+    "city": "Cupertino",
+    "country": "US",
+    "description": "American multinational technology company",
+    "entity_status": "ACTIVE",
+    "exchanges": [
+      "Nasdaq"
+    ],
+    "jurisdiction": "US-CA",
+    "legal_form": null,
+    "lei": "HWUPKR0MPOU8FGXBT394",
+    "name": "Apple Inc.",
+    "openalex_id": null,
+    "registration_status": "ISSUED",
+    "sic": "3571",
+    "sic_description": "Electronic Computers",
+    "ticker": "AAPL",
+    "website": null,
+    "wikidata_id": "Q312",
+    "works_count": null
+  },
+  "confidence": 0.96,
+  "confidence_basis": "best name score 1.0 from gleif, 3 source(s) at or above 0.9",
+  "country": null,
+  "limits": "Public-registry identity only; absence is not proof a company does not exist.",
+  "query": "Apple Inc.",
+  "sources": [
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "sec_edgar",
+      "status": "ok"
+    },
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "gleif",
+      "status": "ok"
+    },
+    {
+      "candidates": 1,
+      "detail": null,
+      "source": "wikidata",
+      "status": "ok"
+    },
+    {
+      "candidates": 0,
+      "detail": null,
+      "source": "openalex",
+      "status": "ok"
+    }
+  ],
+  "status": "matched"
+}
+```
+
+Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/company-lookup (source: schema-example; labelled in-band sample=true, live=false).
+
 ## Pack mechanics (fleet prepaid packs, sold on StallRow)
 
 Packs and passes are prepaid balances that replace per-call payment on their routes. Each entry below is a priced route in the canonical registry; its stated price and mechanics are the registry's own record of that route.
@@ -2761,10 +1531,6 @@ Packs and passes are prepaid balances that replace per-call payment on their rou
 
 Recheck watch pack — the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id — spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance, and an exhausted pack returns 402 rather than charging per call. Use this when anything checks the same endpoint more than ~3 times a week.
 
-### POST https://stall-row.verdictrow.com/v1/toolkit/pack — $0.1
-
-Toolkit Pack — one $0.10 payment buys 125 prepaid calls ($0.0008 each instead of the $0.01 singles) spendable on Sign Reader, Score Book, Guard, Tube Search, Page to Markdown, or Video Details in any mix, good for 90 days. Spend via pack_id (body or X-Toolkit-Pack header) on those routes; read the balance free at POST /v1/toolkit/pack-balance. An exhausted pack returns 402 rather than charging per call. Use this when your agent runs these tools regularly.
-
 ### POST https://stall-row.verdictrow.com/v1/fleet-check/pack — $0.1
 
 Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run — one credit per sweep, with no per-route charge — diff against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously.
@@ -2772,12 +1538,6 @@ Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 10
 ### POST https://stall-row.verdictrow.com/v1/fleet-pass — $5
 
 Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a loop calls more than one fleet service and wants one budget, not a payment per call.
-
-### POST https://stall-row.verdictrow.com/v1/fleet-pass-20 — $20
-
-Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price — no holder discounts (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a framework loop calls the fleet often enough that a $5 pass would run dry mid-run.
-
-Spending a pack: send the pack id in the request body (pack_id) or the pack's header (X-Recheck-Pack for Recheck packs, X-Toolkit-Pack for Toolkit packs); each call debits one credit instead of a per-call payment. Spending a Fleet Pass: send the pass id as the X-Fleet-Pass header on any priced route across all five stalls; each call debits that route's listed price from the pass balance. Pack and pass balances are readable free from the holder reads named in each stall's llms.txt / skill.md (the id alone is the credential).
 
 ## Recheck feed v2 + hash chain (StallRow)
 

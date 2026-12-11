@@ -32,7 +32,7 @@ from app.rpc import UpstreamError
 from app.services import deliveryledger as dl
 from app.services.receipts import _TRANSFER_TOPIC
 
-PAY_TO = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+PAY_TO = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 PAYER = "0x1111111111111111111111111111111111111111"
 TX = "0x" + "cd" * 32
 AMOUNT = 10000

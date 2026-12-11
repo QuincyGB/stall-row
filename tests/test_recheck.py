@@ -15,7 +15,7 @@ import app.main as main
 from app.rpc import UpstreamError
 from app.services import recheck
 
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 X402_URL = "https://93.184.216.34/v1/verdict"
 WEB_URL = "https://93.184.216.34/story"
@@ -278,6 +278,6 @@ def test_unpaid_recheck_challenge_is_exact():
     assert challenge["resource"]["url"].endswith("/v1/recheck")
 
     health = client.get("/health").json()
-    assert health["routes"] == 57
+    assert health["routes"] == 31
     quote = client.get("/quote").json()
     assert quote["endpoints"]["/v1/recheck"]["price_units"] == 5000

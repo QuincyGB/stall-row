@@ -13,10 +13,11 @@ import app.main as main
 from app.config import PRICE_UNITS, SOLANA_ACCEPT_PATHS
 
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 
 BODIES = {
     "/v1/wallet-snapshot": {"address": OWNER},
+    "/v1/company-lookup": {"query": "Apple Inc."},
     "/v1/allowance-audit": {"address": OWNER},
     "/v1/tx-decoder": {"tx_hash": "0x" + "ab" * 32},
     "/v1/gas-oracle": {},

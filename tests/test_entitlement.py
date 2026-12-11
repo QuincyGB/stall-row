@@ -230,13 +230,11 @@ def test_buy_handler_fails_closed_without_signing_key(monkeypatch, tmp_path):
     assert out.status_code == 503  # >= 400: the middleware never settles it
 
 
-def test_unpaid_entitlement_challenges_carry_product_prices():
+
+def test_entitlement_issuance_pruned_410_redemption_retained():
     client = TestClient(main.app, raise_server_exceptions=False)
-    for path, amount in (("/v1/entitlement-pass", "9000000"), ("/v1/entitlement-pack", "5000000")):
-        r = client.post(path, json={})
-        assert r.status_code == 402
-        challenge = json.loads(base64.b64decode(r.headers["payment-required"]))
-        assert challenge["accepts"][0]["amount"] == amount
+    for path in ("/v1/entitlement-pass", "/v1/entitlement-pack"):
+        assert client.post(path, json={}).status_code == 410
 
 
 @pytest.fixture()

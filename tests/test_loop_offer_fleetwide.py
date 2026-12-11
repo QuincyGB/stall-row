@@ -29,9 +29,9 @@ from app.services import fleetpass, loop_offer, recheck
 
 WALLET = "0x1111111111111111111111111111111111111111"
 WALLET2 = "0x2222222222222222222222222222222222222222"
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 WEB_URL = "https://93.184.216.34/story"
-SCORE_BOOK_UNITS = PRICE_UNITS["/v1/score-book"]
+SCORE_BOOK_UNITS = PRICE_UNITS["/v1/sanctions-check"]
 
 
 def _payload(wallet):
@@ -67,7 +67,7 @@ def _settled_client(monkeypatch, tmp_path, wallet=WALLET):
 
 
 def _score_book(client):
-    return client.post("/v1/score-book", json={"pay_to": WALLET})
+    return client.post("/v1/sanctions-check", json={"address": WALLET})
 
 
 # --- (a) settled deliveries on non-Recheck priced routes ----------------
@@ -82,18 +82,18 @@ def test_per_call_delivery_on_non_recheck_route_carries_block(monkeypatch, tmp_p
     assert "returning_payer" not in block
 
 
-def test_toolkit_pack_funded_delivery_carries_block(monkeypatch, tmp_path):
+
+def test_toolkit_pack_redemption_on_hidden_handler(monkeypatch, tmp_path):
     fresh = recheck.WatchStore(str(tmp_path / "w.db"))
     monkeypatch.setattr(main, "_recheck_store", fresh)
     pack, _ = fresh.mint_toolkit_pack("pay-toolkit-loop")
     client = TestClient(main.app, raise_server_exceptions=False)
-
-    r = client.post(
-        "/v1/score-book", json={"pay_to": WALLET, "pack_id": pack["pack_id"]}
-    )
+    # No credential: hidden handler never serves free.
+    assert client.post("/v1/score-book", json={"pay_to": WALLET}).status_code == 410
+    r = client.post("/v1/score-book",
+                    json={"pay_to": WALLET, "pack_id": pack["pack_id"]})
     assert r.status_code == 200, r.text
-    assert "verdict_row_loop" in r.json()
-    assert "returning_payer" not in r.json()["verdict_row_loop"]
+    assert r.json()["pack_credits_remaining"] == pack["credits_remaining"] - 1
 
 
 def test_fleet_pass_funded_delivery_carries_block(monkeypatch, tmp_path):
@@ -105,8 +105,8 @@ def test_fleet_pass_funded_delivery_carries_block(monkeypatch, tmp_path):
     client = TestClient(main.app, raise_server_exceptions=False)
 
     r = client.post(
-        "/v1/score-book",
-        json={"pay_to": WALLET},
+        "/v1/sanctions-check",
+        json={"address": WALLET},
         headers={"X-Fleet-Pass": fpass["pass_id"]},
     )
     assert r.status_code == 200, r.text
@@ -143,7 +143,7 @@ def test_second_per_call_delivery_is_personalised(monkeypatch, tmp_path):
     history = store.payer_history(WALLET)
     assert history["calls"] == 2
     assert history["total_units"] == 2 * SCORE_BOOK_UNITS
-    assert history["routes"]["/v1/score-book"]["calls"] == 2
+    assert history["routes"]["/v1/sanctions-check"]["calls"] == 2
 
 
 def test_other_wallet_still_gets_the_static_block(monkeypatch, tmp_path):
@@ -161,24 +161,17 @@ def test_other_wallet_still_gets_the_static_block(monkeypatch, tmp_path):
     assert "returning_payer" not in r.json()["verdict_row_loop"]
 
 
-def test_pack_funded_repeat_delivery_is_personalised(monkeypatch, tmp_path):
+
+def test_pack_funded_repeat_redemption(monkeypatch, tmp_path):
     fresh = recheck.WatchStore(str(tmp_path / "w.db"))
     monkeypatch.setattr(main, "_recheck_store", fresh)
     pack, _ = fresh.mint_toolkit_pack("pay-toolkit-loop-2")
     client = TestClient(main.app, raise_server_exceptions=False)
-
     body = {"pay_to": WALLET, "pack_id": pack["pack_id"]}
-    first = client.post("/v1/score-book", json=body)
-    assert "returning_payer" not in first.json()["verdict_row_loop"]
-
+    assert client.post("/v1/score-book", json=body).status_code == 200
     second = client.post("/v1/score-book", json=body)
     assert second.status_code == 200, second.text
-    rp = second.json()["verdict_row_loop"]["returning_payer"]
-    # Pack stores record no buyer wallet: the credential id is the
-    # payer identity available, and the deep link pre-binds to it.
-    assert rp["identity"] == f"toolkit-pack:{pack['pack_id']}"
-    assert rp["identity_kind"] == "funding_credential"
-    assert rp["calls"] == 2 and rp["calls_this_route"] == 2
+    assert second.json()["pack_credits_remaining"] == pack["credits_remaining"] - 2
 
 
 def test_fleet_pass_repeat_delivery_is_personalised(monkeypatch, tmp_path):
@@ -190,9 +183,9 @@ def test_fleet_pass_repeat_delivery_is_personalised(monkeypatch, tmp_path):
     client = TestClient(main.app, raise_server_exceptions=False)
     headers = {"X-Fleet-Pass": fpass["pass_id"]}
 
-    client.post("/v1/score-book", json={"pay_to": WALLET}, headers=headers)
+    client.post("/v1/sanctions-check", json={"address": WALLET}, headers=headers)
     second = client.post(
-        "/v1/score-book", json={"pay_to": WALLET}, headers=headers
+        "/v1/sanctions-check", json={"address": WALLET}, headers=headers
     )
     assert second.status_code == 200, second.text
     rp = second.json()["verdict_row_loop"]["returning_payer"]
@@ -239,7 +232,7 @@ def test_unpaid_challenges_carry_no_block_and_record_nothing(
     client = TestClient(main.app, raise_server_exceptions=False)
 
     for path, body in (
-        ("/v1/score-book", {"pay_to": WALLET}),
+        ("/v1/sanctions-check", {"address": WALLET}),
         ("/v1/gas-oracle", {}),
         ("/v1/recheck", {"url": WEB_URL}),
     ):
@@ -253,7 +246,7 @@ def test_error_responses_carry_no_block(monkeypatch, tmp_path):
     client, store = _settled_client(monkeypatch, tmp_path)
 
     # Validation error on a priced route (settled passthrough).
-    r = client.post("/v1/score-book", json={})
+    r = client.post("/v1/sanctions-check", json={})
     assert r.status_code == 422, r.text
     assert "verdict_row_loop" not in r.text
 
@@ -266,8 +259,8 @@ def test_error_responses_carry_no_block(monkeypatch, tmp_path):
 
     # Unknown Fleet Pass: refused by the middleware debit.
     r = client.post(
-        "/v1/score-book",
-        json={"pay_to": WALLET},
+        "/v1/sanctions-check",
+        json={"address": WALLET},
         headers={"X-Fleet-Pass": "fpass_nope"},
     )
     assert r.status_code >= 400, r.text
@@ -330,7 +323,7 @@ def test_store_counts_calls_days_and_spend_across_routes(tmp_path):
 def test_unpaid_402_amounts_unchanged():
     client = TestClient(main.app, raise_server_exceptions=False)
     for path, units in (
-        ("/v1/score-book", SCORE_BOOK_UNITS),
+        ("/v1/sanctions-check", SCORE_BOOK_UNITS),
         ("/v1/gas-oracle", PRICE_UNITS["/v1/gas-oracle"]),
         ("/v1/ledger-dataset/full", PRICE_UNITS["/v1/ledger-dataset/full"]),
     ):

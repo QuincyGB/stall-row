@@ -68,7 +68,7 @@ def test_cross_stall_bundle_is_links_not_one_payment():
 
 def test_bundle_for_route_picks_containing_bundle():
     assert bundles.bundle_for_route("/v1/tube-search")["id"] == "video-shelf"
-    assert bundles.bundle_for_route("/v1/orchestrate/deep")["id"] == "deep-research-pair"
+    assert bundles.bundle_for_route("/v1/orchestrate")["id"] == "deep-research-pair"
     assert bundles.bundle_for_route("/v1/recheck")["id"] == "change-watcher-starter"
 
 
@@ -99,15 +99,15 @@ def test_nudge_only_on_first_purchase_trigger_routes():
     assert by_route["/v1/recheck/pack"]["price_usd"] == (
         recheck.PACK_PRICE_UNITS / 1_000_000
     )
-    assert by_route["/v1/index/changes"]["price_usd"] == (
-        PRICE_UNITS["/v1/index/changes"] / 1_000_000
+    assert by_route["/v1/index/history"]["price_usd"] == (
+        PRICE_UNITS["/v1/index/history"] / 1_000_000
     )
     assert "No discount, no code" in nudge["terms_note"]
     assert "returning_payer" not in block  # never both
 
     tube = loop_offer.loop_offer(payer=first, route="/v1/tube-search")
     routes = [s["route"] for s in tube["first_purchase_nudge"]["suggested_next"]]
-    assert routes == ["/v1/video-transcript", "/v1/video-details", "/v1/tube-search/batch"]
+    assert routes == ["/v1/video-transcript", "/v1/video-details"]
     for s in tube["first_purchase_nudge"]["suggested_next"]:
         assert s["price_usd"] == PRICE_UNITS[s["route"]] / 1_000_000
 
@@ -135,16 +135,10 @@ def test_second_purchase_bundle_offer_replaces_pass_offer():
     assert "mini_bundle_offer" not in rp3 and "fleet_pass_offer" not in rp3
 
 
-def test_watch_subscription_offer_on_oneshot_routes_only():
-    for route in ("/v1/recheck", "/v1/recheck/plus", "/v1/counterparty-watch"):
-        block = loop_offer.loop_offer(route=route)
-        offer = block["watch_subscription_offer"]
-        assert offer["price_usd"] == watchsubs.SUB_PRICE_UNITS / 1_000_000 == 0.30
-        assert offer["checks"] == watchsubs.CHECKS_PER_SUB == 10
-        assert offer["per_check_usd"] == watchsubs.CHECK_PRICE_UNITS / 1_000_000
-        assert offer["deep_link"].endswith("/v1/watch-subscription")
-    assert "watch_subscription_offer" not in loop_offer.loop_offer(route="/v1/score-book")
-    assert "watch_subscription_offer" not in loop_offer.loop_offer()
+
+def test_watch_subscription_offer_pruned_everywhere():
+    for route in ("/v1/recheck", "/v1/counterparty-watch", "/v1/sanctions-check", None):
+        assert "watch_subscription_offer" not in loop_offer.loop_offer(route=route)
 
 
 # --- delivery layer (settled passthrough harness) ---------------------------
@@ -196,11 +190,10 @@ def test_first_recheck_delivery_nudges_and_ledgers(monkeypatch, tmp_path):
     assert block["first_purchase_nudge"]["trigger_route"] == "/v1/recheck"
     assert "returning_payer" not in block
     # Watch-subscription surfacing rides the same one-shot delivery.
-    assert block["watch_subscription_offer"]["price_usd"] == 0.30
+    assert "watch_subscription_offer" not in block
     events = fresh.offer_events(WALLET)
     kinds = {(e["offer_kind"], e["offer_id"]) for e in events}
     assert ("first_purchase_nudge", "nudge:/v1/recheck") in kinds
-    assert ("watch_subscription", "watch_subscription") in kinds
 
     # Second delivery: no nudge; the bundle offer + its event appear.
     r2 = client.post("/v1/recheck", json={"url": WEB_URL})
@@ -218,7 +211,7 @@ def test_first_recheck_delivery_nudges_and_ledgers(monkeypatch, tmp_path):
 
 def test_first_scorebook_delivery_no_nudge_no_watch_offer(monkeypatch, tmp_path):
     client, fresh = _settled_client(monkeypatch, tmp_path)
-    r = client.post("/v1/score-book", json={"pay_to": WALLET})
+    r = client.post("/v1/sanctions-check", json={"address": WALLET})
     assert r.status_code == 200, r.text
     block = r.json()["verdict_row_loop"]
     assert "first_purchase_nudge" not in block

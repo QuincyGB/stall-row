@@ -2,6 +2,399 @@
   "contact": "patrol@verdictrow.com",
   "entries": [
     {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:d9dad4b5f18cc9044bec",
+      "kind": "route_removed",
+      "route": "/v1/agent-card-verify",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/agent-card-verify removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "100000"
+      },
+      "id": "urn:verdict-row:changelog:bf9f9d6e8dce96c347e8",
+      "kind": "route_removed",
+      "route": "/v1/alert-pack",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/alert-pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "500000"
+      },
+      "id": "urn:verdict-row:changelog:cf6284faed5810f27526",
+      "kind": "route_removed",
+      "route": "/v1/counterparty-report/batch",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/counterparty-report/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "250000"
+      },
+      "id": "urn:verdict-row:changelog:7a13334679cafc1363b8",
+      "kind": "route_removed",
+      "route": "/v1/counterparty-report/deep",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/counterparty-report/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "50000"
+      },
+      "id": "urn:verdict-row:changelog:942297dfd8eaa7b23969",
+      "kind": "route_removed",
+      "route": "/v1/counterparty-report/refresh",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/counterparty-report/refresh removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000000"
+      },
+      "id": "urn:verdict-row:changelog:1180fa7fdd9223a4dc15",
+      "kind": "route_removed",
+      "route": "/v1/entitlement-pack",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/entitlement-pack hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "9000000"
+      },
+      "id": "urn:verdict-row:changelog:b731c0af35540a845357",
+      "kind": "route_removed",
+      "route": "/v1/entitlement-pass",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/entitlement-pass hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "10000"
+      },
+      "id": "urn:verdict-row:changelog:6957fea0b852e1e4b8e3",
+      "kind": "route_removed",
+      "route": "/v1/feed-digest",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/feed-digest hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:c4a075d79e1915098b6b",
+      "kind": "route_removed",
+      "route": "/v1/flagged-paytos",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/flagged-paytos hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "20000000"
+      },
+      "id": "urn:verdict-row:changelog:c8589eb50084cd6abc49",
+      "kind": "route_removed",
+      "route": "/v1/fleet-pass-20",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/fleet-pass-20 hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:6e3a4b6a4d66c3e315d9",
+      "kind": "route_removed",
+      "route": "/v1/grade-my-stall",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/grade-my-stall removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:a0bb2e2f5224df75b10e",
+      "kind": "route_removed",
+      "route": "/v1/index/changes",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/index/changes removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:74833d5a126d4a64d5bb",
+      "kind": "route_removed",
+      "route": "/v1/job-scout",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/job-scout removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:8da78d44f1fdb9d79bbc",
+      "kind": "route_removed",
+      "route": "/v1/ledger-dataset",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/ledger-dataset removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "250000"
+      },
+      "id": "urn:verdict-row:changelog:50b96c8087ebed6c1f43",
+      "kind": "route_removed",
+      "route": "/v1/orchestrate/deep",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/orchestrate/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:1dcd893787961f534c74",
+      "kind": "route_removed",
+      "route": "/v1/page-metadata",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/page-metadata removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:f6116213570199114eb9",
+      "kind": "route_removed",
+      "route": "/v1/page-to-markdown/batch",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/page-to-markdown/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:ca4a0844baa9790d446f",
+      "kind": "route_removed",
+      "route": "/v1/physical",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/physical removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:41b929a1215745cdcfd6",
+      "kind": "route_removed",
+      "route": "/v1/pre-trade-guard",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/pre-trade-guard removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:f3724870f5581a3a54b4",
+      "kind": "route_removed",
+      "route": "/v1/recheck/plus",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/recheck/plus removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:b268f99bcf6fa032f8ec",
+      "kind": "route_removed",
+      "route": "/v1/repo-readme",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/repo-readme removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "10000"
+      },
+      "id": "urn:verdict-row:changelog:085421d198b0c39facda",
+      "kind": "route_removed",
+      "route": "/v1/score-book",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/score-book hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "10000"
+      },
+      "id": "urn:verdict-row:changelog:0d9e387ccb042c0b65c5",
+      "kind": "route_removed",
+      "route": "/v1/sign-read",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/sign-read hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "100000"
+      },
+      "id": "urn:verdict-row:changelog:b139a07f41246b6f0c4f",
+      "kind": "route_removed",
+      "route": "/v1/toolkit/pack",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/toolkit/pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "30000"
+      },
+      "id": "urn:verdict-row:changelog:ba7276aee0d92a5c2047",
+      "kind": "route_removed",
+      "route": "/v1/tube-search/batch",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/tube-search/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "5000"
+      },
+      "id": "urn:verdict-row:changelog:0646b5069b1355aa2fc1",
+      "kind": "route_removed",
+      "route": "/v1/url-unshorten",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/url-unshorten removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": null,
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": {
+        "amount_units": "300000"
+      },
+      "id": "urn:verdict-row:changelog:42a1d4624e3d82c4df20",
+      "kind": "route_removed",
+      "route": "/v1/watch-subscription",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "StallRow: POST /v1/watch-subscription removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable."
+    },
+    {
+      "after": {
+        "amount_units": "30000",
+        "price": "$0.03"
+      },
+      "at": "2026-12-11T00:00:00Z",
+      "at_precision": "date",
+      "before": null,
+      "id": "urn:verdict-row:changelog:51581f4f0920ec289a1d",
+      "kind": "route_added",
+      "route": "/v1/company-lookup",
+      "source": "route-prune-2026-12-11",
+      "stall": "stall-row",
+      "summary": "Company Lookup launched: POST /v1/company-lookup at $0.03 (30000 units) on StallRow \u2014 SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read."
+    },
+    {
       "after": {
         "amount_units": "100000"
       },
@@ -1086,6 +1479,6 @@
   "kind": "verdict-row-changelog/v1",
   "title": "Verdict Row \u2014 Public Changelog",
   "totals": {
-    "entries": 73
+    "entries": 101
   }
 }

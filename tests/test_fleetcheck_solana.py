@@ -82,7 +82,7 @@ NETWORK = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
 BASE_NETWORK = "eip155:8453"
 MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 PAY_TO = "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ"  # Phantom
-OWNER = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+OWNER = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 ORIGIN = "https://93.184.216.34"
 # Stub facilitator's Solana fee payer (the live facilitator's own fee
@@ -101,7 +101,6 @@ FLEET_CHECK_AMOUNTS = {"/v1/fleet-check": "30000", "/v1/fleet-check/pack": "1000
 SOLANA_AMOUNTS = {
     **FLEET_CHECK_AMOUNTS,
     "/v1/counterparty-report": "100000",
-    "/v1/counterparty-report/deep": "250000",
 }
 
 # A valid unpaid-challenge request body per Solana-accept route.
@@ -109,7 +108,6 @@ CHALLENGE_PAYLOADS = {
     "/v1/fleet-check": {"origins": [ORIGIN]},
     "/v1/fleet-check/pack": {"origins": [ORIGIN]},
     "/v1/counterparty-report": {"pay_to": OWNER},
-    "/v1/counterparty-report/deep": {"pay_to": OWNER},
 }
 
 
@@ -191,7 +189,7 @@ def test_config_solana_values_and_scope():
 
 
 def test_routes_carry_dual_accepts_and_others_stay_base_only():
-    assert len(main.routes) == len(PRICE_UNITS) == 57
+    assert len(main.routes) == len(PRICE_UNITS) == 31
     for path, amount in SOLANA_AMOUNTS.items():
         accepts = main.routes[f"POST {path}"].accepts
         assert len(accepts) == 2, path
@@ -395,7 +393,7 @@ def test_http_garbage_payment_header_rejected_like_base():
 
 def test_manifest_mirrors_dual_accepts_and_count_unchanged():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
-    assert len(manifest["resources"]) == 58  # 57 priced + the free /quote
+    assert len(manifest["resources"]) == 32  # 31 priced + the free /quote
     by_path = {
         r["resource"].removeprefix("https://stall-row.example.com"): r
         for r in manifest["resources"]

@@ -5,9 +5,261 @@
   <link rel="self" type="application/atom+xml" href="https://stall-row-production.up.railway.app/changelog.atom"/>
   <link rel="alternate" type="application/json" href="https://stall-row-production.up.railway.app/changelog.json"/>
   <id>urn:verdict-row:changelog</id>
-  <updated>2026-11-23T14:27:35Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>Ren, Verdict Row Patrol</name><email>patrol@verdictrow.com</email></author>
   <generator>changelog_feed.py (fleet-checker)</generator>
+  <entry>
+    <title>StallRow: POST /v1/agent-card-verify removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:d9dad4b5f18cc9044bec</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/agent-card-verify removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/alert-pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:bf9f9d6e8dce96c347e8</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/alert-pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/counterparty-report/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:cf6284faed5810f27526</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/counterparty-report/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/counterparty-report/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:7a13334679cafc1363b8</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/counterparty-report/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/counterparty-report/refresh removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:942297dfd8eaa7b23969</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/counterparty-report/refresh removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/entitlement-pack hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:1180fa7fdd9223a4dc15</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/entitlement-pack hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/entitlement-pass hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:b731c0af35540a845357</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/entitlement-pass hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/feed-digest hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:6957fea0b852e1e4b8e3</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/feed-digest hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/flagged-paytos hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:c4a075d79e1915098b6b</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/flagged-paytos hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/fleet-pass-20 hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:c8589eb50084cd6abc49</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/fleet-pass-20 hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/grade-my-stall removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:6e3a4b6a4d66c3e315d9</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/grade-my-stall removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/index/changes removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:a0bb2e2f5224df75b10e</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/index/changes removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/job-scout removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:74833d5a126d4a64d5bb</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/job-scout removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/ledger-dataset removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:8da78d44f1fdb9d79bbc</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/ledger-dataset removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/orchestrate/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:50b96c8087ebed6c1f43</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/orchestrate/deep removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/page-metadata removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:1dcd893787961f534c74</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/page-metadata removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/page-to-markdown/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:f6116213570199114eb9</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/page-to-markdown/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/physical removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:ca4a0844baa9790d446f</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/physical removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/pre-trade-guard removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:41b929a1215745cdcfd6</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/pre-trade-guard removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/recheck/plus removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:f3724870f5581a3a54b4</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/recheck/plus removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/repo-readme removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:b268f99bcf6fa032f8ec</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/repo-readme removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/score-book hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:085421d198b0c39facda</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/score-book hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/sign-read hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:0d9e387ccb042c0b65c5</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/sign-read hidden (handler retained for internal/redemption use) from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/toolkit/pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:b139a07f41246b6f0c4f</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/toolkit/pack removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/tube-search/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:ba7276aee0d92a5c2047</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/tube-search/batch removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/url-unshorten removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:0646b5069b1355aa2fc1</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/url-unshorten removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>StallRow: POST /v1/watch-subscription removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</title>
+    <id>urn:verdict-row:changelog:42a1d4624e3d82c4df20</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_removed"/>
+    <category term="stall:stall-row"/>
+    <content type="text">StallRow: POST /v1/watch-subscription removed from sale and discovery in the 2026-12-11 route prune; calls fail closed (410, no debit), existing pack/pass redemption retained where applicable.</content>
+  </entry>
+  <entry>
+    <title>Company Lookup launched: POST /v1/company-lookup at $0.03 (30000 units) on StallRow — SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read.</title>
+    <id>urn:verdict-row:changelog:51581f4f0920ec289a1d</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="route_added"/>
+    <category term="stall:stall-row"/>
+    <content type="text">Company Lookup launched: POST /v1/company-lookup at $0.03 (30000 units) on StallRow — SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read.</content>
+  </entry>
   <entry>
     <title>lock-smith: checker-expected amount changed on /v1/audit — 500000 -&gt; 100000 units.</title>
     <id>urn:verdict-row:changelog:fa72990e75893f63040a</id>

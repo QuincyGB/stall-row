@@ -309,19 +309,11 @@ def client():
     return TestClient(main.app, raise_server_exceptions=False)
 
 
-def test_buy_route_402_shape(client):
-    r = client.post(
-        "/v1/watch-subscription",
-        json={"watch_kind": "contract", "target": ADDR},
-    )
-    assert r.status_code == 402
-    body = r.json()
-    accepts = body["accepts"]
-    amounts = {a["amount"] for a in accepts}
-    assert "300000" in amounts
-    assert all(a["payTo"] == main.settings.pay_to for a in accepts)
-    # Prepaid convention: the challenge carries NO fleet-pass line.
-    assert "fleet-pass" not in (body.get("extensions") or {})
+
+def test_buy_route_pruned_410(client):
+    r = client.post("/v1/watch-subscription",
+                    json={"watch_kind": "contract", "target": ADDR})
+    assert r.status_code == 410
 
 
 def test_free_routes_404_on_unknown_sub(client):

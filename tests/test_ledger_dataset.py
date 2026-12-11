@@ -282,21 +282,18 @@ def test_patrol_payload_is_redacted(store, index_store):
             assert forbidden not in blob, forbidden
 
 
+
 def test_http_surface_charges_dataset_prices():
     import base64
     import json
 
     with TestClient(main.app) as client:
-        for path, units in (
-            ("/v1/ledger-dataset", "30000"),
-            ("/v1/ledger-dataset/full", "100000"),
-        ):
-            resp = client.post(path, json={})
-            assert resp.status_code == 402, path
-            challenge = json.loads(base64.b64decode(resp.headers["payment-required"]))
-            amounts = [a["amount"] for a in challenge["accepts"]]
-            assert amounts == [units], path
+        assert client.post("/v1/ledger-dataset", json={}).status_code == 410
+        resp = client.post("/v1/ledger-dataset/full", json={})
+        assert resp.status_code == 402
+        challenge = json.loads(base64.b64decode(resp.headers["payment-required"]))
+        assert [a["amount"] for a in challenge["accepts"]] == ["100000"]
         manifest = client.get("/.well-known/x402").json()
         listed = {r["resource"]: r for r in manifest["resources"]}
-        assert listed["https://stall-row.verdictrow.com/v1/ledger-dataset"]["price"] == "$0.03"
+        assert "https://stall-row.verdictrow.com/v1/ledger-dataset" not in listed
         assert listed["https://stall-row.verdictrow.com/v1/ledger-dataset/full"]["price"] == "$0.1"

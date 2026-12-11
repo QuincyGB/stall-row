@@ -19,11 +19,7 @@ from app.discovery import ROUTES, agent_card, x402_manifest
 
 EMPTY_BODY_PATHS = [
     "/v1/gas-oracle",
-    "/v1/flagged-paytos",
     "/v1/fleet-pass",
-    "/v1/fleet-pass-20",
-    "/v1/toolkit/pack",
-    "/v1/ledger-dataset",
     "/v1/ledger-dataset/full",
 ]
 
