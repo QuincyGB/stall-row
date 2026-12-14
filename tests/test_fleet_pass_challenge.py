@@ -63,6 +63,16 @@ def test_every_per_call_challenge_carries_fleet_pass_math():
             assert ch["extensions"]["mini-bundle"]["info"]["bundle"]["total_usd"] < 5
             continue
         info = ch["extensions"]["fleet-pass"]["info"]
+        if path == "/v1/ledger-dataset/full":
+            # 2026-12-14 header budget: compact form on this route only.
+            assert info == {
+                "product": "Fleet Pass",
+                "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
+                "pass_price_usd": "5.00",
+                "header": "x-fleet-pass",
+            }, path
+            assert len(ch["resource"]["description"]) <= 500, path
+            continue
         line = info["description"]
         units = PRICE_UNITS[path]
         assert "Fleet Pass" in line and "90-day" in line, (path, line)

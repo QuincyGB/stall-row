@@ -3261,7 +3261,11 @@ A2A_X402_EXTENSION = {
 
 
 def fleet_pass_extension(
-    price_units: int, price_display: str, *, pass_first: bool = False
+    price_units: int,
+    price_display: str,
+    *,
+    pass_first: bool = False,
+    compact: bool = False,
 ) -> dict:
     """Fleet Pass value line for the 402 challenge (Next-20 item 13).
 
@@ -3284,7 +3288,22 @@ def fleet_pass_extension(
     priciest per-call route the pass is the rational default for
     anyone who will call more than a handful of times. All figures
     are the same derived floor(pass / list price) math.
+
+    `compact` (2026-12-14 header budget, /v1/ledger-dataset/full
+    only): product/buy/pass_price_usd/header only, without the long
+    value/call-count/entitlement prose. The pass still works and is
+    still advertised; full terms remain on the fleet-pass route and
+    discovery surfaces. Every other route keeps the full line.
     """
+    if compact:
+        return {
+            "info": {
+                "product": "Fleet Pass",
+                "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
+                "pass_price_usd": "5.00",
+                "header": "x-fleet-pass",
+            }
+        }
     calls_5 = 5_000_000 // price_units if price_units else 0
     calls_20 = 20_000_000 // price_units if price_units else 0
     if pass_first:
@@ -3401,7 +3420,15 @@ def mini_bundles_landing() -> dict:
 def route_extension(path: str) -> dict:
     """Canonical v2 Bazaar discovery extension for one route (same shape
     the sibling services ship — `info` carries values, `schema` is the
-    JSON Schema OF the info object)."""
+    JSON Schema OF the info object).
+
+    Challenge-only header budget (2026-12-14): this builder feeds only
+    the 402 challenge (app.main._route_extensions), and its meta-schema
+    does not repeat the typed output schema. That schema remains full
+    in ``info.output.schema`` here and in the manifest/OpenAPI
+    discovery surfaces (which read ROUTES directly); repeating it made
+    the base64 PAYMENT-REQUIRED header unreadable to default aiohttp
+    clients."""
     r = ROUTES[path]
     input_schema = r["input_schema"]
     output_schema = r["output_schema"]
@@ -3438,7 +3465,7 @@ def route_extension(path: str) -> dict:
                     "type": "object",
                     "properties": {
                         "type": {"type": "string"},
-                        "example": output_schema,
+                        "example": {"type": "object"},
                         "schema": {"type": "object"},
                     },
                     "required": ["type"],

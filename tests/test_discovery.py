@@ -122,6 +122,17 @@ def test_extension_passes_both_sdk_validators(path):
     assert result.valid, f"{path}: {result.errors}"
     spec = validate_discovery_extension_spec(ext)
     assert spec.valid, f"{path}: {spec.errors}"
+    # 2026-12-14 header budget: typed output schema stays full in
+    # info; the meta-schema does not repeat it.
+    assert ext["info"]["output"]["schema"] == ROUTES[path]["output_schema"]
+    assert ext["info"]["output"]["example"] == ROUTES[path]["output_example"]
+    assert ext["schema"]["properties"]["output"]["properties"]["example"] == {
+        "type": "object"
+    }
+    assert ext["schema"]["properties"]["input"]["properties"]["body"] == (
+        ROUTES[path]["input_schema"]
+    )
+    jsonschema.validate(instance=ext["info"], schema=ext["schema"])
 
 
 @pytest.mark.parametrize("path", sorted(ROUTES))

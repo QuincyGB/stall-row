@@ -7,8 +7,9 @@ responses whose total headers exceed ~16 KB. The W2
 next_check/evidence blocks are attached to paid response bodies
 only and are NOT in any discovery output schema, so no route's
 challenge may approach the limit. This test pins the budget for
-every priced route: each PAYMENT-REQUIRED header must stay under
-15,000 chars.
+every priced route: each PAYMENT-REQUIRED header must stay at most
+7,500 chars (2026-12-14: default aiohttp rejects header lines over
+8,190 bytes, so 7,500 is now the binding budget).
 """
 
 from fastapi.testclient import TestClient
@@ -16,7 +17,7 @@ from fastapi.testclient import TestClient
 from app import main
 from app.discovery import ROUTES
 
-HEADER_BUDGET = 15_000
+HEADER_BUDGET = 7_500
 
 
 def test_402_challenge_headers_stay_under_edge_limit():
@@ -27,8 +28,8 @@ def test_402_challenge_headers_stay_under_edge_limit():
         assert r.status_code == 402, (path, r.status_code, r.text[:200])
         header = r.headers.get("payment-required")
         assert header, f"{path}: payment-required header missing"
-        assert len(header) < HEADER_BUDGET, (
+        assert len(header) <= HEADER_BUDGET, (
             f"{path}: payment-required header is {len(header)} chars "
             f"(budget {HEADER_BUDGET}); an oversized challenge header "
-            "is dropped by the Railway edge as an empty reply"
+            "breaks default aiohttp buyers and risks the Railway edge"
         )

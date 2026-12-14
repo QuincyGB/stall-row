@@ -387,6 +387,10 @@ def _route_extensions(path: str) -> dict:
             extensions["fleet-pass"] = fleet_pass_extension(
                 PRICE_UNITS[path],
                 settings.prices[path],
+                # 2026-12-14 header budget: only ledger-dataset/full
+                # was still over 7,500 chars after the meta-schema
+                # de-duplication, so only it gets the compact form.
+                compact=path == "/v1/ledger-dataset/full",
             )
         if path in comeback_svc.COMEBACK_ROUTES:
             # Item 12 (Round 2) + item 8 (Round 3): the recheck
