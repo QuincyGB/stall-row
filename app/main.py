@@ -160,6 +160,7 @@ from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.openapi.utils import get_openapi
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
+from app.public_surfaces import etag_json, install_public_surfaces
 from pydantic import BaseModel, Field
 from x402.http import FacilitatorConfig, HTTPFacilitatorClient, PaymentOption, RouteConfig
 from x402.http.middleware import fastapi_payment_middleware
@@ -432,6 +433,7 @@ routes = {
 # openapi_url=None: /openapi.json is served by the cached route below
 # (Round 6 latency); app.openapi() itself is unchanged.
 app = FastAPI(title="stall-row", version="1.0.0", openapi_url=None)
+install_public_surfaces(app, settings)
 
 
 def _openapi_with_ownership_proofs():
@@ -7193,6 +7195,7 @@ _DISCOVERY_CACHE["x402"] = (
 
 
 @app.get("/.well-known/x402")
+@app.get("/.well-known/x402.json", include_in_schema=False)
 async def well_known(request: Request):
     return _cached_json(
         "x402",
