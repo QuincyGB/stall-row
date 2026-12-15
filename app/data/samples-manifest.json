@@ -10,7 +10,7 @@
       "route": "/v1/allowance-audit",
       "slug": "allowance-audit",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -42,7 +42,7 @@
       "route": "/v1/counterparty-watch",
       "slug": "counterparty-watch",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -179,7 +179,7 @@
       "route": "/v1/recheck/pack",
       "slug": "recheck-pack",
       "source": "schema-example",
-      "target": "https://token-verdict-production.up.railway.app/v1/verdict"
+      "target": "https://token-verdict.verdictrow.com/v1/verdict"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -195,7 +195,7 @@
       "route": "/v1/sanctions-check",
       "slug": "sanctions-check",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -235,7 +235,7 @@
       "route": "/v1/wallet-ping",
       "slug": "wallet-ping",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -243,7 +243,7 @@
       "route": "/v1/wallet-snapshot",
       "slug": "wallet-snapshot",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -251,7 +251,7 @@
       "route": "/v1/wallet-verdict",
       "slug": "wallet-verdict",
       "source": "schema-example",
-      "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     }
   ],
   "service": "stall-row"

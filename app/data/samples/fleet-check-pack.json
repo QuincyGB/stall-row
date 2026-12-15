@@ -4,7 +4,7 @@
   "credits_total": 100,
   "definition": {
     "origins": [
-      "https://stall-row-production.up.railway.app"
+      "https://stall-row.verdictrow.com"
     ],
     "resources": []
   },
@@ -18,7 +18,7 @@
   "live": false,
   "note": "Sweeps of this fixed fleet definition run automatically on the pack interval and on demand via POST /v1/fleet-check/run \u2014 one credit per sweep, never per route. Read the latest table free at POST /v1/fleet-check/status.",
   "pack_id": "fcpack_6029769f56d21efaf8dab279c312d625",
-  "price_units": 5000000,
+  "price_units": 100000,
   "recorded_at": null,
   "route": "/v1/fleet-check/pack",
   "sample": true,

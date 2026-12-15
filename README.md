@@ -225,14 +225,14 @@ payTo (`0xb33552AD6a8Db13Da464674C40b90A82f80C79D5`), contact
 patrol@verdictrow.com (Ren, Verdict Row Patrol).
 
 - **Inspector Quickstart Pack** (hosted here):
-  [curl](https://stall-row-production.up.railway.app/quickstart/curl) ·
-  [Python](https://stall-row-production.up.railway.app/quickstart/python) ·
-  [TypeScript](https://stall-row-production.up.railway.app/quickstart/typescript)
-- **Fleet tools index:** https://stall-row-production.up.railway.app/tools
-  (machine-readable: https://stall-row-production.up.railway.app/tools.json)
+  [curl](https://stall-row.verdictrow.com/quickstart/curl) ·
+  [Python](https://stall-row.verdictrow.com/quickstart/python) ·
+  [TypeScript](https://stall-row.verdictrow.com/quickstart/typescript)
+- **Fleet tools index:** https://stall-row.verdictrow.com/tools
+  (machine-readable: https://stall-row.verdictrow.com/tools.json)
 - **This stall's MCP server:** [stall-row-mcp](https://github.com/QuincyGB/stall-row-mcp) —
   manifest (server.json):
   https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json (stdio)
-- **Discovery bundle (fleet):** https://stall-row-production.up.railway.app/.well-known/verdict-row.json
-- **A2A agent card:** https://stall-row-production.up.railway.app/.well-known/a2a-agent-card.json
-- **Full agent docs:** https://stall-row-production.up.railway.app/llms-full.txt (index: https://stall-row-production.up.railway.app/llms.txt)
+- **Discovery bundle (fleet):** https://stall-row.verdictrow.com/.well-known/verdict-row.json
+- **A2A agent card:** https://stall-row.verdictrow.com/.well-known/a2a-agent-card.json
+- **Full agent docs:** https://stall-row.verdictrow.com/llms-full.txt (index: https://stall-row.verdictrow.com/llms.txt)

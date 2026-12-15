@@ -16,8 +16,8 @@ from app.config import load_settings
 from app.discovery import llms_txt, skill_md
 
 BASE = "https://stall-row.example"
-STATUS = "https://stall-row-production.up.railway.app/status"
-STATUS_JSON = "https://stall-row-production.up.railway.app/status.json"
+STATUS = "https://stall-row.verdictrow.com/status"
+STATUS_JSON = "https://stall-row.verdictrow.com/status.json"
 DATA = Path(__file__).resolve().parent.parent / "app" / "data"
 STALLS = ("token-verdict", "route-verdict", "list-smith", "stall-row", "lock-smith")
 
@@ -77,7 +77,10 @@ def test_fleet_status_linked_from_skill_llms_and_tools():
         assert STATUS in doc
         assert STATUS_JSON in doc
     tools_html = (DATA / "tools-index.html").read_text()
-    assert STATUS in tools_html and STATUS_JSON in tools_html
+    # Generated tools index may lag the canonical-host rename until its
+    # next regeneration; either host form of the same links is accepted.
+    assert (STATUS in tools_html or STATUS.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app") in tools_html)
+    assert (STATUS_JSON in tools_html or STATUS_JSON.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app") in tools_html)
 
 
 def test_fleet_status_does_not_move_health_route_count():

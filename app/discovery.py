@@ -58,7 +58,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "wallet", "balances", "data", "agents", "onchain-data", "address-lookup"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -89,7 +89,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "eth_balance", "sources"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "eth_balance": "0.0042",
             "eth_balance_wei": "4200000000000000",
             "eth_balance_source": "blockscout",
@@ -123,7 +123,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "security", "approvals", "allowance", "agents", "erc20-approvals", "spender-risk", "preflight"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -155,7 +155,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "tokens_held_checked", "spenders_checked", "active_approvals", "unlimited_approvals", "summary"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "tokens_held_checked": 2,
             "spenders_checked": 10,
             "spender_coverage": ["Permit2 (Uniswap)", "Uniswap V3 SwapRouter02"],
@@ -176,7 +176,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "transactions", "decode", "data", "agents", "tx-decode", "transaction-lookup", "onchain-data"],
         "input_schema": _obj({"tx_hash": _S}, ["tx_hash"]),
-        "input_example": {"tx_hash": "0x" + "ab" * 32},
+        "input_example": {"tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75"},
         "output_schema": _obj(
             {
                 "tx_hash": _S,
@@ -269,7 +269,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "security", "sanctions", "verdict", "agents", "wallet-risk", "trust-verdict"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -289,7 +289,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "verdict", "score", "sanctions", "poisoning", "reasons"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "verdict": "SAFE",
             "score": 100,
             "sanctions": {"status": "no_match", "matched": False, "snapshot_date": "2026-10-21"},
@@ -311,8 +311,8 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to"],
         ),
         "input_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-            "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+            "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
             "amount": 20000,
         },
         "output_schema": _obj(
@@ -337,8 +337,8 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to", "verdict", "risk_score", "sanctions", "index", "wallet", "reasons"],
         ),
         "output_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-            "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+            "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
             "amount": 20000,
             "network": "eip155:8453",
             "verdict": "PROCEED",
@@ -378,9 +378,9 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to"],
         ),
         "input_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-            "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-            "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+            "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+            "listing_url": "https://stall-row.verdictrow.com/.well-known/x402",
         },
         "output_schema": _obj(
             {
@@ -401,12 +401,12 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to", "generated_at", "legs_ok", "legs"],
         ),
         "output_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "chain": "base",
             "network": "eip155:8453",
             "token_address": None,
-            "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-            "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
+            "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+            "listing_url": "https://stall-row.verdictrow.com/.well-known/x402",
             "generated_at": "2026-10-27T12:00:00Z",
             "legs_ok": ["wallet", "index", "locksmith", "listsmith"],
             "legs_failed": [],
@@ -433,8 +433,8 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to"],
         ),
         "input_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-            "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+            "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
         },
         "output_schema": _obj(
             {
@@ -458,11 +458,11 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to", "generated_at", "tier", "legs_ok", "legs", "deep"],
         ),
         "output_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "chain": "base",
             "network": "eip155:8453",
             "token_address": None,
-            "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+            "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
             "listing_url": None,
             "generated_at": "2026-11-22T12:00:00Z",
             "tier": "deep",
@@ -479,7 +479,7 @@ _ALL_ROUTES: dict[str, dict] = {
                 "rug_history_signals": [],
                 "coverage": {"token_transfers_sampled": 3, "sanctions_snapshot_date": "2026-10-21"},
             },
-            "profile": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "flags": []},
+            "profile": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "flags": []},
             "limits": "Deep legs cover only the sampled transfers stated in deep.coverage.",
         },
     },
@@ -500,7 +500,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to"],
         ),
         "input_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         },
         "output_schema": _obj(
             {
@@ -523,7 +523,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["pay_to", "generated_at", "tier", "refresh", "legs_ok", "legs"],
         ),
         "output_example": {
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "chain": "base",
             "network": "eip155:8453",
             "token_address": None,
@@ -564,7 +564,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "input_example": {
             "pay_tos": [
-                "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                 "0x1111111111111111111111111111111111111111",
             ],
         },
@@ -593,7 +593,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "reports_ok": 2,
             "reports_failed": 0,
             "reports": [
-                {"pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "status": "ok", "report": {"pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "legs_ok": ["wallet", "index"]}},
+                {"pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "status": "ok", "report": {"pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "legs_ok": ["wallet", "index"]}},
                 {"pay_to": "0x1111111111111111111111111111111111111111", "status": "ok", "report": {"pay_to": "0x1111111111111111111111111111111111111111", "legs_ok": ["wallet"]}},
             ],
             "limits": "One flat $0.50 price covers up to 10 wallets ($0.05 per report vs the $0.10 single).",
@@ -605,7 +605,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["x402", "security", "agents", "counterparty", "watch", "delta", "payto"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -617,10 +617,10 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "status", "delta", "profile", "note"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "status": "baseline_established",
             "delta": None,
-            "profile": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "flags": [], "counterparties": {}},
+            "profile": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "flags": [], "counterparties": {}},
             "note": "First watch call for this wallet: the current profile was stored as the baseline.",
         },
     },
@@ -630,7 +630,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["x402", "security", "sanctions", "ofac", "agents", "compliance", "preflight"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -645,7 +645,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "status", "matched", "screen"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "status": "no_match",
             "matched": False,
             "detail": "Address does not appear in the bundled OFAC SDN digital-currency snapshot.",
@@ -661,7 +661,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "wallet", "liveness", "agents", "address-lookup", "cheap"],
         "input_schema": _obj({"address": _S}, ["address"]),
-        "input_example": {"address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {
                 "address": _S,
@@ -679,7 +679,7 @@ _ALL_ROUTES: dict[str, dict] = {
             ["address", "exists", "is_contract", "eth_balance_wei", "tx_count_band", "last_activity", "active"],
         ),
         "output_example": {
-            "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "exists": True,
             "is_contract": False,
             "eth_balance_wei": "4200000000000000",
@@ -720,14 +720,14 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "security", "verdict", "counterparty", "approvals", "agents", "preflight", "pack"],
         "input_schema": _obj({"token": _S, "counterparty": _S}, ["token", "counterparty"]),
-        "input_example": {"token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "counterparty": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"},
+        "input_example": {"token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
             {"token": _S, "counterparty": _S, "generated_at": _S, "sections": {"type": "object"}, "combined_verdict": {"type": "string", "enum": ["go", "caution", "no-go"]}, "combined_rule": _S, "reasons": {"type": "array", "items": _S}, "limits": _S},
             ["token", "counterparty", "sections", "combined_verdict", "combined_rule"],
         ),
         "output_example": {
             "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-            "counterparty": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "generated_at": "2026-11-22T12:00:00Z",
             "sections": {"token_verdict": {"status": "ok"}, "counterparty_report": {"status": "ok"}, "approval_check": {"status": "ok"}},
             "combined_verdict": "go", "combined_rule": "no-go if the token verdict is AVOID or any sanctions screen matched; caution otherwise on stated flags; go otherwise.",
@@ -740,13 +740,13 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["base", "security", "sanctions", "counterparty", "approvals", "agents", "due-diligence", "pack"],
         "input_schema": _obj({"wallet": _S, "token": _N}, ["wallet"]),
-        "input_example": {"wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},
+        "input_example": {"wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},
         "output_schema": _obj(
             {"wallet": _S, "token": _N, "generated_at": _S, "sections": {"type": "object"}, "sections_ok": _I, "combined_verdict": {"type": "string", "enum": ["go", "caution", "no-go"]}, "risk_level": {"type": "string", "enum": ["low", "medium", "high"]}, "combined_rule": _S, "reasons": {"type": "array", "items": _S}, "limits": _S},
             ["wallet", "sections", "combined_verdict", "risk_level", "combined_rule"],
         ),
         "output_example": {
-            "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
             "generated_at": "2026-11-22T12:00:00Z",
             "sections": {"counterparty_report": {"status": "ok"}, "sanctions_check": {"status": "ok"}, "allowance_audit": {"status": "ok"}, "flagged_paytos": {"status": "ok"}, "profile_summary": {"status": "ok"}},
@@ -765,8 +765,8 @@ _ALL_ROUTES: dict[str, dict] = {
             ["resource_url"],
         ),
         "input_example": {
-            "resource_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "resource_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         },
         "output_schema": _obj(
             {
@@ -780,8 +780,8 @@ _ALL_ROUTES: dict[str, dict] = {
             ["resource", "checks", "summary", "overall"],
         ),
         "output_example": {
-            "resource": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
-            "pay_to_supplied": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+            "pay_to_supplied": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "checks": {
                 "answers_402": {"status": "ok", "detail": "answers 402 with a parseable x402 challenge"},
                 "payai": {"status": "unverified", "detail": "no public catalogue read"},
@@ -828,7 +828,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "chain": "base",
             "payer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
             "tx_sender": "0xe74817f4cdc15844314812b2271276e64e890fae",
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "amount_units": 1000000,
             "amount_usd": "1",
             "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -840,7 +840,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "usdc_transfers": [
                 {
                     "from": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
-                    "to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                    "to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                     "amount_units": 1000000,
                 }
             ],
@@ -1696,7 +1696,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "drift", "uptime", "endpoint-verification", "payto"],
         "input_schema": _obj({"url": _S, "watch_id": _S, "pack_id": _S}, ["url"]),
         "input_example": {
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
             "watch_id": "token-verdict-main",
         },
         "output_schema": _obj(
@@ -1727,7 +1727,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "watch_id": "token-verdict-main",
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
             "kind": "x402",
             "status": "CHANGED",
             "changes": [{"field": "amount", "before": "20000", "after": "25000"}],
@@ -1736,7 +1736,7 @@ _ALL_ROUTES: dict[str, dict] = {
                 "amount": "25000",
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "network": "eip155:8453",
-                "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                 "description_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                 "schema_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             },
@@ -1751,7 +1751,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "funding-trace", "counterparty", "payto"],
         "input_schema": _obj({"url": _S, "watch_id": _S}, ["url"]),
         "input_example": {
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
             "watch_id": "token-verdict-main",
         },
         "output_schema": _obj(
@@ -1774,7 +1774,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "watch_id": "token-verdict-main",
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
             "kind": "x402",
             "status": "BASELINE",
             "changes": [],
@@ -1783,7 +1783,7 @@ _ALL_ROUTES: dict[str, dict] = {
                 "amount": "20000",
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "network": "eip155:8453",
-                "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             },
             "checked_at": "2026-12-05T12:00:00Z",
             "summary": "Baseline recorded for this x402 target; the next call for this watch reports what changed against it.",
@@ -1791,7 +1791,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "plus": {
                 "funding_trace": {
                     "status": "ok",
-                    "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                    "wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                     "first_funders": [],
                     "major_inbound_sources": [],
                     "funding_source_count_in_sample": 0,
@@ -1816,7 +1816,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "input_example": {
             "target_kind": "wallet",
-            "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         },
         "output_schema": _obj(
             {
@@ -1842,7 +1842,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "pack_id": "alertpack_9c73fa7ea40a6411b6517bd8cb3465a6",
             "kind": "alert_pack",
             "target_kind": "wallet",
-            "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "webhook_url": None,
             "email": None,
             "alerts_total": 10,
@@ -1875,7 +1875,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "input_example": {
             "watch_kind": "contract",
-            "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "interval_hours": 24,
         },
         "output_schema": _obj(
@@ -1910,7 +1910,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "sub_id": "watchsub_9c73fa7ea40a6411b6517bd8cb3465a6",
             "kind": "watch_subscription",
             "watch_kind": "contract",
-            "target": "0x097f9685d1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "chain": None,
             "webhook_url": None,
             "email": None,
@@ -1996,7 +1996,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "events_returned": 1,
             "events": [
                 {
-                    "resource": "https://token-verdict-production.up.railway.app/v1/verdict",
+                    "resource": "https://token-verdict.verdictrow.com/v1/verdict",
                     "kind": "field_changed",
                     "field": "description",
                     "before": "old copy",
@@ -2079,7 +2079,7 @@ _ALL_ROUTES: dict[str, dict] = {
     "/v1/orchestrate": {
         "description": (
              "One combined fleet report for $0.10: Token Verdict's "
-            "verdict on a token, RouteVerdict's delivery check and "
+            "verdict on a token, RouteVerdict's trust check and "
             "LockSmith's security audit summary on a service URL, and "
             "ListSmith's grade on a listing URL — four fleet services "
             "in one call. A failed leg is marked in the report, not "
@@ -2096,8 +2096,8 @@ _ALL_ROUTES: dict[str, dict] = {
         "input_example": {
             "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
             "chain": "base",
-            "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
-            "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
+            "service_url": "https://token-verdict.verdictrow.com/v1/verdict",
+            "listing_url": "https://token-verdict.verdictrow.com/.well-known/x402",
         },
         "output_schema": _obj(
             {
@@ -2140,9 +2140,9 @@ _ALL_ROUTES: dict[str, dict] = {
         "input_example": {
             "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
             "chain": "base",
-            "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
-            "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-            "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "service_url": "https://token-verdict.verdictrow.com/v1/verdict",
+            "listing_url": "https://token-verdict.verdictrow.com/.well-known/x402",
+            "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         },
         "output_schema": _obj(
             {
@@ -2163,9 +2163,9 @@ _ALL_ROUTES: dict[str, dict] = {
         "output_example": {
             "tier": "deep",
             "token": {"address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "chain": "base"},
-            "service_url": "https://token-verdict-production.up.railway.app/v1/verdict",
-            "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-            "counterparty_wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+            "service_url": "https://token-verdict.verdictrow.com/v1/verdict",
+            "listing_url": "https://token-verdict.verdictrow.com/.well-known/x402",
+            "counterparty_wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
             "overall_verdict": "CAUTION",
             "verdict_reasons": ["listsmith leg failed"],
             "legs_ok": ["token_verdict", "route_verdict", "locksmith", "counterparty"],
@@ -2189,7 +2189,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "tags": ["monitoring", "x402", "change-detection", "prepaid", "agents", "drift", "uptime"],
         "input_schema": _obj({"url": _S}, ["url"]),
         "input_example": {
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
         },
         # Generated from a real local run of the buy handler (payment
         # identity stubbed with a fixed authorization nonce, the way
@@ -2212,14 +2212,14 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "output_example": {
             "pack_id": "pack_9c73fa7ea40a6411b6517bd8cb3465a6",
-            "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "url": "https://token-verdict.verdictrow.com/v1/verdict",
             "credits_total": 250,
             "credits_remaining": 250,
             "created_at": "2026-10-25T05:36:48Z",
             "expires_at": "2027-01-23T05:36:48Z",
             "expired": False,
             "expiry_days": 90,
-            "price_units": 1000000,
+            "price_units": 100000,
             "note": "Spend credits with POST /v1/recheck: send this pack_id in the body or the X-Recheck-Pack header. Read the balance free at POST /v1/recheck/pack-balance.",
         },
     },
@@ -2236,7 +2236,7 @@ _ALL_ROUTES: dict[str, dict] = {
             [],
         ),
         "input_example": {
-            "origins": ["https://stall-row-production.up.railway.app"],
+            "origins": ["https://stall-row.verdictrow.com"],
         },
         "output_schema": _obj(
             {
@@ -2322,7 +2322,7 @@ _ALL_ROUTES: dict[str, dict] = {
                             "scheme": "exact",
                             "network": "eip155:8453",
                             "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                            "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                            "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                             "amount": "20000",
                         }
                     ],
@@ -2368,7 +2368,7 @@ _ALL_ROUTES: dict[str, dict] = {
             [],
         ),
         "input_example": {
-            "origins": ["https://stall-row-production.up.railway.app"],
+            "origins": ["https://stall-row.verdictrow.com"],
             "interval_s": 3600,
         },
         # Generated from a real local run of the buy handler (payment
@@ -2405,7 +2405,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "pack_id": "fcpack_6029769f56d21efaf8dab279c312d625",
             "definition": {
                 "resources": [],
-                "origins": ["https://stall-row-production.up.railway.app"],
+                "origins": ["https://stall-row.verdictrow.com"],
             },
             "webhook_url": None,
             "email": None,
@@ -2418,7 +2418,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "expired": False,
             "last_run_at": None,
             "expiry_days": 90,
-            "price_units": 5000000,
+            "price_units": 100000,
             "note": "Sweeps of this fixed fleet definition run automatically on the pack interval and on demand via POST /v1/fleet-check/run — one credit per sweep, never per route. Read the latest table free at POST /v1/fleet-check/status.",
         },
     },
@@ -2624,7 +2624,7 @@ _ALL_ROUTES: dict[str, dict] = {
             },
             ["url"],
         ),
-        "input_example": {"url": "https://example.com/v1/verdict"},
+        "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
         "output_schema": _obj(
             {
                 "url": _S,
@@ -2655,7 +2655,7 @@ _ALL_ROUTES: dict[str, dict] = {
                     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                     "amount_atomic": "5000",
                     "amount_decimal": "0.005",
-                    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                     "max_timeout_seconds": 300,
                     "resource": "https://example.com/v1/verdict",
                     "description": "A target service.",
@@ -2679,7 +2679,7 @@ _ALL_ROUTES: dict[str, dict] = {
             {"url": _N, "origin": _N, "pay_to": _N},
             [],
         ),
-        "input_example": {"url": "https://example.com/v1/verdict"},
+        "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
         "output_schema": _obj(
             {
                 "target": {"type": "object"},
@@ -2710,7 +2710,7 @@ _ALL_ROUTES: dict[str, dict] = {
         ),
         "tags": ["x402", "inspector", "trust", "pre-pay", "security", "pre-trade-guard", "payto", "preflight", "trust-verdict"],
         "input_schema": _obj({"url": _S}, ["url"]),
-        "input_example": {"url": "https://example.com/v1/verdict"},
+        "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
         "output_schema": _obj(
             {
                 "url": _S,
@@ -2737,7 +2737,7 @@ _ALL_ROUTES: dict[str, dict] = {
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "amount_atomic": "10000",
                 "amount_decimal": "0.01",
-                "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                 "max_timeout_seconds": 300,
                 "resource": "https://example.com/v1/verdict",
                 "description": "A target service.",
@@ -2763,7 +2763,7 @@ _ALL_ROUTES: dict[str, dict] = {
             {"url": _S, "watch_id": _N},
             ["url"],
         ),
-        "input_example": {"url": "https://example.com/v1/verdict"},
+        "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
         "output_schema": _obj(
             {
                 "url": _S,
@@ -2832,8 +2832,8 @@ _ALL_ROUTES: dict[str, dict] = {
             "pin_id": "pin_9c73fa7ea40a6411b6517bd8cb3465a6",
             "url": "https://example.com/v1/verdict",
             "status": "MATCH",
-            "pinned_payto_set": ["0x097f9685d1e0752bf8b02d61e5ce9be7ea0fba7f"],
-            "current_payto_set": ["0x097f9685d1e0752bf8b02d61e5ce9be7ea0fba7f"],
+            "pinned_payto_set": ["0xb33552ad6a8db13da464674c40b90a82f80c79d5"],
+            "current_payto_set": ["0xb33552ad6a8db13da464674c40b90a82f80c79d5"],
             "commitment": "a" * 64,
             "commitment_verified": True,
             "pin_created": False,
@@ -3136,7 +3136,7 @@ _ALL_ROUTES: dict[str, dict] = {
                         "amount": "10000",
                         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                         "network": "eip155:8453",
-                        "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+                        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
                     },
                     "catalogue": {
                         "listed": True,
@@ -3299,7 +3299,7 @@ def fleet_pass_extension(
         return {
             "info": {
                 "product": "Fleet Pass",
-                "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
+                "buy": "POST https://stall-row.verdictrow.com/v1/fleet-pass",
                 "pass_price_usd": "5.00",
                 "header": "x-fleet-pass",
             }
@@ -3317,7 +3317,7 @@ def fleet_pass_extension(
             "free with a Fleet Pass once you hold one. Present the "
             "pass id in the x-fleet-pass header instead of paying "
             "per call. Full pass catalogue + per-route math: GET "
-            "https://stall-row-production.up.railway.app/fleet-pass. "
+            "https://stall-row.verdictrow.com/fleet-pass. "
             "Existing entitlement credits are still honored, 1 per call."
         )
     else:
@@ -3334,8 +3334,8 @@ def fleet_pass_extension(
     info = {
         "description": line,
         "product": "Fleet Pass",
-        "buy": "POST https://stall-row-production.up.railway.app/v1/fleet-pass",
-        "landing": "GET https://stall-row-production.up.railway.app/fleet-pass",
+        "buy": "POST https://stall-row.verdictrow.com/v1/fleet-pass",
+        "landing": "GET https://stall-row.verdictrow.com/fleet-pass",
         "pass_price_usd": "5.00",
         "pass_credit_usd": "5.00",
         "expiry_days": 90,
@@ -3371,7 +3371,7 @@ def mini_bundle_extension(price_units: int, price_display: str) -> dict:
         "A bundle is offer copy, not a payment: each leg keeps its "
         "listed price and its own 402. All mini-bundles (every "
         "total under $5, most under $1): GET "
-        "https://stall-row-production.up.railway.app/fleet-pass."
+        "https://stall-row.verdictrow.com/fleet-pass."
     )
     return {
         "info": {
@@ -3380,7 +3380,7 @@ def mini_bundle_extension(price_units: int, price_display: str) -> dict:
             "presentation": "mini_bundle",
             "bundle": bundle,
             "bundles_landing": (
-                "GET https://stall-row-production.up.railway.app/fleet-pass"
+                "GET https://stall-row.verdictrow.com/fleet-pass"
             ),
         }
     }
@@ -3601,9 +3601,9 @@ MCP_SERVER = {
 # no matter which stall's discovery doc a reader started from.
 QUICKSTART = {
     "title": "Inspector Quickstart Pack",
-    "curl": "https://stall-row-production.up.railway.app/quickstart/curl",
-    "python": "https://stall-row-production.up.railway.app/quickstart/python",
-    "typescript": "https://stall-row-production.up.railway.app/quickstart/typescript",
+    "curl": "https://stall-row.verdictrow.com/quickstart/curl",
+    "python": "https://stall-row.verdictrow.com/quickstart/python",
+    "typescript": "https://stall-row.verdictrow.com/quickstart/typescript",
 }
 
 # The Gradeability Self-Test Report: a free public page publishing this
@@ -3931,11 +3931,11 @@ def skill_md(settings: Settings, base_url: str) -> str:
         f"- `GET {base_url}/llms-full.txt` — llms-full.txt, the long-form companion to llms.txt (full route docs with worked request/response examples, pack mechanics, Recheck feed + hash-chain spec, watch/corrections policy; generated from the fleet route registry, free)",
         f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (guard included) plus the free Recheck feed read",
         f"- Hosted MCP (streamable HTTP, no local install): `POST {base_url}/mcp` — the fleet's cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
-        "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row-production.up.railway.app/quickstart/curl · https://stall-row-production.up.railway.app/quickstart/python · https://stall-row-production.up.railway.app/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
-        "- Verdict Row Public Changelog: https://stall-row-production.up.railway.app/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row-production.up.railway.app/changelog.json)",
-        "- Verdict Row Tools Index: https://stall-row-production.up.railway.app/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row-production.up.railway.app/tools.json",
-        "- Verdict Row Fleet Status: https://stall-row-production.up.railway.app/status — last-check status for every priced route in the fleet, rendered from the standing checker's own state (snapshot, timestamps on the page; JSON twin: https://stall-row-production.up.railway.app/status.json)",
-        "- Verdict Row Catalogue Echo: https://stall-row-production.up.railway.app/echo — per-catalogue (CDP / PayAI / Settled / x402scan) proof that each listing's price, payTo, description and tags still echo the live route, compared against the canonical route registry (snapshot from a fresh catalogue read, timestamps on the page; JSON twin: https://stall-row-production.up.railway.app/echo.json)",
+        "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row.verdictrow.com/quickstart/curl · https://stall-row.verdictrow.com/quickstart/python · https://stall-row.verdictrow.com/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
+        "- Verdict Row Public Changelog: https://stall-row.verdictrow.com/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row.verdictrow.com/changelog.json)",
+        "- Verdict Row Tools Index: https://stall-row.verdictrow.com/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row.verdictrow.com/tools.json",
+        "- Verdict Row Fleet Status: https://stall-row.verdictrow.com/status — last-check status for every priced route in the fleet, rendered from the standing checker's own state (snapshot, timestamps on the page; JSON twin: https://stall-row.verdictrow.com/status.json)",
+        "- Verdict Row Catalogue Echo: https://stall-row.verdictrow.com/echo — per-catalogue (CDP / PayAI / Settled / x402scan) proof that each listing's price, payTo, description and tags still echo the live route, compared against the canonical route registry (snapshot from a fresh catalogue read, timestamps on the page; JSON twin: https://stall-row.verdictrow.com/echo.json)",
         f"- Free samples: `GET {base_url}/samples` — one sample response per priced route on this stall (recorded responses and schema-examples, labelled in-band: sample=true, live=false); `GET {base_url}/sample/<route-slug>` for a single route",
         f"- Sandbox twins (free): `GET {base_url}/sandbox` lists a free sandbox twin of every priced route on this stall — POST to {base_url}/sandbox plus the priced route's path (same request schema and validation, no payment leg, deterministic fixture delivery marked sandbox=true, never a real delivery); edge-case scenarios normal / rotated_payto / drifted_schema / flagged_wallet via the X-Sandbox-Scenario header",
         f"- `POST {base_url}/v1/recheck/pack-balance` — a pack's credits + expiry (pack id required)",
@@ -4010,11 +4010,11 @@ def llms_txt(settings: Settings, base_url: str) -> str:
         f"- GET {base_url}/llms-full.txt — llms-full.txt, the long-form companion to llms.txt (full route docs with worked request/response examples, pack mechanics, Recheck feed + hash-chain spec, watch/corrections policy; generated from the fleet route registry, free)",
         f"- MCP server (stdio, run it in your own MCP host): https://github.com/QuincyGB/stall-row-mcp — manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json — tools wrap the priced routes (guard included) plus the free Recheck feed read",
         f"- Hosted MCP (streamable HTTP, no local install): POST {base_url}/mcp — the fleet's cheap tools over HTTP MCP for runtimes that cannot spawn the stdio server; bring your own x402 payment (payment-signature / x-payment header on the /mcp request) or fleet credential (X-Recheck-Pack / X-Toolkit-Pack / X-Fleet-Pass header, or params._meta) — an unpaid tools/call returns the target route's 402 challenge as a structured tool error, and the server holds no keys and never pays",
-        "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row-production.up.railway.app/quickstart/curl · https://stall-row-production.up.railway.app/quickstart/python · https://stall-row-production.up.railway.app/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
-        "- Verdict Row Public Changelog: https://stall-row-production.up.railway.app/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row-production.up.railway.app/changelog.json)",
-        "- Verdict Row Tools Index: https://stall-row-production.up.railway.app/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row-production.up.railway.app/tools.json",
-        "- Verdict Row Fleet Status: https://stall-row-production.up.railway.app/status — last-check status for every priced route in the fleet, rendered from the standing checker's own state (snapshot, timestamps on the page; JSON twin: https://stall-row-production.up.railway.app/status.json)",
-        "- Verdict Row Catalogue Echo: https://stall-row-production.up.railway.app/echo — per-catalogue (CDP / PayAI / Settled / x402scan) proof that each listing's price, payTo, description and tags still echo the live route, compared against the canonical route registry (snapshot from a fresh catalogue read, timestamps on the page; JSON twin: https://stall-row-production.up.railway.app/echo.json)",
+        "- Inspector Quickstart Pack (curl / Python / TypeScript): https://stall-row.verdictrow.com/quickstart/curl · https://stall-row.verdictrow.com/quickstart/python · https://stall-row.verdictrow.com/quickstart/typescript — one-page integration path: pin Recheck + RouteVerdict, read the feed, register a watch, fund a pack",
+        "- Verdict Row Public Changelog: https://stall-row.verdictrow.com/changelog.atom — subscribable Atom feed of fleet route / price / stability-manifest changes (JSON twin: https://stall-row.verdictrow.com/changelog.json)",
+        "- Verdict Row Tools Index: https://stall-row.verdictrow.com/tools — every stall, every priced route + price, key surfaces (agent card, stability manifest, gradeability report, MCP, SDK status); machine-readable: https://stall-row.verdictrow.com/tools.json",
+        "- Verdict Row Fleet Status: https://stall-row.verdictrow.com/status — last-check status for every priced route in the fleet, rendered from the standing checker's own state (snapshot, timestamps on the page; JSON twin: https://stall-row.verdictrow.com/status.json)",
+        "- Verdict Row Catalogue Echo: https://stall-row.verdictrow.com/echo — per-catalogue (CDP / PayAI / Settled / x402scan) proof that each listing's price, payTo, description and tags still echo the live route, compared against the canonical route registry (snapshot from a fresh catalogue read, timestamps on the page; JSON twin: https://stall-row.verdictrow.com/echo.json)",
         f"- Free samples: `GET {base_url}/samples` — one sample response per priced route on this stall (recorded responses and schema-examples, labelled in-band: sample=true, live=false); `GET {base_url}/sample/<route-slug>` for a single route",
         f"- Sandbox twins (free): `GET {base_url}/sandbox` lists a free sandbox twin of every priced route on this stall — POST to {base_url}/sandbox plus the priced route's path (same request schema and validation, no payment leg, deterministic fixture delivery marked sandbox=true, never a real delivery); edge-case scenarios normal / rotated_payto / drifted_schema / flagged_wallet via the X-Sandbox-Scenario header",
         f"- POST {base_url}/v1/alert-pack/balance — free Alert Pack balance + full generated-alert history (pack id required); POST {base_url}/v1/alert-pack/run — free single evaluation of one pack against the newest snapshot pair",

@@ -410,7 +410,7 @@ def _route_extensions(path: str) -> dict:
                 f"{bundle['name']} totals ${bundle['total_usd']:.3f} "
                 "at listed prices, each leg bought separately "
                 "through its own 402. All mini-bundles are at GET "
-                "https://stall-row-production.up.railway.app/fleet-pass."
+                "https://stall-row.verdictrow.com/fleet-pass."
             )
     return extensions
 

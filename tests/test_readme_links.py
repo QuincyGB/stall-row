@@ -10,12 +10,12 @@ from pathlib import Path
 
 README = (Path(__file__).resolve().parent.parent / "README.md").read_text()
 
-ORIGIN = "https://stall-row-production.up.railway.app"
-CURL = "https://stall-row-production.up.railway.app/quickstart/curl"
-PYTHON = "https://stall-row-production.up.railway.app/quickstart/python"
-TYPESCRIPT = "https://stall-row-production.up.railway.app/quickstart/typescript"
-TOOLS = "https://stall-row-production.up.railway.app/tools"
-TOOLS_JSON = "https://stall-row-production.up.railway.app/tools.json"
+ORIGIN = "https://stall-row.verdictrow.com"
+CURL = "https://stall-row.verdictrow.com/quickstart/curl"
+PYTHON = "https://stall-row.verdictrow.com/quickstart/python"
+TYPESCRIPT = "https://stall-row.verdictrow.com/quickstart/typescript"
+TOOLS = "https://stall-row.verdictrow.com/tools"
+TOOLS_JSON = "https://stall-row.verdictrow.com/tools.json"
 MCP_REPO = "https://github.com/QuincyGB/stall-row-mcp"
 MCP_MANIFEST = "https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json"
 

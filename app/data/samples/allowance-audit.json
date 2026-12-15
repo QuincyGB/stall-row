@@ -1,6 +1,6 @@
 {
   "active_approvals": [],
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "allowance_checks_performed": 20,
   "coverage_note": "Only the listed spenders are checked.",
   "live": false,
@@ -15,7 +15,7 @@
   ],
   "spenders_checked": 10,
   "summary": "No active approvals found across 2 held token(s) and 10 known spenders.",
-  "target": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "tokens_held_checked": 2,
   "unlimited_approvals": 0
 }

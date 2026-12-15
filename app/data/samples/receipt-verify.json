@@ -15,7 +15,7 @@
   "limits": "Base only (eip155:8453).",
   "live": false,
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "payer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "receipt_status": "0x1",
   "recorded_at": null,
@@ -31,7 +31,7 @@
     {
       "amount_units": 1000000,
       "from": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
-      "to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     }
   ]
 }

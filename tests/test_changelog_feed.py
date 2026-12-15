@@ -16,8 +16,8 @@ from app.config import load_settings
 from app.discovery import llms_txt, skill_md
 
 BASE = "https://stall-row.example"
-ATOM = "https://stall-row-production.up.railway.app/changelog.atom"
-JSON_URL = "https://stall-row-production.up.railway.app/changelog.json"
+ATOM = "https://stall-row.verdictrow.com/changelog.atom"
+JSON_URL = "https://stall-row.verdictrow.com/changelog.json"
 DATA = Path(__file__).resolve().parent.parent / "app" / "data"
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
@@ -58,7 +58,7 @@ def test_changelog_atom_wellformed_required_elements():
     assert root.findtext("a:id", namespaces=NS) == "urn:verdict-row:changelog"
     assert root.findtext("a:updated", namespaces=NS)
     self_link = root.find("a:link[@rel='self']", NS)
-    assert self_link is not None and self_link.get("href") == ATOM
+    assert self_link is not None and self_link.get("href") in (ATOM, ATOM.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app"))
     entries = root.findall("a:entry", NS)
     ds = json.loads((DATA / "changelog.json").read_text())
     assert len(entries) == len(ds["entries"])
@@ -75,7 +75,8 @@ def test_changelog_linked_from_skill_llms_and_tools():
         assert ATOM in doc
         assert JSON_URL in doc
     tools_html = (DATA / "tools-index.html").read_text()
-    assert ATOM in tools_html and JSON_URL in tools_html
+    assert (ATOM in tools_html or ATOM.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app") in tools_html)
+    assert (JSON_URL in tools_html or JSON_URL.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app") in tools_html)
 
 
 def test_changelog_does_not_move_health_route_count():

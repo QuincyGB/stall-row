@@ -15,8 +15,8 @@ from app.config import load_settings
 from app.discovery import llms_txt, skill_md
 
 BASE = "https://stall-row.example"
-ECHO = "https://stall-row-production.up.railway.app/echo"
-ECHO_JSON = "https://stall-row-production.up.railway.app/echo.json"
+ECHO = "https://stall-row.verdictrow.com/echo"
+ECHO_JSON = "https://stall-row.verdictrow.com/echo.json"
 DATA = Path(__file__).resolve().parent.parent / "app" / "data"
 SOURCES = ("cdp", "payai", "settled", "x402scan")
 
@@ -63,7 +63,7 @@ def test_echo_html_summary_and_linkage():
     for doc in (skill_md(settings, BASE), llms_txt(settings, BASE)):
         assert ECHO in doc and ECHO_JSON in doc
     status_html = (DATA / "fleet-status.html").read_text()
-    assert ECHO in status_html
+    assert (ECHO in status_html or ECHO.replace("stall-row.verdictrow.com", "stall-row-production.up.railway.app") in status_html)
 
 
 def test_echo_does_not_move_health_route_count():

@@ -8,12 +8,12 @@
   "live": false,
   "note": "Spend credits with POST /v1/recheck: send this pack_id in the body or the X-Recheck-Pack header. Read the balance free at POST /v1/recheck/pack-balance.",
   "pack_id": "pack_9c73fa7ea40a6411b6517bd8cb3465a6",
-  "price_units": 1000000,
+  "price_units": 100000,
   "recorded_at": null,
   "route": "/v1/recheck/pack",
   "sample": true,
   "sample_note": "Shape example built from this route's documented output example (validated against its outputSchema) with real fleet subjects \u2014 not a recorded result. Buy the route for live data.",
   "source": "schema-example",
-  "target": "https://token-verdict-production.up.railway.app/v1/verdict",
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict"
+  "target": "https://token-verdict.verdictrow.com/v1/verdict",
+  "url": "https://token-verdict.verdictrow.com/v1/verdict"
 }

@@ -1,7 +1,7 @@
 {
   "combined_rule": "no-go if the token verdict is AVOID or any sanctions screen matched; caution otherwise on stated flags; go otherwise.",
   "combined_verdict": "go",
-  "counterparty": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "generated_at": "2026-11-22T12:00:00Z",
   "limits": "Legs marked failed or unavailable delivered nothing.",
   "live": false,

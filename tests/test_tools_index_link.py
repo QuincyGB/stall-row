@@ -13,8 +13,8 @@ from app.config import load_settings
 from app.discovery import llms_txt, skill_md
 
 BASE = "https://stall-row.example"
-TOOLS = "https://stall-row-production.up.railway.app/tools"
-TOOLS_JSON = "https://stall-row-production.up.railway.app/tools.json"
+TOOLS = "https://stall-row.verdictrow.com/tools"
+TOOLS_JSON = "https://stall-row.verdictrow.com/tools.json"
 DATA = Path(__file__).resolve().parent.parent / "app" / "data"
 
 

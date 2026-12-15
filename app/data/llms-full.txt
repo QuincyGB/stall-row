@@ -24,14 +24,14 @@ Output shape: type object; fields: address (string, required), eth_balance (stri
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
 Worked response example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "eth_balance": "0.0042",
   "eth_balance_source": "blockscout",
   "eth_balance_wei": "4200000000000000",
@@ -58,7 +58,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/wallet-snapshot (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/wallet-snapshot (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/allowance-audit — $0.005
 
@@ -73,7 +73,7 @@ Output shape: type object; fields: active_approvals (array|string, required), ad
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
@@ -81,7 +81,7 @@ Worked response example (fixture):
 ```json
 {
   "active_approvals": [],
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "allowance_checks_performed": 20,
   "coverage_note": "Only the listed spenders are checked.",
   "spender_coverage": [
@@ -95,7 +95,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/allowance-audit (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/allowance-audit (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/tx-decoder — $0.005
 
@@ -110,7 +110,7 @@ Output shape: type object; fields: block_number (integer|null), erc20_transfers 
 Worked request example (fixture):
 ```json
 {
-  "tx_hash": "0xabababababababababababababababababababababababababababababababab"
+  "tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75"
 }
 ```
 
@@ -134,12 +134,12 @@ Worked response example (fixture):
   "status": "success",
   "summary": "ERC-20 transfer(to, amount) from 0x1111111111111111111111111111111111111111 to 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 with 1 ERC-20 transfer(s) \u2014 status: success.",
   "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-  "tx_hash": "0xabababababababababababababababababababababababababababababababab",
+  "tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75",
   "value_eth": "0"
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/tx-decoder (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/tx-decoder (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/gas-oracle — $0.005
 
@@ -173,7 +173,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/gas-oracle (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/gas-oracle (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/wallet-verdict — $0.02
 
@@ -188,14 +188,14 @@ Output shape: type object; fields: address (string, required), first_activity (s
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
 Worked response example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "first_activity": "2025-11-02T14:03:11+00:00",
   "limits": "Sanctions matching is exact-address only against the bundled snapshot.",
   "outgoing_tx_count_nonce": 137,
@@ -215,7 +215,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/wallet-verdict (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/wallet-verdict (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/counterparty-report — $0.1
 
@@ -230,9 +230,9 @@ Output shape: type object; fields: chain (string), generated_at (string, require
 Worked request example (fixture):
 ```json
 {
-  "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict"
+  "listing_url": "https://stall-row.verdictrow.com/.well-known/x402",
+  "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+  "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict"
 }
 ```
 
@@ -262,15 +262,15 @@ Worked response example (fixture):
   ],
   "legs_unavailable": [],
   "limits": "Legs marked not_requested were not asked for and were not run.",
-  "listing_url": "https://stall-row-production.up.railway.app/.well-known/x402",
+  "listing_url": "https://stall-row.verdictrow.com/.well-known/x402",
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
-  "service_url": "https://stall-row-production.up.railway.app/v1/wallet-verdict",
+  "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+  "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
   "token_address": null
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-report (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/counterparty-report (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/counterparty-watch — $0.03
 
@@ -285,18 +285,18 @@ Output shape: type object; fields: address (string, required), delta (object|nul
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
 Worked response example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "delta": null,
   "note": "First watch call for this wallet: the current profile was stored as the baseline.",
   "profile": {
-    "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "counterparties": {},
     "flags": []
   },
@@ -304,7 +304,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/counterparty-watch (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/counterparty-watch (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/sanctions-check — $0.03
 
@@ -319,14 +319,14 @@ Output shape: type object; fields: address (string, required), detail (string), 
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
 Worked response example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "detail": "Address does not appear in the bundled OFAC SDN digital-currency snapshot.",
   "matched": false,
   "screen": "exact-match screen against the OFAC SDN digital currency address list as of 2026-10-21",
@@ -337,7 +337,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/sanctions-check (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/sanctions-check (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/wallet-ping — $0.005
 
@@ -352,7 +352,7 @@ Output shape: type object; fields: active (boolean, required), address (string, 
 Worked request example (fixture):
 ```json
 {
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
@@ -360,7 +360,7 @@ Worked response example (fixture):
 ```json
 {
   "active": true,
-  "address": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "eth_balance_wei": "4200000000000000",
   "exists": true,
   "is_contract": false,
@@ -373,7 +373,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/wallet-ping (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/wallet-ping (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/liquidity-check — $0.03
 
@@ -425,7 +425,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/liquidity-check (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/liquidity-check (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/pre-trade-pack — $0.1
 
@@ -440,7 +440,7 @@ Output shape: type object; fields: combined_rule (string, required), combined_ve
 Worked request example (fixture):
 ```json
 {
-  "counterparty": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 }
 ```
@@ -450,7 +450,7 @@ Worked response example (fixture):
 {
   "combined_rule": "no-go if the token verdict is AVOID or any sanctions screen matched; caution otherwise on stated flags; go otherwise.",
   "combined_verdict": "go",
-  "counterparty": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "generated_at": "2026-11-22T12:00:00Z",
   "limits": "Legs marked failed or unavailable delivered nothing.",
   "reasons": [
@@ -471,7 +471,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/pre-trade-pack (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/pre-trade-pack (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/due-diligence-pack — $0.1
 
@@ -487,7 +487,7 @@ Worked request example (fixture):
 ```json
 {
   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-  "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
@@ -521,11 +521,11 @@ Worked response example (fixture):
   },
   "sections_ok": 5,
   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-  "wallet": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+  "wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/due-diligence-pack (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/due-diligence-pack (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/receipt-verify — $0.002
 
@@ -562,7 +562,7 @@ Worked response example (fixture):
   ],
   "limits": "Base only (eip155:8453).",
   "network": "eip155:8453",
-  "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+  "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
   "payer": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
   "receipt_status": "0x1",
   "settled": true,
@@ -572,13 +572,13 @@ Worked response example (fixture):
     {
       "amount_units": 1000000,
       "from": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
-      "to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
+      "to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     }
   ]
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/receipt-verify (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/receipt-verify (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/tube-search — $0.005
 
@@ -619,7 +619,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/tube-search (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/tube-search (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/page-to-markdown — $0.005
 
@@ -649,7 +649,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/page-to-markdown (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/page-to-markdown (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/video-details — $0.005
 
@@ -699,7 +699,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/video-details (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/video-details (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/video-transcript — $0.005
 
@@ -746,7 +746,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/video-transcript (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/video-transcript (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/repo-vitals — $0.005
 
@@ -786,7 +786,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/repo-vitals (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/repo-vitals (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/price-check — $0.03
 
@@ -830,7 +830,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/price-check (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/price-check (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/card-smith — $0.03
 
@@ -879,7 +879,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/card-smith (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/card-smith (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/recheck — $0.005
 
@@ -894,7 +894,7 @@ Output shape: type object; fields: changes (array, required), checked_at (string
 Worked request example (fixture):
 ```json
 {
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+  "url": "https://token-verdict.verdictrow.com/v1/verdict",
   "watch_id": "token-verdict-main"
 }
 ```
@@ -915,19 +915,19 @@ Worked response example (fixture):
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "description_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "schema_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     "status_code": 402
   },
   "kind": "x402",
   "status": "CHANGED",
   "summary": "Changed since the previous check: amount.",
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict",
+  "url": "https://token-verdict.verdictrow.com/v1/verdict",
   "watch_id": "token-verdict-main"
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/recheck (source: recorded; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/recheck (source: recorded; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/index/history — $0.01
 
@@ -975,7 +975,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/index-history (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/index-history (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/orchestrate — $0.1
 
@@ -992,8 +992,8 @@ Worked request example (fixture):
 {
   "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
   "chain": "base",
-  "listing_url": "https://token-verdict-production.up.railway.app/.well-known/x402",
-  "service_url": "https://token-verdict-production.up.railway.app/v1/verdict"
+  "listing_url": "https://token-verdict.verdictrow.com/.well-known/x402",
+  "service_url": "https://token-verdict.verdictrow.com/v1/verdict"
 }
 ```
 
@@ -1026,7 +1026,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/orchestrate (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/orchestrate (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/recheck/pack — $0.1
 
@@ -1041,7 +1041,7 @@ Output shape: type object; fields: created_at (string), credits_remaining (integ
 Worked request example (fixture):
 ```json
 {
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict"
+  "url": "https://token-verdict.verdictrow.com/v1/verdict"
 }
 ```
 
@@ -1056,12 +1056,12 @@ Worked response example (fixture):
   "expiry_days": 90,
   "note": "Spend credits with POST /v1/recheck: send this pack_id in the body or the X-Recheck-Pack header. Read the balance free at POST /v1/recheck/pack-balance.",
   "pack_id": "pack_9c73fa7ea40a6411b6517bd8cb3465a6",
-  "price_units": 1000000,
-  "url": "https://token-verdict-production.up.railway.app/v1/verdict"
+  "price_units": 100000,
+  "url": "https://token-verdict.verdictrow.com/v1/verdict"
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/recheck-pack (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/recheck-pack (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/fleet-check — $0.03
 
@@ -1077,7 +1077,7 @@ Worked request example (fixture):
 ```json
 {
   "origins": [
-    "https://stall-row-production.up.railway.app"
+    "https://stall-row.verdictrow.com"
   ]
 }
 ```
@@ -1105,7 +1105,7 @@ Worked response example (fixture):
           "amount": "20000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "network": "eip155:8453",
-          "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
           "scheme": "exact"
         }
       ],
@@ -1129,7 +1129,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/fleet-check (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/fleet-check (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/fleet-check/pack — $0.1
 
@@ -1146,7 +1146,7 @@ Worked request example (fixture):
 {
   "interval_s": 3600,
   "origins": [
-    "https://stall-row-production.up.railway.app"
+    "https://stall-row.verdictrow.com"
   ]
 }
 ```
@@ -1159,7 +1159,7 @@ Worked response example (fixture):
   "credits_total": 100,
   "definition": {
     "origins": [
-      "https://stall-row-production.up.railway.app"
+      "https://stall-row.verdictrow.com"
     ],
     "resources": []
   },
@@ -1172,12 +1172,12 @@ Worked response example (fixture):
   "last_run_at": null,
   "note": "Sweeps of this fixed fleet definition run automatically on the pack interval and on demand via POST /v1/fleet-check/run \u2014 one credit per sweep, never per route. Read the latest table free at POST /v1/fleet-check/status.",
   "pack_id": "fcpack_6029769f56d21efaf8dab279c312d625",
-  "price_units": 5000000,
+  "price_units": 100000,
   "webhook_url": null
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/fleet-check-pack (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/fleet-check-pack (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/fleet-pass — $5
 
@@ -1211,7 +1211,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/fleet-pass (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/fleet-pass (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/guard — $0.01
 
@@ -1248,7 +1248,7 @@ Worked response example (fixture):
     "description": "A target service.",
     "max_timeout_seconds": 300,
     "network": "eip155:8453",
-    "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "resource": "https://example.com/v1/verdict",
     "scheme": "exact"
   },
@@ -1257,7 +1257,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/guard (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/guard (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/payto-pin/verify — $0.01
 
@@ -1283,7 +1283,7 @@ Worked response example (fixture):
   "commitment": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "commitment_verified": true,
   "current_payto_set": [
-    "0x097f9685d1e0752bf8b02d61e5ce9be7ea0fba7f"
+    "0xb33552ad6a8db13da464674c40b90a82f80c79d5"
   ],
   "evidence": {
     "challenge_found": true,
@@ -1294,14 +1294,14 @@ Worked response example (fixture):
   "pin_created": false,
   "pin_id": "pin_9c73fa7ea40a6411b6517bd8cb3465a6",
   "pinned_payto_set": [
-    "0x097f9685d1e0752bf8b02d61e5ce9be7ea0fba7f"
+    "0xb33552ad6a8db13da464674c40b90a82f80c79d5"
   ],
   "status": "MATCH",
   "url": "https://example.com/v1/verdict"
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/payto-pin-verify (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/payto-pin-verify (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/ledger-dataset/full — $0.1
 
@@ -1413,7 +1413,7 @@ Worked response example (fixture):
         "amount": "10000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "network": "eip155:8453",
-        "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "status_code": 402
       },
       "url": "https://example.com/v1/verdict"
@@ -1433,7 +1433,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/ledger-dataset-full (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/ledger-dataset-full (source: schema-example; labelled in-band sample=true, live=false).
 
 ### POST https://stall-row.verdictrow.com/v1/company-lookup — $0.03
 
@@ -1521,7 +1521,7 @@ Worked response example (fixture):
 }
 ```
 
-Free sample of this route's response shape: https://stall-row-production.up.railway.app/sample/company-lookup (source: schema-example; labelled in-band sample=true, live=false).
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/company-lookup (source: schema-example; labelled in-band sample=true, live=false).
 
 ## Pack mechanics (fleet prepaid packs, sold on StallRow)
 
@@ -1541,29 +1541,29 @@ Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a
 
 ## Recheck feed v2 + hash chain (StallRow)
 
-Feed: GET https://stall-row-production.up.railway.app/v1/recheck/feed — recent Recheck results as JSONL, newest first. Feed v2: append ?v=2&since_seq=N for the cursor mode (ascending): each line is an envelope (seq, record_id, schema_version, prev_hash, record_hash, record). seq is a monotonically increasing integer; record_hash is the lowercase hex sha256 of prev_hash + "\n" + the record's canonical JSON (JSON with sorted keys and compact separators), and the first record chains from prev_hash "genesis" — a poller advancing a since_seq cursor can prove nothing was silently dropped. Filters ?origin=, ?pay_to= and ?route= select a subset of the SAME chain (hashes are never rewritten, so seq gaps under a filter are the excluded records, not drops). History is append-only and never pruned; backfill forwards from ?since_seq=0 or backwards with ?before_seq=N (the floor is the X-Recheck-Feed-Earliest-Seq header). The full fingerprint specification is published at https://stall-row-production.up.railway.app/v1/recheck/fingerprint-spec exactly as implemented.
+Feed: GET https://stall-row.verdictrow.com/v1/recheck/feed — recent Recheck results as JSONL, newest first. Feed v2: append ?v=2&since_seq=N for the cursor mode (ascending): each line is an envelope (seq, record_id, schema_version, prev_hash, record_hash, record). seq is a monotonically increasing integer; record_hash is the lowercase hex sha256 of prev_hash + "\n" + the record's canonical JSON (JSON with sorted keys and compact separators), and the first record chains from prev_hash "genesis" — a poller advancing a since_seq cursor can prove nothing was silently dropped. Filters ?origin=, ?pay_to= and ?route= select a subset of the SAME chain (hashes are never rewritten, so seq gaps under a filter are the excluded records, not drops). History is append-only and never pruned; backfill forwards from ?since_seq=0 or backwards with ?before_seq=N (the floor is the X-Recheck-Feed-Earliest-Seq header). The full fingerprint specification is published at https://stall-row.verdictrow.com/v1/recheck/fingerprint-spec exactly as implemented.
 
 ## Watch, webhooks and corrections policy
 
-Webhook Watch: register free at POST https://stall-row-production.up.railway.app/v1/watch/register with a funded Recheck pack or Fleet Pass and a webhook URL — the service rechecks on your interval and POSTs BASELINE/CHANGED events to your webhook; watch_focus="schema" is Contract Watch (SCHEMA_CHANGED pushes on output-schema fingerprint change only, funded at the listed Recheck price per run from the same pack/pass — the Recheck route's registry price above is that price). Self-serve Recheck change webhooks (feed-wide, one URL, or one origin) register at POST https://stall-row-production.up.railway.app/v1/recheck/webhooks, signed with your own secret. Corrections policy: the corrections log at GET https://stall-row-production.up.railway.app/v1/recheck/corrections is append-only — amendments to history records are served beside the originals; originals are never mutated, and corrections live outside the feed hash chain.
+Webhook Watch: register free at POST https://stall-row.verdictrow.com/v1/watch/register with a funded Recheck pack or Fleet Pass and a webhook URL — the service rechecks on your interval and POSTs BASELINE/CHANGED events to your webhook; watch_focus="schema" is Contract Watch (SCHEMA_CHANGED pushes on output-schema fingerprint change only, funded at the listed Recheck price per run from the same pack/pass — the Recheck route's registry price above is that price). Self-serve Recheck change webhooks (feed-wide, one URL, or one origin) register at POST https://stall-row.verdictrow.com/v1/recheck/webhooks, signed with your own secret. Corrections policy: the corrections log at GET https://stall-row.verdictrow.com/v1/recheck/corrections is append-only — amendments to history records are served beside the originals; originals are never mutated, and corrections live outside the feed hash chain.
 
 ## Discovery bundle, cards and fleet links
 
-- This stall's discovery doc: https://stall-row-production.up.railway.app/.well-known/x402
-- This stall's OpenAPI document: https://stall-row-production.up.railway.app/openapi.json
-- Compact index: https://stall-row-production.up.railway.app/llms.txt · skill doc: https://stall-row-production.up.railway.app/skill.md · this file: https://stall-row-production.up.railway.app/llms-full.txt
-- Free samples index: https://stall-row-production.up.railway.app/samples
-- Agent card: https://stall-row-production.up.railway.app/.well-known/agent-card.json · A2A agent card: https://stall-row-production.up.railway.app/.well-known/a2a-agent-card.json
-- Fleet Discovery Bundle (signed index of all five stalls): https://stall-row-production.up.railway.app/.well-known/verdict-row.json
-- Stability manifest: https://stall-row-production.up.railway.app/.well-known/stability-manifest.json · gradeability report: https://stall-row.verdictrow.com/.well-known/gradeability-report.json
-- Fleet status: https://stall-row-production.up.railway.app/status (JSON: https://stall-row-production.up.railway.app/status.json) · Tools index: https://stall-row-production.up.railway.app/tools (JSON: https://stall-row-production.up.railway.app/tools.json)
-- Fleet changelog: https://stall-row-production.up.railway.app/changelog.atom (JSON: https://stall-row-production.up.railway.app/changelog.json)
+- This stall's discovery doc: https://stall-row.verdictrow.com/.well-known/x402
+- This stall's OpenAPI document: https://stall-row.verdictrow.com/openapi.json
+- Compact index: https://stall-row.verdictrow.com/llms.txt · skill doc: https://stall-row.verdictrow.com/skill.md · this file: https://stall-row.verdictrow.com/llms-full.txt
+- Free samples index: https://stall-row.verdictrow.com/samples
+- Agent card: https://stall-row.verdictrow.com/.well-known/agent-card.json · A2A agent card: https://stall-row.verdictrow.com/.well-known/a2a-agent-card.json
+- Fleet Discovery Bundle (signed index of all five stalls): https://stall-row.verdictrow.com/.well-known/verdict-row.json
+- Stability manifest: https://stall-row.verdictrow.com/.well-known/stability-manifest.json · gradeability report: https://stall-row.verdictrow.com/.well-known/gradeability-report.json
+- Fleet status: https://stall-row.verdictrow.com/status (JSON: https://stall-row.verdictrow.com/status.json) · Tools index: https://stall-row.verdictrow.com/tools (JSON: https://stall-row.verdictrow.com/tools.json)
+- Fleet changelog: https://stall-row.verdictrow.com/changelog.atom (JSON: https://stall-row.verdictrow.com/changelog.json)
 
 ## MCP + SDK pointers
 
 - MCP server for this stall: StallRow MCP server (io.github.QuincyGB/stall-row-mcp, transport stdio) — repository: https://github.com/QuincyGB/stall-row-mcp · manifest (server.json): https://github.com/QuincyGB/stall-row-mcp/blob/main/server.json. Stdio: run it in your own MCP host; its tools wrap this stall's priced routes.
-- Inspector Quickstart Pack (Inspector Quickstart Pack): curl https://stall-row-production.up.railway.app/quickstart/curl · Python https://stall-row-production.up.railway.app/quickstart/python · TypeScript https://stall-row-production.up.railway.app/quickstart/typescript
-- Python SDK: package "verdict-row" on PyPI — https://pypi.org/project/verdict-row/ (status also tracked on the Tools index: https://stall-row-production.up.railway.app/tools).
+- Inspector Quickstart Pack (Inspector Quickstart Pack): curl https://stall-row.verdictrow.com/quickstart/curl · Python https://stall-row.verdictrow.com/quickstart/python · TypeScript https://stall-row.verdictrow.com/quickstart/typescript
+- Python SDK: package "verdict-row" on PyPI — https://pypi.org/project/verdict-row/ (status also tracked on the Tools index: https://stall-row.verdictrow.com/tools).
 - Paying a route: use any x402 v2 client (official Python or TypeScript x402 SDKs) — read the 402 challenge, pay the exact accept, retry with the payment header. The worked examples above are the exact request/response shapes.
 
 — Ren, Verdict Row Patrol — patrol@verdictrow.com · contact patrol@verdictrow.com
