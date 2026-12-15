@@ -1226,7 +1226,7 @@ Output shape: type object; fields: limits (string), payto_flag (object|null), re
 Worked request example (fixture):
 ```json
 {
-  "url": "https://example.com/v1/verdict"
+  "url": "https://token-verdict.verdictrow.com/v1/verdict"
 }
 ```
 
