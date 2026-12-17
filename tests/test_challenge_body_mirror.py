@@ -30,6 +30,7 @@ CASES = {
     "/v1/ledger-dataset/full": {},
     "/v1/company-lookup": {"query": "Apple Inc."},
     "/v1/lockfile-verdict": {"filename": "requirements.txt", "content": "requests==2.19.1\n"},
+    "/v1/citation-check": {"claims": [{"doi": "10.1038/nature12373"}]},
 }
 
 

@@ -179,7 +179,7 @@
       "name": "stall-row",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 32,
+      "priced_route_count": 33,
       "priced_routes": [
         {
           "accepts": [
@@ -681,6 +681,21 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://stall-row.verdictrow.com/v1/lockfile-verdict"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Citation Check \u2014 verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/citation-check"
         }
       ],
       "quickstart": {
@@ -1205,7 +1220,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 44,
+    "priced_routes": 45,
     "stalls": 5
   }
 }

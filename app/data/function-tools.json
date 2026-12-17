@@ -17,7 +17,7 @@
     "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 32,
+  "tool_count": 33,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -335,6 +335,16 @@
       "path": "/v1/lockfile-verdict",
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/lockfile-verdict",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_citation_check",
+      "stall": "stall-row",
+      "path": "/v1/citation-check",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/citation-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -1125,6 +1135,27 @@
           ]
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_citation_check",
+        "description": "Citation Check \u2014 verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/citation-check ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "claims"
+          ]
+        }
+      }
     }
   ],
   "anthropic": [
@@ -1814,6 +1845,24 @@
         "required": [
           "filename",
           "content"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_citation_check",
+      "description": "Citation Check \u2014 verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/citation-check ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "claims"
         ]
       }
     }

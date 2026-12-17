@@ -9,7 +9,7 @@ Payment terms (fleet-wide): x402, exact scheme, USDC. Fleet payTo: 0xb33552AD6a8
 
 Worked examples in this file are FIXTURE values (the same worked examples this stall's OpenAPI document and free /sample payloads publish): real shapes, not live data. Buy the route for live results.
 
-## Priced routes on this stall (32)
+## Priced routes on this stall (33)
 
 ### POST https://stall-row.verdictrow.com/v1/wallet-snapshot — $0.005
 
@@ -1577,3 +1577,13 @@ Tags: security, lockfile, osv, cve, dependencies
 Worked request example (fixture): `{"filename": "requirements.txt", "content": "requests==2.19.1\n"}`
 Free sample: https://stall-row.verdictrow.com/sample/lockfile-verdict (schema-example; sample=true, live=false).
 Worked response example (fixture): see free sample above.
+
+### POST https://stall-row.verdictrow.com/v1/citation-check — $0.03
+
+Citation Check — verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: citations, crossref, doi, retractions, research
+Worked request example (fixture): `{"claims": [{"doi": "10.1038/nature12373"}]}`
+Worked response example (fixture): `{"results": [{"status": "matched_no_notices_found", "doi": "10.1038/nature12373", "updates": []}], "counts": {"matched_no_notices_found": 1}, "sources": [{"source": "crossref", "status": "ok"}], "attribution": "Crossref metadata (facts/CC0); Retraction Watch via Crossref (CC0)", "limits": "No notices found is not proof a work is unretracted or correct.", "checked_at": "2026-12-16T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/citation-check (schema-example; sample=true, live=false).

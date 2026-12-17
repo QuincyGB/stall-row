@@ -19,6 +19,7 @@ BODIES = {
     "/v1/wallet-snapshot": {"address": OWNER},
     "/v1/company-lookup": {"query": "Apple Inc."},
     "/v1/lockfile-verdict": {"filename": "requirements.txt", "content": "requests==2.19.1\n"},
+    "/v1/citation-check": {"claims": [{"doi": "10.1038/nature12373"}]},
     "/v1/allowance-audit": {"address": OWNER},
     "/v1/tx-decoder": {"tx_hash": "0x" + "ab" * 32},
     "/v1/gas-oracle": {},

@@ -10,7 +10,7 @@ from app.services.response_upgrades import attach_upgrades, next_calls
 
 
 def test_phrase_all_31_under_cap():
-    assert len(ROUTES) == 32
+    assert len(ROUTES) == 33
     for r in ROUTES.values():
         assert r["description"].endswith("Handler errors unsettled.")
         assert len(r["description"]) < 500
@@ -69,7 +69,7 @@ def test_discovery_cache_etag_304_and_openapi_schemas():
         doc = c.get("/openapi.json").json()
         disc = c.get("/.well-known/x402").json()
     assert sum("Handler errors unsettled." in x.get("description", "")
-               for x in disc["resources"]) == 32
+               for x in disc["resources"]) == 33
     for path in PRICE_UNITS:
         op = doc["paths"][path]["post"]
         schema = op["responses"]["200"]["content"]["application/json"]["schema"]

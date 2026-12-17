@@ -188,6 +188,7 @@ from .services import counterparty_solana as counterparty_solana_svc
 from .services import comeback as comeback_svc
 from .services import company_lookup as company_lookup_svc
 from .services import lockfile_verdict as lockfile_svc
+from .services import citation_check as citation_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -1709,6 +1710,24 @@ async def lockfile_verdict(req: LockfileVerdictRequest):
         client, _, _ = _clients()
         async with client:
             return await lockfile_svc.lockfile_verdict(client, req.filename, req.content)
+    return await _run(go)
+
+
+class CitationClaim(BaseModel):
+    doi: str | None = None
+    title: str | None = None
+    authors: list[str] | None = None
+
+class CitationCheckRequest(BaseModel):
+    claims: list[CitationClaim] = Field(description="1 to 100 DOI or title claims")
+
+@app.post("/v1/citation-check")
+async def citation_check(req: CitationCheckRequest):
+    """Citation Check ($0.03): Crossref + Retraction Watch."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await citation_svc.citation_check(client, [c.model_dump() for c in req.claims])
     return await _run(go)
 
 

@@ -23,6 +23,14 @@
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
       "recorded_at": null,
+      "route": "/v1/citation-check",
+      "slug": "citation-check",
+      "source": "schema-example",
+      "target": "10.1038/nature12373 fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
       "route": "/v1/company-lookup",
       "slug": "company-lookup",
       "source": "schema-example",

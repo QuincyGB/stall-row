@@ -188,6 +188,11 @@
       "amount": "30000",
       "endpoint": "https://stall-row.verdictrow.com/v1/lockfile-verdict",
       "name": "/v1/lockfile-verdict"
+    },
+    {
+      "amount": "30000",
+      "endpoint": "https://stall-row.verdictrow.com/v1/citation-check",
+      "name": "/v1/citation-check"
     }
   ],
   "skills": [
@@ -1152,6 +1157,36 @@
         "dependencies"
       ],
       "url": "https://stall-row.verdictrow.com/v1/lockfile-verdict"
+    },
+    {
+      "description": "Citation Check — verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.",
+      "id": "v1-citation-check",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Citation Check",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "citations",
+        "crossref",
+        "doi",
+        "retractions",
+        "research"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/citation-check"
     }
   ],
   "url": "https://stall-row-production.up.railway.app",

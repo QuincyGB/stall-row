@@ -78,8 +78,9 @@ def test_thirty_one_routes_priced_as_specified():
         "/v1/payto-pin/verify": 10000,
         "/v1/company-lookup": 30000,
         "/v1/lockfile-verdict": 30000,
+        "/v1/citation-check": 30000,
     }
-    assert sum(PRICE_UNITS.values()) == 6047000  # + lockfile-verdict 2026-12-16
+    assert sum(PRICE_UNITS.values()) == 6077000  # + lockfile-verdict 2026-12-16
     assert set(ROUTES) == set(PRICE_UNITS)
 
 
@@ -153,7 +154,7 @@ def test_output_schema_types_real_fields(path):
 def test_manifest_lists_all_thirty_seven_with_matching_accepts():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 32
+    assert len(paid) == 33
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         a = r["accepts"][0]
@@ -176,13 +177,13 @@ def test_live_manifest_endpoint_matches():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     assert body["service"] == "stall-row"
-    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 32
+    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 33
 
 
 def test_manifest_embeds_worked_examples_for_every_priced_route():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 32
+    assert len(paid) == 33
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         assert "example" in r["inputSchema"], path
@@ -198,7 +199,7 @@ def test_live_manifest_embeds_worked_examples_for_every_priced_route():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     paid = [r for r in body["resources"] if r["method"] == "POST"]
-    assert len(paid) == 32
+    assert len(paid) == 33
     for r in paid:
         path = r["resource"][r["resource"].index("/v1/") :]
         assert r["inputSchema"]["example"] == ROUTES[path]["input_example"], path

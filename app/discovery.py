@@ -3248,6 +3248,29 @@ _ALL_ROUTES["/v1/lockfile-verdict"] = {
     },
 }
 
+
+_ALL_ROUTES["/v1/citation-check"] = {
+    "description": (
+        "Citation Check — verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices."
+    ),
+    "tags": ["citations", "crossref", "doi", "retractions", "research"],
+    "input_schema": _obj({"claims": {"type": "array", "items": {"type": "object"}}}, ["claims"]),
+    "input_example": {"claims": [{"doi": "10.1038/nature12373"}]},
+    "output_schema": _obj(
+        {"results": {"type": "array", "items": {"type": "object"}}, "counts": {"type": "object"},
+         "sources": {"type": "array", "items": {"type": "object"}}, "attribution": _S, "limits": _S, "checked_at": _S},
+        ["results", "counts", "attribution", "limits"],
+    ),
+    "output_example": {
+        "results": [{"status": "matched_no_notices_found", "doi": "10.1038/nature12373", "updates": []}],
+        "counts": {"matched_no_notices_found": 1},
+        "sources": [{"source": "crossref", "status": "ok"}],
+        "attribution": "Crossref metadata (facts/CC0); Retraction Watch via Crossref (CC0)",
+        "limits": "No notices found is not proof a work is unretracted or correct.",
+        "checked_at": "2026-12-16T00:00:00+00:00",
+    },
+}
+
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The
 # full table stays above so one reprieved route returns by deleting
 # its line from config.REMOVED_ROUTES / HIDDEN_ROUTES.

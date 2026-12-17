@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "status": "matched_no_notices_found",
+      "doi": "10.1038/nature12373",
+      "updates": []
+    }
+  ],
+  "counts": {
+    "matched_no_notices_found": 1
+  },
+  "sources": [
+    {
+      "source": "crossref",
+      "status": "ok"
+    }
+  ],
+  "attribution": "Crossref metadata (facts/CC0); Retraction Watch via Crossref (CC0)",
+  "limits": "No notices found is not proof a work is unretracted or correct.",
+  "checked_at": "2026-12-16T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "10.1038/nature12373 fixture",
+  "route": "/v1/citation-check",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}
