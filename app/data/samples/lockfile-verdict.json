@@ -1,0 +1,45 @@
+{
+  "verdict": "advisories",
+  "format": "requirements.txt",
+  "packages": [
+    {
+      "ecosystem": "pypi",
+      "name": "requests",
+      "version": "2.19.1",
+      "resolved": true,
+      "status": "advisories",
+      "advisories": [
+        {
+          "id": "PYSEC-2018-28",
+          "known_exploited": false
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "no_known_advisories": 0,
+    "indeterminate": 0,
+    "advisories": 1,
+    "known_exploited": 0
+  },
+  "sources": [
+    {
+      "source": "osv",
+      "status": "ok"
+    },
+    {
+      "source": "cisa_kev",
+      "status": "ok"
+    }
+  ],
+  "attribution": "OSV.dev per-source advisories; CISA KEV (CC0)",
+  "limits": "Known-advisory check only; absence is not proof a version is safe.",
+  "checked_at": "2026-12-16T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "requirements.txt fixture",
+  "route": "/v1/lockfile-verdict",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

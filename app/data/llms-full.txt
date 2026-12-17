@@ -9,7 +9,7 @@ Payment terms (fleet-wide): x402, exact scheme, USDC. Fleet payTo: 0xb33552AD6a8
 
 Worked examples in this file are FIXTURE values (the same worked examples this stall's OpenAPI document and free /sample payloads publish): real shapes, not live data. Buy the route for live results.
 
-## Priced routes on this stall (31)
+## Priced routes on this stall (32)
 
 ### POST https://stall-row.verdictrow.com/v1/wallet-snapshot — $0.005
 
@@ -1567,3 +1567,13 @@ Webhook Watch: register free at POST https://stall-row.verdictrow.com/v1/watch/r
 - Paying a route: use any x402 v2 client (official Python or TypeScript x402 SDKs) — read the 402 challenge, pay the exact accept, retry with the payment header. The worked examples above are the exact request/response shapes.
 
 — Ren, Verdict Row Patrol — patrol@verdictrow.com · contact patrol@verdictrow.com
+
+### POST https://stall-row.verdictrow.com/v1/lockfile-verdict — $0.03
+
+Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: security, lockfile, osv, cve, dependencies
+Worked request example (fixture): `{"filename": "requirements.txt", "content": "requests==2.19.1\n"}`
+Free sample: https://stall-row.verdictrow.com/sample/lockfile-verdict (schema-example; sample=true, live=false).
+Worked response example (fixture): see free sample above.

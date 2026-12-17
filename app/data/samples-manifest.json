@@ -1,8 +1,8 @@
 {
-  "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
+  "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
   "generator": "stall-row/scripts/gen_samples.py",
   "kind": "verdict-row-samples/v1",
-  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example \u2014 not a recorded result. Every sample body carries sample=true + live=false in-band.",
+  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example — not a recorded result. Every sample body carries sample=true + live=false in-band.",
   "samples": [
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -116,6 +116,14 @@
       "slug": "liquidity-check",
       "source": "schema-example",
       "target": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/lockfile-verdict",
+      "slug": "lockfile-verdict",
+      "source": "schema-example",
+      "target": "requirements.txt fixture"
     },
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",

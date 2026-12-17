@@ -3222,6 +3222,32 @@ _ALL_ROUTES["/v1/company-lookup"] = {
     },
 }
 
+
+_ALL_ROUTES["/v1/lockfile-verdict"] = {
+    "description": (
+        "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories."
+    ),
+    "tags": ["security", "lockfile", "osv", "cve", "dependencies"],
+    "input_schema": _obj({"filename": _S, "content": _S}, ["filename", "content"]),
+    "input_example": {"filename": "requirements.txt", "content": "requests==2.19.1\n"},
+    "output_schema": _obj(
+        {"verdict": _S, "format": _S, "packages": {"type": "array", "items": {"type": "object"}},
+         "counts": {"type": "object"}, "sources": {"type": "array", "items": {"type": "object"}},
+         "attribution": _S, "limits": _S, "checked_at": _S},
+        ["verdict", "format", "packages", "counts", "attribution", "limits"],
+    ),
+    "output_example": {
+        "verdict": "advisories", "format": "requirements.txt",
+        "packages": [{"ecosystem": "pypi", "name": "requests", "version": "2.19.1", "resolved": True,
+                      "status": "advisories", "advisories": [{"id": "PYSEC-2018-28", "known_exploited": False}]}],
+        "counts": {"no_known_advisories": 0, "indeterminate": 0, "advisories": 1, "known_exploited": 0},
+        "sources": [{"source": "osv", "status": "ok"}, {"source": "cisa_kev", "status": "ok"}],
+        "attribution": "OSV.dev per-source advisories; CISA KEV (CC0)",
+        "limits": "Known-advisory check only; absence is not proof a version is safe.",
+        "checked_at": "2026-12-16T00:00:00+00:00",
+    },
+}
+
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The
 # full table stays above so one reprieved route returns by deleting
 # its line from config.REMOVED_ROUTES / HIDDEN_ROUTES.

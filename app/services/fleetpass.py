@@ -99,6 +99,7 @@ _ALL_FLEET_ROUTES: dict[tuple[str, str], int] = {
     ("stall-row", "/v1/physical"): 30_000,
     ("stall-row", "/v1/payto-pin/verify"): 10_000,
     ("stall-row", "/v1/company-lookup"): 30_000,
+    ("stall-row", "/v1/lockfile-verdict"): 30_000,
 }
 
 

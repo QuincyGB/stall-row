@@ -183,6 +183,11 @@
       "amount": "30000",
       "endpoint": "https://stall-row.verdictrow.com/v1/company-lookup",
       "name": "/v1/company-lookup"
+    },
+    {
+      "amount": "30000",
+      "endpoint": "https://stall-row.verdictrow.com/v1/lockfile-verdict",
+      "name": "/v1/lockfile-verdict"
     }
   ],
   "skills": [
@@ -1117,6 +1122,36 @@
         "entity-resolution"
       ],
       "url": "https://stall-row.verdictrow.com/v1/company-lookup"
+    },
+    {
+      "description": "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.",
+      "id": "v1-lockfile-verdict",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Lockfile Verdict",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "security",
+        "lockfile",
+        "osv",
+        "cve",
+        "dependencies"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/lockfile-verdict"
     }
   ],
   "url": "https://stall-row-production.up.railway.app",

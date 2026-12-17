@@ -29,6 +29,7 @@ CASES = {
     "/v1/fleet-check": {"origins": ["https://www.x402.org"]},
     "/v1/ledger-dataset/full": {},
     "/v1/company-lookup": {"query": "Apple Inc."},
+    "/v1/lockfile-verdict": {"filename": "requirements.txt", "content": "requests==2.19.1\n"},
 }
 
 

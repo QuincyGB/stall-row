@@ -1,4 +1,4 @@
-"""Settings for the stall-row x402 service (one deployment, 31 paid routes)."""
+"""Settings for the stall-row x402 service (one deployment, 32 paid routes)."""
 
 from __future__ import annotations
 
@@ -140,6 +140,7 @@ _PRICE_CATALOG: dict[str, int] = {
     "/v1/physical": 30_000,            # $0.03 — Inspector Physical: sign + book + guard + recheck on one target, one call (singles sum $0.075)
     "/v1/payto-pin/verify": 10_000,    # $0.01 — PayTo Pin verify: live payTo set vs the pin's first-seen set (new-check-tool band)
     "/v1/company-lookup": 30_000,      # $0.03 — Company Lookup: SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read (2026-12-11)
+    "/v1/lockfile-verdict": 30_000,    # $0.03 — OSV advisories + CISA KEV lockfile check (2026-12-16)
 }
 
 # --- 2026-12-11 route prune --------------------------------------------------

@@ -187,6 +187,7 @@ from .services import counterparty_deep as counterparty_deep_svc
 from .services import counterparty_solana as counterparty_solana_svc
 from .services import comeback as comeback_svc
 from .services import company_lookup as company_lookup_svc
+from .services import lockfile_verdict as lockfile_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -1177,7 +1178,8 @@ _MAX_BODY_BYTES = 1024 * 1024
 @app.middleware("http")
 async def _body_cap(request: Request, call_next):
     length = request.headers.get("content-length")
-    if length is not None and length.isdigit() and int(length) > _MAX_BODY_BYTES:
+    cap = 2_100_000 if request.url.path == "/v1/lockfile-verdict" else _MAX_BODY_BYTES
+    if length is not None and length.isdigit() and int(length) > cap:
         return JSONResponse({"error": "request body too large"}, status_code=413)
     return await call_next(request)
 
@@ -1692,6 +1694,21 @@ async def company_lookup(req: CompanyLookupRequest):
                 client, req.query, req.country
             )
 
+    return await _run(go)
+
+
+class LockfileVerdictRequest(BaseModel):
+    filename: str = Field(description="Lockfile name, e.g. requirements.txt or package-lock.json")
+    content: str = Field(description="Lockfile text, at most 2 MB and 2,000 packages")
+
+
+@app.post("/v1/lockfile-verdict")
+async def lockfile_verdict(req: LockfileVerdictRequest):
+    """Lockfile Verdict ($0.03): OSV + CISA KEV, fail-closed."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await lockfile_svc.lockfile_verdict(client, req.filename, req.content)
     return await _run(go)
 
 

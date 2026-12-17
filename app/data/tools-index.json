@@ -179,7 +179,7 @@
       "name": "stall-row",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 31,
+      "priced_route_count": 32,
       "priced_routes": [
         {
           "accepts": [
@@ -666,6 +666,21 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://stall-row.verdictrow.com/v1/company-lookup"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Lockfile Verdict \u2014 check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/lockfile-verdict"
         }
       ],
       "quickstart": {
@@ -1190,7 +1205,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 43,
+    "priced_routes": 44,
     "stalls": 5
   }
 }

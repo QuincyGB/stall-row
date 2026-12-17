@@ -17,7 +17,7 @@
     "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 31,
+  "tool_count": 32,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -325,6 +325,16 @@
       "path": "/v1/approval-watch",
       "method": "POST",
       "resource": "https://lock-smith.verdictrow.com/v1/approval-watch",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_lockfile_verdict",
+      "stall": "stall-row",
+      "path": "/v1/lockfile-verdict",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/lockfile-verdict",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -1093,6 +1103,28 @@
           "type": "object"
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_lockfile_verdict",
+        "description": "Lockfile Verdict \u2014 check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/lockfile-verdict ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
     }
   ],
   "anthropic": [
@@ -1764,6 +1796,25 @@
           "wallet_address"
         ],
         "type": "object"
+      }
+    },
+    {
+      "name": "stall_row_lockfile_verdict",
+      "description": "Lockfile Verdict \u2014 check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/lockfile-verdict ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ]
       }
     }
   ]
