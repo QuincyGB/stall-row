@@ -56,7 +56,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values."
         ),
-        "tags": ["base", "wallet", "balances", "data", "agents", "onchain-data", "address-lookup"],
+        "tags": ["base", "wallet", "balances", "onchain-data", "address-lookup"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -121,7 +121,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "cannot supply the held-token list, the token-dependent fields "
             "come back marked unknown rather than the call failing."
         ),
-        "tags": ["base", "security", "approvals", "allowance", "agents", "erc20-approvals", "spender-risk", "preflight"],
+        "tags": ["base", "security", "erc20-approvals", "spender-risk", "preflight"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -174,7 +174,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "when an agent needs to explain or verify what a transaction "
             "actually did before acting on it."
         ),
-        "tags": ["base", "transactions", "decode", "data", "agents", "tx-decode", "transaction-lookup", "onchain-data"],
+        "tags": ["base", "transactions", "decode", "tx-decode", "transaction-lookup"],
         "input_schema": _obj({"tx_hash": _S}, ["tx_hash"]),
         "input_example": {"tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75"},
         "output_schema": _obj(
@@ -230,7 +230,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "from that data. Use this when an agent wants to time a "
             "transaction instead of paying whatever the moment charges."
         ),
-        "tags": ["base", "gas", "fees", "data", "agents", "gas-price", "base-fees", "fee-estimate"],
+        "tags": ["base", "gas", "gas-price", "base-fees", "fee-estimate"],
         "input_schema": _obj({}, []),
         "input_example": {},
         "output_schema": _obj(
@@ -267,7 +267,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             'A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from.'
         ),
-        "tags": ["base", "security", "sanctions", "verdict", "agents", "wallet-risk", "trust-verdict"],
+        "tags": ["base", "security", "sanctions", "wallet-risk", "trust-verdict"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -365,7 +365,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings."
         ),
-        "tags": ["x402", "security", "verdict", "sellers", "agents", "counterparty", "payto", "due-diligence", "preflight"],
+        "tags": ["x402", "security", "counterparty", "payto", "due-diligence"],
         "input_schema": _obj(
             {
                 "pay_to": _S,
@@ -603,7 +603,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed."
         ),
-        "tags": ["x402", "security", "agents", "counterparty", "watch", "delta", "payto"],
+        "tags": ["x402", "security", "counterparty", "watch", "payto"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -628,7 +628,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address."
         ),
-        "tags": ["x402", "security", "sanctions", "ofac", "agents", "compliance", "preflight"],
+        "tags": ["security", "sanctions", "ofac", "compliance", "preflight"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -659,7 +659,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Wallet Ping — a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict."
         ),
-        "tags": ["base", "wallet", "liveness", "agents", "address-lookup", "cheap"],
+        "tags": ["base", "wallet", "liveness", "address-lookup", "cheap"],
         "input_schema": _obj({"address": _S}, ["address"]),
         "input_example": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -696,7 +696,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Liquidity Check — a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it."
         ),
-        "tags": ["base", "dex", "liquidity", "slippage", "agents", "token", "preflight"],
+        "tags": ["base", "dex", "liquidity", "slippage", "preflight"],
         "input_schema": _obj({"token_address": _S, "trade_size_usd": {"type": ["number", "null"]}}, ["token_address"]),
         "input_example": {"token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "trade_size_usd": 1000},
         "output_schema": _obj(
@@ -718,7 +718,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Pre-Trade Pack — one call for one planned trade: a token verdict from this service's own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet's approvals relevant to the token, plus one combined go, caution, or no-go line computed by a stated rule from the sections' own risk outputs. Use this when an agent wants the whole pre-trade screen in a single payment instead of three calls."
         ),
-        "tags": ["base", "security", "verdict", "counterparty", "approvals", "agents", "preflight", "pack"],
+        "tags": ["base", "security", "counterparty", "approvals", "preflight"],
         "input_schema": _obj({"token": _S, "counterparty": _S}, ["token", "counterparty"]),
         "input_example": {"token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "counterparty": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"},
         "output_schema": _obj(
@@ -738,7 +738,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Due Diligence Pack — one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch baseline, plus one combined go, caution, or no-go line with a risk level computed by a stated rule. Use this when an agent needs the full diligence file on a wallet in a single call."
         ),
-        "tags": ["base", "security", "sanctions", "counterparty", "approvals", "agents", "due-diligence", "pack"],
+        "tags": ["base", "security", "sanctions", "counterparty", "due-diligence"],
         "input_schema": _obj({"wallet": _S, "token": _N}, ["wallet"]),
         "input_example": {"wallet": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},
         "output_schema": _obj(
@@ -795,7 +795,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates — an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only."
         ),
-        "tags": ["x402", "payments", "verification", "receipts", "settlement-proof", "tx-verification", "delivery-verified"],
+        "tags": ["x402", "payments", "receipts", "settlement-proof", "tx-verification"],
         "input_schema": _obj({"tx_hash": _S}, ["tx_hash"]),
         "input_example": {
             "tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75",
@@ -1016,7 +1016,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "inside a workflow without a browser and without wading "
             "through navigation and boilerplate."
         ),
-        "tags": ["fetch", "markdown", "web", "reading", "agents", "web-fetch", "content-extraction"],
+        "tags": ["fetch", "markdown", "web", "web-fetch", "content-extraction"],
         "input_schema": _obj({"url": _S, "pack_id": _N}, ["url"]),
         "input_example": {"url": "https://www.x402.org/"},
         "output_schema": _obj(
@@ -1460,7 +1460,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "is choosing a dependency, a repo to contribute to, or a project "
             "to trust, and needs the quick read before the deep one."
         ),
-        "tags": ["github", "repos", "data", "agents", "github-repo", "repository-health"],
+        "tags": ["github", "repos", "data", "github-repo", "repository-health"],
         "input_schema": _obj({"repo": _S}, ["repo"]),
         "input_example": {"repo": "QuincyGB/token-verdict"},
         "output_schema": _obj(
@@ -1540,7 +1540,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "listing price with its rationale. Use this when you operate an "
             "x402 route and are setting or changing its price."
         ),
-        "tags": ["x402", "bazaar", "pricing", "sellers", "agents", "pricing-comps", "catalogue", "market-data"],
+        "tags": ["x402", "bazaar", "pricing", "pricing-comps", "catalogue"],
         "input_schema": _obj({"keywords": _S, "description": _S}, ["keywords"]),
         "input_example": {"keywords": "token risk verdict"},
         "output_schema": _obj(
@@ -1590,7 +1590,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "you are registering an agent and want the card right the first "
             "time."
         ),
-        "tags": ["agents", "a2a", "agent-card", "identity", "sellers", "manifest"],
+        "tags": ["a2a", "agent-card", "identity", "sellers", "manifest"],
         "input_schema": _obj(
             {
                 "mode": {"type": "string", "enum": ["generate", "grade"]},
@@ -1693,7 +1693,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             'Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Checking the same endpoint on a schedule? POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds.'
         ),
-        "tags": ["monitoring", "x402", "change-detection", "diff", "agents", "drift", "uptime", "endpoint-verification", "payto"],
+        "tags": ["x402", "monitoring", "change-detection", "drift", "endpoint-verification"],
         "input_schema": _obj({"url": _S, "watch_id": _S, "pack_id": _S}, ["url"]),
         "input_example": {
             "url": "https://token-verdict.verdictrow.com/v1/verdict",
@@ -2009,7 +2009,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Verdict Index History — the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff."
         ),
-        "tags": ["index", "x402", "history", "catalog", "monitoring", "agents", "drift", "time-series", "catalogue"],
+        "tags": ["x402", "index", "history", "monitoring", "time-series"],
         "input_schema": _obj(
             {"resource": _S, "resource_contains": _S, "origin": _S, "pay_to": _S, "service_name": _S, "network": _S, "catalogue": _S, "limit": _I},
             [],
@@ -2088,7 +2088,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "token and a stall in the same workflow and wants one "
             "receipt instead of four payments."
         ),
-        "tags": ["bundle", "x402", "verdict", "audit", "agents", "fleet", "fleet-audit", "preflight", "bundle-report"],
+        "tags": ["x402", "bundle", "audit", "fleet-audit", "preflight"],
         "input_schema": _obj(
             {"address": _S, "chain": _S, "service_url": _S, "listing_url": _S},
             ["address", "service_url", "listing_url"],
@@ -2186,7 +2186,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "Use this when anything checks the same endpoint more than "
             "~3 times a week."
         ),
-        "tags": ["monitoring", "x402", "change-detection", "prepaid", "agents", "drift", "uptime"],
+        "tags": ["x402", "monitoring", "change-detection", "prepaid", "drift"],
         "input_schema": _obj({"url": _S}, ["url"]),
         "input_example": {
             "url": "https://token-verdict.verdictrow.com/v1/verdict",
@@ -2227,7 +2227,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "Fleet Check — one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table — alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only. Use this when you run more than one x402 stall and want one honest answer about all of them."
         ),
-        "tags": ["x402", "monitoring", "health-check", "sellers", "agents", "fleet-health", "uptime", "endpoint-verification", "drift"],
+        "tags": ["x402", "monitoring", "health-check", "fleet-health", "endpoint-verification"],
         "input_schema": _obj(
             {
                 "resources": {"type": "array", "items": _S},
@@ -2355,7 +2355,7 @@ _ALL_ROUTES: dict[str, dict] = {
     "/v1/fleet-check/pack": {
         "description": (
             'Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run — one credit per sweep, diffed against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously.'   ),
-        "tags": ["x402", "monitoring", "prepaid", "health-check", "agents", "fleet-health", "uptime", "endpoint-verification", "drift"],
+        "tags": ["x402", "monitoring", "prepaid", "fleet-health", "endpoint-verification"],
         "input_schema": _obj(
             {
                 "resources": {"type": "array", "items": _S},
@@ -2708,7 +2708,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "is unpaid. Use this when your agent is about to pay an "
             "endpoint it does not know."
         ),
-        "tags": ["x402", "inspector", "trust", "pre-pay", "security", "pre-trade-guard", "payto", "preflight", "trust-verdict"],
+        "tags": ["x402", "inspector", "pre-pay", "preflight", "trust-verdict"],
         "input_schema": _obj({"url": _S}, ["url"]),
         "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
         "output_schema": _obj(
@@ -2796,7 +2796,7 @@ _ALL_ROUTES: dict[str, dict] = {
         "description": (
             "PayTo Pin Verify — check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters."
         ),
-        "tags": ["x402", "inspector", "payto", "monitoring", "verification", "drift", "pin-verify"],
+        "tags": ["x402", "payto", "monitoring", "drift", "pin-verify"],
         "input_schema": _obj(
             {"pin_id": _N, "url": _N, "secret": _N, "webhook_url": _N},
             [],
@@ -3026,7 +3026,7 @@ _ALL_ROUTES: dict[str, dict] = {
             "you need route-level state for monitoring, grading, "
             "or dataset work."
         ),
-        "tags": ["x402", "inspector", "dataset", "catalogue", "monitoring", "observation-ledger"],
+        "tags": ["x402", "dataset", "catalogue", "monitoring", "observation-ledger"],
         "input_schema": _obj({}, []),
         "input_example": {},
         "output_schema": _obj(
@@ -3170,7 +3170,7 @@ _ALL_ROUTES["/v1/company-lookup"] = {
     "description": (
         "Company Lookup — resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence."
     ),
-    "tags": ["company", "sec", "edgar", "gleif", "lei", "wikidata", "openalex", "entity-resolution", "agents"],
+    "tags": ["company", "edgar", "gleif", "lei", "entity-resolution"],
     "input_schema": _obj(
         {"query": _S, "country": _N}, ["query"]
     ),

@@ -211,8 +211,6 @@
         "base",
         "wallet",
         "balances",
-        "data",
-        "agents",
         "onchain-data",
         "address-lookup"
       ],
@@ -242,9 +240,6 @@
       "tags": [
         "base",
         "security",
-        "approvals",
-        "allowance",
-        "agents",
         "erc20-approvals",
         "spender-risk",
         "preflight"
@@ -276,11 +271,8 @@
         "base",
         "transactions",
         "decode",
-        "data",
-        "agents",
         "tx-decode",
-        "transaction-lookup",
-        "onchain-data"
+        "transaction-lookup"
       ],
       "url": "https://stall-row.verdictrow.com/v1/tx-decoder"
     },
@@ -308,9 +300,6 @@
       "tags": [
         "base",
         "gas",
-        "fees",
-        "data",
-        "agents",
         "gas-price",
         "base-fees",
         "fee-estimate"
@@ -342,8 +331,6 @@
         "base",
         "security",
         "sanctions",
-        "verdict",
-        "agents",
         "wallet-risk",
         "trust-verdict"
       ],
@@ -373,13 +360,9 @@
       "tags": [
         "x402",
         "security",
-        "verdict",
-        "sellers",
-        "agents",
         "counterparty",
         "payto",
-        "due-diligence",
-        "preflight"
+        "due-diligence"
       ],
       "url": "https://stall-row.verdictrow.com/v1/counterparty-report"
     },
@@ -407,10 +390,8 @@
       "tags": [
         "x402",
         "security",
-        "agents",
         "counterparty",
         "watch",
-        "delta",
         "payto"
       ],
       "url": "https://stall-row.verdictrow.com/v1/counterparty-watch"
@@ -437,11 +418,9 @@
         "usd": "0.03"
       },
       "tags": [
-        "x402",
         "security",
         "sanctions",
         "ofac",
-        "agents",
         "compliance",
         "preflight"
       ],
@@ -472,7 +451,6 @@
         "base",
         "wallet",
         "liveness",
-        "agents",
         "address-lookup",
         "cheap"
       ],
@@ -504,8 +482,6 @@
         "dex",
         "liquidity",
         "slippage",
-        "agents",
-        "token",
         "preflight"
       ],
       "url": "https://stall-row.verdictrow.com/v1/liquidity-check"
@@ -534,12 +510,9 @@
       "tags": [
         "base",
         "security",
-        "verdict",
         "counterparty",
         "approvals",
-        "agents",
-        "preflight",
-        "pack"
+        "preflight"
       ],
       "url": "https://stall-row.verdictrow.com/v1/pre-trade-pack"
     },
@@ -569,10 +542,7 @@
         "security",
         "sanctions",
         "counterparty",
-        "approvals",
-        "agents",
-        "due-diligence",
-        "pack"
+        "due-diligence"
       ],
       "url": "https://stall-row.verdictrow.com/v1/due-diligence-pack"
     },
@@ -600,11 +570,9 @@
       "tags": [
         "x402",
         "payments",
-        "verification",
         "receipts",
         "settlement-proof",
-        "tx-verification",
-        "delivery-verified"
+        "tx-verification"
       ],
       "url": "https://stall-row.verdictrow.com/v1/receipt-verify"
     },
@@ -663,8 +631,6 @@
         "fetch",
         "markdown",
         "web",
-        "reading",
-        "agents",
         "web-fetch",
         "content-extraction"
       ],
@@ -755,7 +721,6 @@
         "github",
         "repos",
         "data",
-        "agents",
         "github-repo",
         "repository-health"
       ],
@@ -786,11 +751,8 @@
         "x402",
         "bazaar",
         "pricing",
-        "sellers",
-        "agents",
         "pricing-comps",
-        "catalogue",
-        "market-data"
+        "catalogue"
       ],
       "url": "https://stall-row.verdictrow.com/v1/price-check"
     },
@@ -816,7 +778,6 @@
         "usd": "0.03"
       },
       "tags": [
-        "agents",
         "a2a",
         "agent-card",
         "identity",
@@ -847,15 +808,11 @@
         "usd": "0.005"
       },
       "tags": [
-        "monitoring",
         "x402",
+        "monitoring",
         "change-detection",
-        "diff",
-        "agents",
         "drift",
-        "uptime",
-        "endpoint-verification",
-        "payto"
+        "endpoint-verification"
       ],
       "url": "https://stall-row.verdictrow.com/v1/recheck"
     },
@@ -881,15 +838,11 @@
         "usd": "0.01"
       },
       "tags": [
-        "index",
         "x402",
+        "index",
         "history",
-        "catalog",
         "monitoring",
-        "agents",
-        "drift",
-        "time-series",
-        "catalogue"
+        "time-series"
       ],
       "url": "https://stall-row.verdictrow.com/v1/index/history"
     },
@@ -915,15 +868,11 @@
         "usd": "0.1"
       },
       "tags": [
-        "bundle",
         "x402",
-        "verdict",
+        "bundle",
         "audit",
-        "agents",
-        "fleet",
         "fleet-audit",
-        "preflight",
-        "bundle-report"
+        "preflight"
       ],
       "url": "https://stall-row.verdictrow.com/v1/orchestrate"
     },
@@ -949,13 +898,11 @@
         "usd": "0.1"
       },
       "tags": [
-        "monitoring",
         "x402",
+        "monitoring",
         "change-detection",
         "prepaid",
-        "agents",
-        "drift",
-        "uptime"
+        "drift"
       ],
       "url": "https://stall-row.verdictrow.com/v1/recheck/pack"
     },
@@ -984,12 +931,8 @@
         "x402",
         "monitoring",
         "health-check",
-        "sellers",
-        "agents",
         "fleet-health",
-        "uptime",
-        "endpoint-verification",
-        "drift"
+        "endpoint-verification"
       ],
       "url": "https://stall-row.verdictrow.com/v1/fleet-check"
     },
@@ -1018,12 +961,8 @@
         "x402",
         "monitoring",
         "prepaid",
-        "health-check",
-        "agents",
         "fleet-health",
-        "uptime",
-        "endpoint-verification",
-        "drift"
+        "endpoint-verification"
       ],
       "url": "https://stall-row.verdictrow.com/v1/fleet-check/pack"
     },
@@ -1083,11 +1022,7 @@
       "tags": [
         "x402",
         "inspector",
-        "trust",
         "pre-pay",
-        "security",
-        "pre-trade-guard",
-        "payto",
         "preflight",
         "trust-verdict"
       ],
@@ -1116,10 +1051,8 @@
       },
       "tags": [
         "x402",
-        "inspector",
         "payto",
         "monitoring",
-        "verification",
         "drift",
         "pin-verify"
       ],
@@ -1148,7 +1081,6 @@
       },
       "tags": [
         "x402",
-        "inspector",
         "dataset",
         "catalogue",
         "monitoring",
@@ -1179,14 +1111,10 @@
       },
       "tags": [
         "company",
-        "sec",
         "edgar",
         "gleif",
         "lei",
-        "wikidata",
-        "openalex",
-        "entity-resolution",
-        "agents"
+        "entity-resolution"
       ],
       "url": "https://stall-row.verdictrow.com/v1/company-lookup"
     }
