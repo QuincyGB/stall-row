@@ -173,7 +173,7 @@ REMOVED_ROUTES = frozenset({
     "/v1/counterparty-report/batch", "/v1/counterparty-report/deep",
     "/v1/counterparty-report/refresh", "/v1/grade-my-stall",
     "/v1/index/changes", "/v1/job-scout", "/v1/ledger-dataset",
-    "/v1/orchestrate/deep", "/v1/page-metadata",
+    "/v1/orchestrate/deep",
     "/v1/page-to-markdown/batch", "/v1/physical", "/v1/pre-trade-guard",
     "/v1/recheck/plus", "/v1/repo-readme", "/v1/toolkit/pack",
     "/v1/tube-search/batch", "/v1/url-unshorten", "/v1/watch-subscription",

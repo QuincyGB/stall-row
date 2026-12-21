@@ -28,6 +28,7 @@ list is always `GET /quote` / `/.well-known/x402`.
 | `POST /v1/tube-search` | $0.005 | YouTube search results as JSON (public page scrape, no API key) |
 | `POST /v1/page-to-markdown` | $0.005 | One page → clean Markdown (SSRF-guarded) |
 | `POST /v1/company-lookup` | $0.03 | Company identity from SEC EDGAR + GLEIF + Wikidata + OpenAlex: LEI/CIK/ticker, jurisdiction, status, confidence; ambiguous/no-match stated plainly |
+| `POST /v1/page-metadata` | $0.005 | One page's title / description / canonical / OpenGraph + heading outline |
 | `POST /v1/repo-vitals` | $0.005 | GitHub repo vitals + health score |
 | `POST /v1/video-transcript` | $0.005 | One YouTube video's full caption text with timed segments (Toolkit Pack credit OK) |
 | `POST /v1/price-check` | $0.03 | Live CDP Bazaar comps + a recommended listing price |

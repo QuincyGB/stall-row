@@ -53,6 +53,7 @@ def test_forty_three_routes_priced_as_specified():
         "/v1/wallet-verdict": 20000,
         "/v1/tube-search": 5000,
         "/v1/page-to-markdown": 5000,
+        "/v1/page-metadata": 5000,
         "/v1/video-details": 5000,
         "/v1/video-transcript": 5000,
         "/v1/repo-vitals": 5000,
@@ -92,7 +93,7 @@ def test_forty_three_routes_priced_as_specified():
         "/v1/tls-check": 30000,
         "/v1/agent-lookup": 5000,
     }
-    assert sum(PRICE_UNITS.values()) == 6412000  # + 11 deploy-all50 routes @ $0.03, 2026-12-20
+    assert sum(PRICE_UNITS.values()) == 6417000  # + 11 deploy-all50 routes @ $0.03, 2026-12-20; + page-metadata reprieve @ $0.005, 2026-12-21
     assert set(ROUTES) == set(PRICE_UNITS)
 
 
@@ -166,7 +167,7 @@ def test_output_schema_types_real_fields(path):
 def test_manifest_lists_all_with_matching_accepts():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 45
+    assert len(paid) == 46
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         a = r["accepts"][0]
@@ -189,13 +190,13 @@ def test_live_manifest_endpoint_matches():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     assert body["service"] == "stall-row"
-    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 45
+    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 46
 
 
 def test_manifest_embeds_worked_examples_for_every_priced_route():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 45
+    assert len(paid) == 46
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         assert "example" in r["inputSchema"], path
@@ -211,7 +212,7 @@ def test_live_manifest_embeds_worked_examples_for_every_priced_route():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     paid = [r for r in body["resources"] if r["method"] == "POST"]
-    assert len(paid) == 45
+    assert len(paid) == 46
     for r in paid:
         path = r["resource"][r["resource"].index("/v1/") :]
         assert r["inputSchema"]["example"] == ROUTES[path]["input_example"], path

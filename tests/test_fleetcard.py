@@ -53,12 +53,12 @@ def test_fleet_card_free_and_count_pinned_to_index():
     with TestClient(main.app) as client:
         card = _card(client)
     assert card["generated_at"]
-    assert card["fleet"] == {"services": 5, "priced_routes": 57}
-    assert len(card["routes"]) == 57
+    assert card["fleet"] == {"services": 5, "priced_routes": 58}
+    assert len(card["routes"]) == 58
     per_service: dict[str, int] = {}
     for route in card["routes"]:
         per_service[route["service"]] = per_service.get(route["service"], 0) + 1
-    assert per_service == {"stall-row": 45, "route-verdict": 1,
+    assert per_service == {"stall-row": 46, "route-verdict": 1,
                            "token-verdict": 4, "list-smith": 2,
                            "lock-smith": 5}
 

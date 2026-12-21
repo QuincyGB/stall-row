@@ -453,6 +453,21 @@
               "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
             }
           ],
+          "description": "One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.005",
+          "resource": "https://stall-row.verdictrow.com/v1/page-metadata"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.005",
+              "amount_units": "5000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
           "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one. Handler errors unsettled.",
           "method": "POST",
           "price_display": "$0.005",

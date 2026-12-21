@@ -358,8 +358,12 @@ def test_lane3_kept_402_pruned_410():
     r = client.post("/v1/video-transcript", json={"video": "dQw4w9WgXcQ"})
     assert r.status_code == 402
     assert "5000" in [a.get("amount") for a in r.json().get("accepts", [])]
-    for path, payload in (("/v1/page-metadata", {"url": PAGE_URL}),
-                          ("/v1/feed-digest", {"url": PAGE_URL}),
+    # /v1/page-metadata was reprieved from the 2026-12-11 prune on
+    # 2026-12-21 (owner order): back on sale at its original $0.005.
+    r = client.post("/v1/page-metadata", json={"url": PAGE_URL})
+    assert r.status_code == 402
+    assert "5000" in [a.get("amount") for a in r.json().get("accepts", [])]
+    for path, payload in (("/v1/feed-digest", {"url": PAGE_URL}),
                           ("/v1/url-unshorten", {"url": PAGE_URL}),
                           ("/v1/repo-readme", {"repo": "QuincyGB/token-verdict"})):
         assert client.post(path, json=payload).status_code == 410, path
