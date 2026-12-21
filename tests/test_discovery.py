@@ -44,7 +44,7 @@ def _settings(**env):
 
 
 
-def test_thirty_one_routes_priced_as_specified():
+def test_forty_two_routes_priced_as_specified():
     assert PRICE_UNITS == {
         "/v1/wallet-snapshot": 5000,
         "/v1/allowance-audit": 5000,
@@ -79,8 +79,19 @@ def test_thirty_one_routes_priced_as_specified():
         "/v1/company-lookup": 30000,
         "/v1/lockfile-verdict": 30000,
         "/v1/citation-check": 30000,
+        "/v1/sec-filing-delta": 30000,
+        "/v1/weather-forecast": 30000,
+        "/v1/federal-awards": 30000,
+        "/v1/regulation-diff": 30000,
+        "/v1/trial-status-diff": 30000,
+        "/v1/court-docket-search": 30000,
+        "/v1/macro-latest": 30000,
+        "/v1/fda-recalls": 30000,
+        "/v1/pdf-to-markdown": 30000,
+        "/v1/deliverability-verdict": 30000,
+        "/v1/tls-check": 30000,
     }
-    assert sum(PRICE_UNITS.values()) == 6077000  # + lockfile-verdict 2026-12-16
+    assert sum(PRICE_UNITS.values()) == 6407000  # + 11 deploy-all50 routes @ $0.03, 2026-12-20
     assert set(ROUTES) == set(PRICE_UNITS)
 
 
@@ -151,10 +162,10 @@ def test_output_schema_types_real_fields(path):
         assert "type" in sub, f"{path}.{name} untyped"
 
 
-def test_manifest_lists_all_thirty_seven_with_matching_accepts():
+def test_manifest_lists_all_with_matching_accepts():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 33
+    assert len(paid) == 44
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         a = r["accepts"][0]
@@ -177,13 +188,13 @@ def test_live_manifest_endpoint_matches():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     assert body["service"] == "stall-row"
-    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 33
+    assert len([r for r in body["resources"] if r["method"] == "POST"]) == 44
 
 
 def test_manifest_embeds_worked_examples_for_every_priced_route():
     manifest = x402_manifest(main.settings, "https://stall-row.example.com")
     paid = [r for r in manifest["resources"] if r["method"] == "POST"]
-    assert len(paid) == 33
+    assert len(paid) == 44
     for r in paid:
         path = r["resource"].removeprefix("https://stall-row.example.com")
         assert "example" in r["inputSchema"], path
@@ -199,7 +210,7 @@ def test_live_manifest_embeds_worked_examples_for_every_priced_route():
     client = TestClient(main.app, raise_server_exceptions=False)
     body = client.get("/.well-known/x402").json()
     paid = [r for r in body["resources"] if r["method"] == "POST"]
-    assert len(paid) == 33
+    assert len(paid) == 44
     for r in paid:
         path = r["resource"][r["resource"].index("/v1/") :]
         assert r["inputSchema"]["example"] == ROUTES[path]["input_example"], path

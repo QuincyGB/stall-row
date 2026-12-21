@@ -1,0 +1,20 @@
+{
+  "coverage_note": "RECAP coverage is partial; absence is not proof no filing exists",
+  "hits": [
+    {
+      "case": "Example v. Sample",
+      "court": "cand",
+      "date_filed": "2026-01-15",
+      "docket": 12345
+    }
+  ],
+  "disclaimer": "research only, not legal advice",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/court-docket-search",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

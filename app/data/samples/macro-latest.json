@@ -1,0 +1,20 @@
+{
+  "series": "CPIAUCSL",
+  "date": "2026-11-01",
+  "value": "325.1",
+  "tail": [
+    {
+      "date": "2026-11-01",
+      "value": "325.1"
+    }
+  ],
+  "limits": "Latest vintage only; revision history requires ALFRED and is not asserted here.",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/macro-latest",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

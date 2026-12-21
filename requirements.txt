@@ -23,6 +23,8 @@ eth-account>=0.13
 cryptography>=42
 # Main-content extraction for /v1/page-to-markdown.
 trafilatura>=1.12
+# Text-layer extraction for /v1/pdf-to-markdown (no OCR).
+pypdf>=5.0
 
 # dev / test
 pytest>=8.0

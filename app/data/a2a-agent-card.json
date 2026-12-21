@@ -347,7 +347,7 @@
       "url": "https://stall-row.verdictrow.com/v1/wallet-verdict"
     },
     {
-      "description": "Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings. Handler errors unsettled.",
+      "description": "Counterparty Report \u2014 one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings. Handler errors unsettled.",
       "id": "v1-counterparty-report",
       "inputModes": [
         "application/json"
@@ -377,7 +377,7 @@
       "url": "https://stall-row.verdictrow.com/v1/counterparty-report"
     },
     {
-      "description": "Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Handler errors unsettled.",
+      "description": "Counterparty Watch \u2014 one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Handler errors unsettled.",
       "id": "v1-counterparty-watch",
       "inputModes": [
         "application/json"
@@ -407,7 +407,7 @@
       "url": "https://stall-row.verdictrow.com/v1/counterparty-watch"
     },
     {
-      "description": "Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Handler errors unsettled.",
+      "description": "Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Handler errors unsettled.",
       "id": "v1-sanctions-check",
       "inputModes": [
         "application/json"
@@ -437,7 +437,7 @@
       "url": "https://stall-row.verdictrow.com/v1/sanctions-check"
     },
     {
-      "description": "Wallet Ping — a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Handler errors unsettled.",
+      "description": "Wallet Ping \u2014 a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Handler errors unsettled.",
       "id": "v1-wallet-ping",
       "inputModes": [
         "application/json"
@@ -467,7 +467,7 @@
       "url": "https://stall-row.verdictrow.com/v1/wallet-ping"
     },
     {
-      "description": "Liquidity Check — a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Handler errors unsettled.",
+      "description": "Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Handler errors unsettled.",
       "id": "v1-liquidity-check",
       "inputModes": [
         "application/json"
@@ -497,7 +497,7 @@
       "url": "https://stall-row.verdictrow.com/v1/liquidity-check"
     },
     {
-      "description": "Pre-Trade Pack — one call for one planned trade: a token verdict from this service's own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet's approvals relevant to the token, plus one combined go, caution, or no-go line computed by a stated rule from the sections' own risk outputs. Use this when an agent wants the whole pre-trade screen in a single payment instead of three calls. Handler errors unsettled.",
+      "description": "Pre-Trade Pack \u2014 one call for one planned trade: a token verdict from this service's own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet's approvals relevant to the token, plus one combined go, caution, or no-go line computed by a stated rule from the sections' own risk outputs. Use this when an agent wants the whole pre-trade screen in a single payment instead of three calls. Handler errors unsettled.",
       "id": "v1-pre-trade-pack",
       "inputModes": [
         "application/json"
@@ -527,7 +527,7 @@
       "url": "https://stall-row.verdictrow.com/v1/pre-trade-pack"
     },
     {
-      "description": "Due Diligence Pack — one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch baseline, plus one combined go, caution, or no-go line with a risk level computed by a stated rule. Use this when an agent needs the full diligence file on a wallet in a single call. Handler errors unsettled.",
+      "description": "Due Diligence Pack \u2014 one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch baseline, plus one combined go, caution, or no-go line with a risk level computed by a stated rule. Use this when an agent needs the full diligence file on a wallet in a single call. Handler errors unsettled.",
       "id": "v1-due-diligence-pack",
       "inputModes": [
         "application/json"
@@ -557,7 +557,7 @@
       "url": "https://stall-row.verdictrow.com/v1/due-diligence-pack"
     },
     {
-      "description": "Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates — an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only. Handler errors unsettled.",
+      "description": "Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only. Handler errors unsettled.",
       "id": "v1-receipt-verify",
       "inputModes": [
         "application/json"
@@ -677,7 +677,7 @@
       "url": "https://stall-row.verdictrow.com/v1/video-details"
     },
     {
-      "description": "The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says — to summarize, quote, or index it — not just that it exists. Handler errors unsettled.",
+      "description": "The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says \u2014 to summarize, quote, or index it \u2014 not just that it exists. Handler errors unsettled.",
       "id": "v1-video-transcript",
       "inputModes": [
         "application/json"
@@ -827,7 +827,7 @@
       "url": "https://stall-row.verdictrow.com/v1/recheck"
     },
     {
-      "description": "Verdict Index History — the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Handler errors unsettled.",
+      "description": "Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Handler errors unsettled.",
       "id": "v1-index-history",
       "inputModes": [
         "application/json"
@@ -857,7 +857,7 @@
       "url": "https://stall-row.verdictrow.com/v1/index/history"
     },
     {
-      "description": "One combined fleet report for $0.10: Token Verdict's verdict on a token, RouteVerdict's delivery check and LockSmith's security audit summary on a service URL, and ListSmith's grade on a listing URL — four fleet services in one call. A failed leg is marked in the report, not hidden; only a total failure returns 502 and charges nothing. Use this when an agent is about to trust a token and a stall in the same workflow and wants one receipt instead of four payments. Handler errors unsettled.",
+      "description": "One combined fleet report for $0.10: Token Verdict's verdict on a token, RouteVerdict's delivery check and LockSmith's security audit summary on a service URL, and ListSmith's grade on a listing URL \u2014 four fleet services in one call. A failed leg is marked in the report, not hidden; only a total failure returns 502 and charges nothing. Use this when an agent is about to trust a token and a stall in the same workflow and wants one receipt instead of four payments. Handler errors unsettled.",
       "id": "v1-orchestrate",
       "inputModes": [
         "application/json"
@@ -887,7 +887,7 @@
       "url": "https://stall-row.verdictrow.com/v1/orchestrate"
     },
     {
-      "description": "Recheck watch pack — the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id — spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance; exhausted packs return 402. Use this when anything checks the same endpoint more than ~3 times a week. Handler errors unsettled.",
+      "description": "Recheck watch pack \u2014 the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id \u2014 spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance; exhausted packs return 402. Use this when anything checks the same endpoint more than ~3 times a week. Handler errors unsettled.",
       "id": "v1-recheck-pack",
       "inputModes": [
         "application/json"
@@ -917,7 +917,7 @@
       "url": "https://stall-row.verdictrow.com/v1/recheck/pack"
     },
     {
-      "description": "Fleet Check — one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table — alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only. Use this when you run more than one x402 stall and want one honest answer about all of them. Handler errors unsettled.",
+      "description": "Fleet Check \u2014 one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table \u2014 alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only. Use this when you run more than one x402 stall and want one honest answer about all of them. Handler errors unsettled.",
       "id": "v1-fleet-check",
       "inputModes": [
         "application/json"
@@ -947,7 +947,7 @@
       "url": "https://stall-row.verdictrow.com/v1/fleet-check"
     },
     {
-      "description": "Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run — one credit per sweep, diffed against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously. Handler errors unsettled.",
+      "description": "Fleet Check pack \u2014 the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run \u2014 one credit per sweep, diffed against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously. Handler errors unsettled.",
       "id": "v1-fleet-check-pack",
       "inputModes": [
         "application/json"
@@ -977,7 +977,7 @@
       "url": "https://stall-row.verdictrow.com/v1/fleet-check/pack"
     },
     {
-      "description": "Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a loop calls more than one fleet service and wants one budget, not a payment per call. Handler errors unsettled.",
+      "description": "Fleet Pass \u2014 one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a loop calls more than one fleet service and wants one budget, not a payment per call. Handler errors unsettled.",
       "id": "v1-fleet-pass",
       "inputModes": [
         "application/json"
@@ -1009,7 +1009,7 @@
       "url": "https://stall-row.verdictrow.com/v1/fleet-pass"
     },
     {
-      "description": "Guard — one pay / caution / avoid verdict for one x402 endpoint, from the row's inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus rotation/vanishing flags, evidence attached), and the resource's recorded history — unknown history caps the verdict at CAUTION. Every verdict carries its reasons; the one probe inside is unpaid. Use this when your agent is about to pay an endpoint it does not know. Handler errors unsettled.",
+      "description": "Guard \u2014 one pay / caution / avoid verdict for one x402 endpoint, from the row's inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus rotation/vanishing flags, evidence attached), and the resource's recorded history \u2014 unknown history caps the verdict at CAUTION. Every verdict carries its reasons; the one probe inside is unpaid. Use this when your agent is about to pay an endpoint it does not know. Handler errors unsettled.",
       "id": "v1-guard",
       "inputModes": [
         "application/json"
@@ -1039,7 +1039,7 @@
       "url": "https://stall-row.verdictrow.com/v1/guard"
     },
     {
-      "description": "PayTo Pin Verify — check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters. Handler errors unsettled.",
+      "description": "PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters. Handler errors unsettled.",
       "id": "v1-payto-pin-verify",
       "inputModes": [
         "application/json"
@@ -1069,7 +1069,7 @@
       "url": "https://stall-row.verdictrow.com/v1/payto-pin/verify"
     },
     {
-      "description": "Ledger Dataset (full) — every fleet x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck, CDP + patrol snapshots; observations only. Use this when you need route-level state for monitoring, grading, or dataset work. Handler errors unsettled.",
+      "description": "Ledger Dataset (full) \u2014 every fleet x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck, CDP + patrol snapshots; observations only. Use this when you need route-level state for monitoring, grading, or dataset work. Handler errors unsettled.",
       "id": "v1-ledger-dataset-full",
       "inputModes": [
         "application/json"
@@ -1099,7 +1099,7 @@
       "url": "https://stall-row.verdictrow.com/v1/ledger-dataset/full"
     },
     {
-      "description": "Company Lookup — resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence. Handler errors unsettled.",
+      "description": "Company Lookup \u2014 resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence. Handler errors unsettled.",
       "id": "v1-company-lookup",
       "inputModes": [
         "application/json"
@@ -1129,7 +1129,7 @@
       "url": "https://stall-row.verdictrow.com/v1/company-lookup"
     },
     {
-      "description": "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.",
+      "description": "Lockfile Verdict \u2014 check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.",
       "id": "v1-lockfile-verdict",
       "inputModes": [
         "application/json"
@@ -1159,7 +1159,7 @@
       "url": "https://stall-row.verdictrow.com/v1/lockfile-verdict"
     },
     {
-      "description": "Citation Check — verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.",
+      "description": "Citation Check \u2014 verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.",
       "id": "v1-citation-check",
       "inputModes": [
         "application/json"
@@ -1187,6 +1187,336 @@
         "research"
       ],
       "url": "https://stall-row.verdictrow.com/v1/citation-check"
+    },
+    {
+      "description": "SEC Filing Delta \u2014 list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice. Handler errors unsettled.",
+      "id": "v1-sec-filing-delta",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "SEC Filing Delta",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "finance",
+        "monitoring"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/sec-filing-delta"
+    },
+    {
+      "description": "US Weather Forecast \u2014 National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov. Handler errors unsettled.",
+      "id": "v1-weather-forecast",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "US Weather Forecast",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "weather",
+        "nws",
+        "forecast",
+        "alerts",
+        "us"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/weather-forecast"
+    },
+    {
+      "description": "Federal Awards Lookup \u2014 USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards. Handler errors unsettled.",
+      "id": "v1-federal-awards",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Federal Awards Lookup",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "federal",
+        "awards",
+        "usaspending",
+        "procurement",
+        "research"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/federal-awards"
+    },
+    {
+      "description": "Regulation Change Diff \u2014 Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice. Handler errors unsettled.",
+      "id": "v1-regulation-diff",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Regulation Change Diff",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "regulation",
+        "federal-register",
+        "compliance",
+        "diff",
+        "monitoring"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/regulation-diff"
+    },
+    {
+      "description": "Clinical Trial Status Diff \u2014 the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice. Handler errors unsettled.",
+      "id": "v1-trial-status-diff",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Clinical Trial Status Diff",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "clinical-trials",
+        "biotech",
+        "diff",
+        "monitoring",
+        "research"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/trial-status-diff"
+    },
+    {
+      "description": "Court Docket Search \u2014 CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice. Handler errors unsettled.",
+      "id": "v1-court-docket-search",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Court Docket Search",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "court",
+        "dockets",
+        "recap",
+        "legal",
+        "research"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/court-docket-search"
+    },
+    {
+      "description": "Macro Latest Value \u2014 the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted. Handler errors unsettled.",
+      "id": "v1-macro-latest",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Macro Latest Value",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "macro",
+        "fred",
+        "finance",
+        "data",
+        "economics"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/macro-latest"
+    },
+    {
+      "description": "FDA Recall Lookup \u2014 openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA. Handler errors unsettled.",
+      "id": "v1-fda-recalls",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "FDA Recall Lookup",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "fda",
+        "recalls",
+        "openfda",
+        "safety",
+        "research"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/fda-recalls"
+    },
+    {
+      "description": "PDF to Markdown \u2014 send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text. Handler errors unsettled.",
+      "id": "v1-pdf-to-markdown",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "PDF to Markdown",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "pdf",
+        "markdown",
+        "extraction",
+        "documents",
+        "ingest"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/pdf-to-markdown"
+    },
+    {
+      "description": "Email Deliverability Verdict \u2014 MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted. Handler errors unsettled.",
+      "id": "v1-deliverability-verdict",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Email Deliverability Verdict",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "email",
+        "dns",
+        "deliverability",
+        "spf",
+        "dmarc"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/deliverability-verdict"
+    },
+    {
+      "description": "Certificate / TLS Check \u2014 one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused. Handler errors unsettled.",
+      "id": "v1-tls-check",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "Certificate / TLS Check",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "30000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      },
+      "tags": [
+        "tls",
+        "certificate",
+        "security",
+        "monitoring",
+        "expiry"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/tls-check"
     }
   ],
   "url": "https://stall-row-production.up.railway.app",

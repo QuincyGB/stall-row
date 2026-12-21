@@ -32,7 +32,16 @@ def valid_payload(path):
             continue
         ann = field.annotation
         if "list" in str(ann):
-            body[name] = [ADDR]
+            # list[Model] fields (e.g. citation claims) need an object
+            # item; list[str] fields take the address string.
+            args = getattr(ann, "__args__", ()) or ()
+            item = args[0] if args else None
+            if isinstance(item, type) and hasattr(item, "model_fields"):
+                body[name] = [{}]
+            else:
+                body[name] = [ADDR]
+        elif ann is float or ann is int:
+            body[name] = 40.7 if ann is float else 1
         elif ann is str or "str" in str(ann):
             if "url" in name or "resource" in name or "endpoint" in name:
                 body[name] = URL

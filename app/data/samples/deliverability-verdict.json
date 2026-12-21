@@ -1,0 +1,21 @@
+{
+  "domain": "example.com",
+  "checks": {
+    "mx_present": true,
+    "spf_present": true,
+    "dmarc_present": false
+  },
+  "issues": [
+    "dmarc_present"
+  ],
+  "verdict": "fix_needed",
+  "limits": "DNS records only; mailboxes are never probed.",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/deliverability-verdict",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

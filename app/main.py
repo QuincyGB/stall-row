@@ -189,6 +189,8 @@ from .services import comeback as comeback_svc
 from .services import company_lookup as company_lookup_svc
 from .services import lockfile_verdict as lockfile_svc
 from .services import citation_check as citation_svc
+from .services import publicdata as publicdata_svc
+from .services import checks2 as checks2_svc
 from .services import counterparty_watch as counterparty_watch_svc
 from .services import liquidity as liquidity_svc
 from .services import packs as packs_svc
@@ -1180,6 +1182,8 @@ _MAX_BODY_BYTES = 1024 * 1024
 async def _body_cap(request: Request, call_next):
     length = request.headers.get("content-length")
     cap = 2_100_000 if request.url.path == "/v1/lockfile-verdict" else _MAX_BODY_BYTES
+    if request.url.path == "/v1/pdf-to-markdown":
+        cap = 7_000_000  # 5 MB PDF, base64-inflated
     if length is not None and length.isdigit() and int(length) > cap:
         return JSONResponse({"error": "request body too large"}, status_code=413)
     return await call_next(request)
@@ -1728,6 +1732,174 @@ async def citation_check(req: CitationCheckRequest):
         client, _, _ = _clients()
         async with client:
             return await citation_svc.citation_check(client, [c.model_dump() for c in req.claims])
+    return await _run(go)
+
+
+class SecDeltaRequest(BaseModel):
+    ticker: str | None = None
+    cik: int | None = None
+    since: str = Field(description="Only filings filed on/after this date, YYYY-MM-DD")
+    forms: list[str] | None = None
+
+
+@app.post("/v1/sec-filing-delta")
+async def sec_filing_delta(req: SecDeltaRequest):
+    """SEC Filing Delta ($0.03): EDGAR filings since a date. Metadata only, not investment advice."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.sec_filing_delta(
+                client, ticker=req.ticker, cik=req.cik, since=req.since,
+                forms=req.forms)
+    return await _run(go)
+
+
+class WeatherRequest(BaseModel):
+    lat: float
+    lon: float
+
+
+@app.post("/v1/weather-forecast")
+async def weather_forecast(req: WeatherRequest):
+    """US Weather Forecast ($0.03): NWS forecast periods + active alerts for a point."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.weather_forecast(client, lat=req.lat, lon=req.lon)
+    return await _run(go)
+
+
+class FederalAwardsRequest(BaseModel):
+    keyword: str = Field(description="Recipient or award keyword to search USAspending")
+    limit: int = 25
+
+
+@app.post("/v1/federal-awards")
+async def federal_awards(req: FederalAwardsRequest):
+    """Federal Awards Lookup ($0.03): USAspending awards by keyword, largest first."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.federal_awards(client, keyword=req.keyword, limit=req.limit)
+    return await _run(go)
+
+
+class RegulationDiffRequest(BaseModel):
+    term: str = Field(description="Search term for Federal Register documents")
+    since: str = Field(description="Only documents published on/after this date, YYYY-MM-DD")
+
+
+@app.post("/v1/regulation-diff")
+async def regulation_diff(req: RegulationDiffRequest):
+    """Regulation Change Diff ($0.03): Federal Register documents matching a term since a date."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.regulation_diff(client, term=req.term, since=req.since)
+    return await _run(go)
+
+
+class TrialDiffRequest(BaseModel):
+    nct_id: str = Field(description="ClinicalTrials.gov identifier, e.g. NCT01234567")
+    prior_status: str | None = None
+    prior_phase: list[str] | None = None
+
+
+@app.post("/v1/trial-status-diff")
+async def trial_status_diff(req: TrialDiffRequest):
+    """Clinical Trial Status Diff ($0.03): current status/phase vs a supplied prior snapshot. Research only."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.trial_diff(
+                client, nct_id=req.nct_id, prior_status=req.prior_status,
+                prior_phase=req.prior_phase)
+    return await _run(go)
+
+
+class CourtSearchRequest(BaseModel):
+    query: str = Field(description="CourtListener RECAP search query")
+
+
+@app.post("/v1/court-docket-search")
+async def court_docket_search(req: CourtSearchRequest):
+    """Court Docket Search ($0.03): CourtListener RECAP hits for a query. Partial coverage, not legal advice."""
+    async def go():
+        import os
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.court_search(
+                client, query=req.query,
+                token=os.environ.get("COURTLISTENER_TOKEN") or None)
+    return await _run(go)
+
+
+class MacroLatestRequest(BaseModel):
+    series_id: str = Field(description="FRED series id, e.g. CPIAUCSL")
+
+
+@app.post("/v1/macro-latest")
+async def macro_latest(req: MacroLatestRequest):
+    """Macro Latest Value ($0.03): latest observation for a FRED series. Latest vintage only."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.macro_latest(client, series_id=req.series_id)
+    return await _run(go)
+
+
+class FdaRecallsRequest(BaseModel):
+    search: str = Field(description="Recalling firm name to search openFDA enforcement reports")
+    limit: int = 25
+
+
+@app.post("/v1/fda-recalls")
+async def fda_recalls(req: FdaRecallsRequest):
+    """FDA Recall Lookup ($0.03): openFDA enforcement reports for a firm. Research only."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await publicdata_svc.fda_recalls(client, search=req.search, limit=req.limit)
+    return await _run(go)
+
+
+class PdfMarkdownRequest(BaseModel):
+    pdf_base64: str = Field(description="Base64-encoded PDF, at most 5 MB decoded. Text layer only, no OCR")
+
+
+@app.post("/v1/pdf-to-markdown")
+async def pdf_to_markdown(req: PdfMarkdownRequest):
+    """PDF to Markdown ($0.03): text-layer extraction with per-page provenance. No OCR."""
+    async def go():
+        return checks2_svc.pdf_to_markdown(req.pdf_base64)
+    return await _run(go)
+
+
+class DeliverabilityRequest(BaseModel):
+    domain: str
+    dkim_selectors: list[str] | None = None
+
+
+@app.post("/v1/deliverability-verdict")
+async def deliverability_verdict(req: DeliverabilityRequest):
+    """Email Deliverability Verdict ($0.03): MX/SPF/DMARC (+DKIM selectors) from public DNS. Mailboxes never probed."""
+    async def go():
+        client, _, _ = _clients()
+        async with client:
+            return await checks2_svc.deliverability_verdict(
+                client, domain=req.domain, dkim_selectors=req.dkim_selectors)
+    return await _run(go)
+
+
+class TlsCheckRequest(BaseModel):
+    host: str = Field(description="Bare hostname, e.g. example.com")
+
+
+@app.post("/v1/tls-check")
+async def tls_check(req: TlsCheckRequest):
+    """Certificate / TLS Check ($0.03): one live handshake; returns only what the peer certificate states."""
+    async def go():
+        return await checks2_svc.tls_check(req.host)
     return await _run(go)
 
 

@@ -1,0 +1,19 @@
+{
+  "recalls": [
+    {
+      "firm": "Example Pharma",
+      "product": "Example tablets",
+      "reason": "Contamination",
+      "date": "20261201"
+    }
+  ],
+  "disclaimer": "research only",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/fda-recalls",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

@@ -696,6 +696,171 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://stall-row.verdictrow.com/v1/citation-check"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "SEC Filing Delta \u2014 list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/sec-filing-delta"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "US Weather Forecast \u2014 National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/weather-forecast"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Federal Awards Lookup \u2014 USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/federal-awards"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Regulation Change Diff \u2014 Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/regulation-diff"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Clinical Trial Status Diff \u2014 the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/trial-status-diff"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Court Docket Search \u2014 CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/court-docket-search"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Macro Latest Value \u2014 the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/macro-latest"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "FDA Recall Lookup \u2014 openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/fda-recalls"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "PDF to Markdown \u2014 send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/pdf-to-markdown"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Email Deliverability Verdict \u2014 MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/deliverability-verdict"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Certificate / TLS Check \u2014 one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/tls-check"
         }
       ],
       "quickstart": {
@@ -1220,7 +1385,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 45,
+    "priced_routes": 56,
     "stalls": 5
   }
 }

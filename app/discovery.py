@@ -3271,6 +3271,237 @@ _ALL_ROUTES["/v1/citation-check"] = {
     },
 }
 
+_ALL_ROUTES["/v1/sec-filing-delta"] = {
+    "description": (
+        "SEC Filing Delta — list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice."
+    ),
+    "tags": ["sec", "edgar", "filings", "finance", "monitoring"],
+    "input_schema": _obj({"ticker": _S, "cik": {"type": "integer"}, "since": _S, "forms": {"type": "array", "items": {"type": "string"}}}, ["since"]),
+    "input_example": {"ticker": "AAPL", "since": "2026-12-01"},
+    "output_schema": _obj(
+        {"found": {"type": "boolean"}, "cik": {"type": "integer"}, "name": _S,
+         "filings": {"type": "array", "items": {"type": "object"}}, "count": {"type": "integer"},
+         "limits": _S, "checked_at": _S},
+        ["found", "filings", "limits"],
+    ),
+    "output_example": {
+        "found": True, "cik": 320193, "name": "Apple Inc.",
+        "filings": [{"form": "8-K", "filed": "2026-12-05", "accession": "0000320193-26-000001", "url": None}],
+        "count": 1, "limits": "Filing metadata only, from EDGAR submissions; not investment advice.",
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/weather-forecast"] = {
+    "description": (
+        "US Weather Forecast — National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov."
+    ),
+    "tags": ["weather", "nws", "forecast", "alerts", "us"],
+    "input_schema": _obj({"lat": {"type": "number"}, "lon": {"type": "number"}}, ["lat", "lon"]),
+    "input_example": {"lat": 40.7128, "lon": -74.006},
+    "output_schema": _obj(
+        {"forecast": {"type": "array", "items": {"type": "object"}},
+         "alerts": {"type": "array", "items": {"type": "object"}}, "checked_at": _S},
+        ["forecast", "alerts"],
+    ),
+    "output_example": {
+        "forecast": [{"name": "Tonight", "temp_f": 41, "short": "Clear", "start": "2026-12-20T18:00:00-05:00"}],
+        "alerts": [], "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/federal-awards"] = {
+    "description": (
+        "Federal Awards Lookup — USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards."
+    ),
+    "tags": ["federal", "awards", "usaspending", "procurement", "research"],
+    "input_schema": _obj({"keyword": _S, "limit": {"type": "integer"}}, ["keyword"]),
+    "input_example": {"keyword": "SpaceX", "limit": 10},
+    "output_schema": _obj(
+        {"awards": {"type": "array", "items": {"type": "object"}}, "limits": _S, "checked_at": _S},
+        ["awards", "limits"],
+    ),
+    "output_example": {
+        "awards": [{"id": "80GSFC20C0044", "recipient": "Example Corp", "amount": 1000000, "agency": "NASA"}],
+        "limits": "Award data lags obligation records.", "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/regulation-diff"] = {
+    "description": (
+        "Regulation Change Diff — Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice."
+    ),
+    "tags": ["regulation", "federal-register", "compliance", "diff", "monitoring"],
+    "input_schema": _obj({"term": _S, "since": _S}, ["term", "since"]),
+    "input_example": {"term": "artificial intelligence", "since": "2026-12-01"},
+    "output_schema": _obj(
+        {"since": _S, "new": {"type": "array", "items": {"type": "object"}}, "limits": _S, "checked_at": _S},
+        ["new", "limits"],
+    ),
+    "output_example": {
+        "since": "2026-12-01",
+        "new": [{"number": "2026-25001", "title": "Example Rule", "date": "2026-12-10", "type": "Rule", "url": None}],
+        "limits": "Publication metadata only; not legal advice.", "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/trial-status-diff"] = {
+    "description": (
+        "Clinical Trial Status Diff — the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice."
+    ),
+    "tags": ["clinical-trials", "biotech", "diff", "monitoring", "research"],
+    "input_schema": _obj({"nct_id": _S, "prior_status": _S, "prior_phase": {"type": "array", "items": {"type": "string"}}}, ["nct_id"]),
+    "input_example": {"nct_id": "NCT01234567", "prior_status": "RECRUITING"},
+    "output_schema": _obj(
+        {"nct_id": _S, "current": {"type": "object"}, "changed": {"type": "boolean"},
+         "disclaimer": _S, "checked_at": _S},
+        ["nct_id", "current", "changed"],
+    ),
+    "output_example": {
+        "nct_id": "NCT01234567",
+        "current": {"status": "ACTIVE_NOT_RECRUITING", "phase": ["PHASE2"], "last_update": "2026-12-01"},
+        "changed": True, "disclaimer": "research data only, not medical advice",
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/court-docket-search"] = {
+    "description": (
+        "Court Docket Search — CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice."
+    ),
+    "tags": ["court", "dockets", "recap", "legal", "research"],
+    "input_schema": _obj({"query": _S}, ["query"]),
+    "input_example": {"query": "Example Corp"},
+    "output_schema": _obj(
+        {"coverage_note": _S, "hits": {"type": "array", "items": {"type": "object"}},
+         "disclaimer": _S, "checked_at": _S},
+        ["hits", "coverage_note"],
+    ),
+    "output_example": {
+        "coverage_note": "RECAP coverage is partial; absence is not proof no filing exists",
+        "hits": [{"case": "Example v. Sample", "court": "cand", "date_filed": "2026-01-15", "docket": 12345}],
+        "disclaimer": "research only, not legal advice", "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/macro-latest"] = {
+    "description": (
+        "Macro Latest Value — the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted."
+    ),
+    "tags": ["macro", "fred", "finance", "data", "economics"],
+    "input_schema": _obj({"series_id": _S}, ["series_id"]),
+    "input_example": {"series_id": "CPIAUCSL"},
+    "output_schema": _obj(
+        {"series": _S, "date": _S, "value": _S,
+         "tail": {"type": "array", "items": {"type": "object"}}, "limits": _S, "checked_at": _S},
+        ["series", "date", "value", "limits"],
+    ),
+    "output_example": {
+        "series": "CPIAUCSL", "date": "2026-11-01", "value": "325.1",
+        "tail": [{"date": "2026-11-01", "value": "325.1"}],
+        "limits": "Latest vintage only; revision history requires ALFRED and is not asserted here.",
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/fda-recalls"] = {
+    "description": (
+        "FDA Recall Lookup — openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA."
+    ),
+    "tags": ["fda", "recalls", "openfda", "safety", "research"],
+    "input_schema": _obj({"search": _S, "limit": {"type": "integer"}}, ["search"]),
+    "input_example": {"search": "Example Pharma", "limit": 10},
+    "output_schema": _obj(
+        {"recalls": {"type": "array", "items": {"type": "object"}}, "disclaimer": _S, "checked_at": _S},
+        ["recalls"],
+    ),
+    "output_example": {
+        "recalls": [{"firm": "Example Pharma", "product": "Example tablets", "reason": "Contamination", "date": "20261201"}],
+        "disclaimer": "research only", "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/pdf-to-markdown"] = {
+    "description": (
+        "PDF to Markdown — send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text."
+    ),
+    "tags": ["pdf", "markdown", "extraction", "documents", "ingest"],
+    "input_schema": _obj({"pdf_base64": _S}, ["pdf_base64"]),
+    "input_example": {"pdf_base64": "JVBERi0xLjQK..."},
+    "output_schema": _obj(
+        {"pages": {"type": "integer"}, "text_found": {"type": "boolean"},
+         "ocr_used": {"type": "boolean"}, "markdown": _S, "limits": _S, "checked_at": _S},
+        ["pages", "text_found", "markdown", "limits"],
+    ),
+    "output_example": {
+        "pages": 1, "text_found": True, "ocr_used": False,
+        "markdown": "<!-- page 1 -->\nHello world",
+        "limits": "Text layer only; no OCR.", "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/deliverability-verdict"] = {
+    "description": (
+        "Email Deliverability Verdict — MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted."
+    ),
+    "tags": ["email", "dns", "deliverability", "spf", "dmarc"],
+    "input_schema": _obj({"domain": _S, "dkim_selectors": {"type": "array", "items": {"type": "string"}}}, ["domain"]),
+    "input_example": {"domain": "example.com", "dkim_selectors": ["google"]},
+    "output_schema": _obj(
+        {"domain": _S, "checks": {"type": "object"}, "issues": {"type": "array", "items": {"type": "string"}},
+         "verdict": _S, "limits": _S, "checked_at": _S},
+        ["domain", "checks", "verdict", "limits"],
+    ),
+    "output_example": {
+        "domain": "example.com",
+        "checks": {"mx_present": True, "spf_present": True, "dmarc_present": False},
+        "issues": ["dmarc_present"], "verdict": "fix_needed",
+        "limits": "DNS records only; mailboxes are never probed.",
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+_ALL_ROUTES["/v1/tls-check"] = {
+    "description": (
+        "Certificate / TLS Check — one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused."
+    ),
+    "tags": ["tls", "certificate", "security", "monitoring", "expiry"],
+    "input_schema": _obj({"host": _S}, ["host"]),
+    "input_example": {"host": "example.com"},
+    "output_schema": _obj(
+        {"host": _S, "not_after": _S, "issuer": {"type": "object"},
+         "san": {"type": "array", "items": {"type": "string"}}, "checked_at": _S},
+        ["host", "checked_at"],
+    ),
+    "output_example": {
+        "host": "example.com", "not_after": "2027-01-01T00:00:00Z",
+        "issuer": {"organizationName": "Example CA"}, "san": ["example.com"],
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
+# Task-first routing index (deploy-all50 #46, 2026-12-20): buyer tasks
+# in plain words mapped to the route that does the job, so an agent
+# that arrives with a task (not a route name) can pick correctly. The
+# capped free preview half of #46 already lives at
+# verdictrow.com/previews/ (2026-12-16).
+TASK_ROUTES: dict[str, str] = {
+    "check_new_sec_filings": "/v1/sec-filing-delta",
+    "get_us_weather_forecast": "/v1/weather-forecast",
+    "look_up_federal_awards": "/v1/federal-awards",
+    "watch_for_new_regulations": "/v1/regulation-diff",
+    "check_clinical_trial_status_change": "/v1/trial-status-diff",
+    "search_court_dockets": "/v1/court-docket-search",
+    "get_latest_macro_value": "/v1/macro-latest",
+    "check_fda_recalls": "/v1/fda-recalls",
+    "convert_pdf_to_markdown": "/v1/pdf-to-markdown",
+    "check_email_domain_deliverability": "/v1/deliverability-verdict",
+    "check_tls_certificate": "/v1/tls-check",
+    "verify_citations_and_retractions": "/v1/citation-check",
+    "check_lockfile_for_cves": "/v1/lockfile-verdict",
+    "look_up_a_company": "/v1/company-lookup",
+}
+
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The
 # full table stays above so one reprieved route returns by deleting
 # its line from config.REMOVED_ROUTES / HIDDEN_ROUTES.

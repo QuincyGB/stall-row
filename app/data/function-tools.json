@@ -17,7 +17,7 @@
     "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 33,
+  "tool_count": 44,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -345,6 +345,116 @@
       "path": "/v1/citation-check",
       "method": "POST",
       "resource": "https://stall-row.verdictrow.com/v1/citation-check",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_sec_filing_delta",
+      "stall": "stall-row",
+      "path": "/v1/sec-filing-delta",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/sec-filing-delta",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_weather_forecast",
+      "stall": "stall-row",
+      "path": "/v1/weather-forecast",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/weather-forecast",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_federal_awards",
+      "stall": "stall-row",
+      "path": "/v1/federal-awards",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/federal-awards",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_regulation_diff",
+      "stall": "stall-row",
+      "path": "/v1/regulation-diff",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/regulation-diff",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_trial_status_diff",
+      "stall": "stall-row",
+      "path": "/v1/trial-status-diff",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/trial-status-diff",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_court_docket_search",
+      "stall": "stall-row",
+      "path": "/v1/court-docket-search",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/court-docket-search",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_macro_latest",
+      "stall": "stall-row",
+      "path": "/v1/macro-latest",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/macro-latest",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_fda_recalls",
+      "stall": "stall-row",
+      "path": "/v1/fda-recalls",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/fda-recalls",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_pdf_to_markdown",
+      "stall": "stall-row",
+      "path": "/v1/pdf-to-markdown",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/pdf-to-markdown",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_deliverability_verdict",
+      "stall": "stall-row",
+      "path": "/v1/deliverability-verdict",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/deliverability-verdict",
+      "price_display": "$0.03",
+      "price_usd": "0.03",
+      "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_tls_check",
+      "stall": "stall-row",
+      "path": "/v1/tls-check",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/tls-check",
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
@@ -1156,6 +1266,245 @@
           ]
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_sec_filing_delta",
+        "description": "SEC Filing Delta \u2014 list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/sec-filing-delta ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            },
+            "cik": {
+              "type": "integer"
+            },
+            "since": {
+              "type": "string"
+            },
+            "forms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "since"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_weather_forecast",
+        "description": "US Weather Forecast \u2014 National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/weather-forecast ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_federal_awards",
+        "description": "Federal Awards Lookup \u2014 USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/federal-awards ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "keyword"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_regulation_diff",
+        "description": "Regulation Change Diff \u2014 Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/regulation-diff ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            },
+            "since": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "term",
+            "since"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_trial_status_diff",
+        "description": "Clinical Trial Status Diff \u2014 the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/trial-status-diff ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nct_id": {
+              "type": "string"
+            },
+            "prior_status": {
+              "type": "string"
+            },
+            "prior_phase": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "nct_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_court_docket_search",
+        "description": "Court Docket Search \u2014 CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/court-docket-search ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_macro_latest",
+        "description": "Macro Latest Value \u2014 the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/macro-latest ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "series_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "series_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_fda_recalls",
+        "description": "FDA Recall Lookup \u2014 openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/fda-recalls ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "search"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_pdf_to_markdown",
+        "description": "PDF to Markdown \u2014 send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/pdf-to-markdown ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pdf_base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pdf_base64"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_deliverability_verdict",
+        "description": "Email Deliverability Verdict \u2014 MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/deliverability-verdict ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "dkim_selectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "domain"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_tls_check",
+        "description": "Certificate / TLS Check \u2014 one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/tls-check ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "host": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "host"
+          ]
+        }
+      }
     }
   ],
   "anthropic": [
@@ -1863,6 +2212,212 @@
         },
         "required": [
           "claims"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_sec_filing_delta",
+      "description": "SEC Filing Delta \u2014 list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/sec-filing-delta ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "cik": {
+            "type": "integer"
+          },
+          "since": {
+            "type": "string"
+          },
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "since"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_weather_forecast",
+      "description": "US Weather Forecast \u2014 National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/weather-forecast ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_federal_awards",
+      "description": "Federal Awards Lookup \u2014 USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/federal-awards ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "keyword"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_regulation_diff",
+      "description": "Regulation Change Diff \u2014 Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/regulation-diff ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "since"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_trial_status_diff",
+      "description": "Clinical Trial Status Diff \u2014 the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/trial-status-diff ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "nct_id": {
+            "type": "string"
+          },
+          "prior_status": {
+            "type": "string"
+          },
+          "prior_phase": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "nct_id"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_court_docket_search",
+      "description": "Court Docket Search \u2014 CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/court-docket-search ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_macro_latest",
+      "description": "Macro Latest Value \u2014 the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/macro-latest ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "series_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "series_id"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_fda_recalls",
+      "description": "FDA Recall Lookup \u2014 openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/fda-recalls ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "search"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_pdf_to_markdown",
+      "description": "PDF to Markdown \u2014 send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/pdf-to-markdown ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pdf_base64": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pdf_base64"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_deliverability_verdict",
+      "description": "Email Deliverability Verdict \u2014 MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/deliverability-verdict ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "dkim_selectors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_tls_check",
+      "description": "Certificate / TLS Check \u2014 one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/tls-check ($0.03 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host"
         ]
       }
     }

@@ -1,0 +1,19 @@
+{
+  "awards": [
+    {
+      "id": "80GSFC20C0044",
+      "recipient": "Example Corp",
+      "amount": 1000000,
+      "agency": "NASA"
+    }
+  ],
+  "limits": "Award data lags obligation records.",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/federal-awards",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

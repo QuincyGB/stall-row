@@ -1,0 +1,19 @@
+{
+  "forecast": [
+    {
+      "name": "Tonight",
+      "temp_f": 41,
+      "short": "Clear",
+      "start": "2026-12-20T18:00:00-05:00"
+    }
+  ],
+  "alerts": [],
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/weather-forecast",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

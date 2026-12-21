@@ -142,6 +142,17 @@ _PRICE_CATALOG: dict[str, int] = {
     "/v1/company-lookup": 30_000,      # $0.03 — Company Lookup: SEC EDGAR + GLEIF + Wikidata + OpenAlex public identity read (2026-12-11)
     "/v1/lockfile-verdict": 30_000,    # $0.03 — OSV advisories + CISA KEV lockfile check (2026-12-16)
     "/v1/citation-check": 30_000,      # $0.03 — Crossref + Retraction Watch citation check (2026-12-16)
+    "/v1/sec-filing-delta": 30_000,    # $0.03 — EDGAR filings since a date (deploy-all50, 2026-12-20)
+    "/v1/weather-forecast": 30_000,    # $0.03 — NWS forecast + alerts (deploy-all50, 2026-12-20)
+    "/v1/federal-awards": 30_000,      # $0.03 — USAspending awards by keyword (deploy-all50, 2026-12-20)
+    "/v1/regulation-diff": 30_000,     # $0.03 — Federal Register documents since a date (deploy-all50, 2026-12-20)
+    "/v1/trial-status-diff": 30_000,   # $0.03 — ClinicalTrials.gov status diff (deploy-all50, 2026-12-20)
+    "/v1/court-docket-search": 30_000, # $0.03 — CourtListener RECAP search (deploy-all50, 2026-12-20)
+    "/v1/macro-latest": 30_000,        # $0.03 — FRED latest observation (deploy-all50, 2026-12-20)
+    "/v1/fda-recalls": 30_000,         # $0.03 — openFDA enforcement reports (deploy-all50, 2026-12-20)
+    "/v1/pdf-to-markdown": 30_000,     # $0.03 — PDF text-layer to Markdown (deploy-all50, 2026-12-20)
+    "/v1/deliverability-verdict": 30_000, # $0.03 — MX/SPF/DMARC/DKIM DNS verdict (deploy-all50, 2026-12-20)
+    "/v1/tls-check": 30_000,           # $0.03 — live TLS certificate check (deploy-all50, 2026-12-20)
 }
 
 # --- 2026-12-11 route prune --------------------------------------------------
@@ -172,6 +183,20 @@ HIDDEN_ROUTES = frozenset({
     "/v1/fleet-pass-20",
 })
 PRUNED_ROUTES = REMOVED_ROUTES | HIDDEN_ROUTES
+
+# Single-route quarantine switch (deploy-all50 #42, 2026-12-20): a route
+# named in the X402_QUARANTINE env var (comma-separated paths) joins the
+# pruned set at boot — it leaves sale/discovery and its handler fails
+# closed (410, no debit) without taking the stall down. Restore is
+# removing the path from the env var and redeploying. Catalogue entries
+# on third-party shelves lag until their next refresh; that lag is
+# documented, not hidden.
+import os as _os
+QUARANTINED_ROUTES = frozenset(
+    p.strip() for p in _os.environ.get("X402_QUARANTINE", "").split(",")
+    if p.strip()
+)
+PRUNED_ROUTES = PRUNED_ROUTES | QUARANTINED_ROUTES
 
 PRICE_UNITS: dict[str, int] = {
     path: units for path, units in _PRICE_CATALOG.items()

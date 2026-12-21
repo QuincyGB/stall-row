@@ -1,0 +1,18 @@
+{
+  "host": "example.com",
+  "not_after": "2027-01-01T00:00:00Z",
+  "issuer": {
+    "organizationName": "Example CA"
+  },
+  "san": [
+    "example.com"
+  ],
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/tls-check",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

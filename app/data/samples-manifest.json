@@ -1,8 +1,8 @@
 {
-  "generated_by": "Ren, Verdict Row Patrol — patrol@verdictrow.com",
+  "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "generator": "stall-row/scripts/gen_samples.py",
   "kind": "verdict-row-samples/v1",
-  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example — not a recorded result. Every sample body carries sample=true + live=false in-band.",
+  "note": "Free sample responses, one per priced route. source=recorded: a real recorded response from the fleet's recorded state. source=schema-example: shape example from the route's documented output example \u2014 not a recorded result. Every sample body carries sample=true + live=false in-band.",
   "samples": [
     {
       "pulled_from": "app/discovery.py output example for this route (schema-validated)",
@@ -268,6 +268,94 @@
       "slug": "wallet-verdict",
       "source": "schema-example",
       "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/sec-filing-delta",
+      "slug": "sec-filing-delta",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/weather-forecast",
+      "slug": "weather-forecast",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/federal-awards",
+      "slug": "federal-awards",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/regulation-diff",
+      "slug": "regulation-diff",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/trial-status-diff",
+      "slug": "trial-status-diff",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/court-docket-search",
+      "slug": "court-docket-search",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/macro-latest",
+      "slug": "macro-latest",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/fda-recalls",
+      "slug": "fda-recalls",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/pdf-to-markdown",
+      "slug": "pdf-to-markdown",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/deliverability-verdict",
+      "slug": "deliverability-verdict",
+      "source": "schema-example",
+      "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/tls-check",
+      "slug": "tls-check",
+      "source": "schema-example",
+      "target": "schema-example fixture"
     }
   ],
   "service": "stall-row"

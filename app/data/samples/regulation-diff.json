@@ -1,0 +1,21 @@
+{
+  "since": "2026-12-01",
+  "new": [
+    {
+      "number": "2026-25001",
+      "title": "Example Rule",
+      "date": "2026-12-10",
+      "type": "Rule",
+      "url": null
+    }
+  ],
+  "limits": "Publication metadata only; not legal advice.",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/regulation-diff",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

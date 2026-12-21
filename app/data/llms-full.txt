@@ -1587,3 +1587,113 @@ Tags: citations, crossref, doi, retractions, research
 Worked request example (fixture): `{"claims": [{"doi": "10.1038/nature12373"}]}`
 Worked response example (fixture): `{"results": [{"status": "matched_no_notices_found", "doi": "10.1038/nature12373", "updates": []}], "counts": {"matched_no_notices_found": 1}, "sources": [{"source": "crossref", "status": "ok"}], "attribution": "Crossref metadata (facts/CC0); Retraction Watch via Crossref (CC0)", "limits": "No notices found is not proof a work is unretracted or correct.", "checked_at": "2026-12-16T00:00:00+00:00"}`
 Free sample: https://stall-row.verdictrow.com/sample/citation-check (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/sec-filing-delta — $0.03
+
+SEC Filing Delta — list one issuer's EDGAR filings (8-K, 10-Q, 10-K, Form 4, and every other form) filed on or after a date, with form, filing date, accession number, and document link. Use this when an agent monitors a watchlist for new filings since its last check. Filing metadata only; not investment advice. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: sec, edgar, filings, finance, monitoring
+Worked request example (fixture): `{"ticker": "AAPL", "since": "2026-12-01"}`
+Worked response example (fixture): `{"found": true, "cik": 320193, "name": "Apple Inc.", "filings": [{"form": "8-K", "filed": "2026-12-05", "accession": "0000320193-26-000001", "url": null}], "count": 1, "limits": "Filing metadata only, from EDGAR submissions; not investment advice.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/sec-filing-delta (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/weather-forecast — $0.03
+
+US Weather Forecast — National Weather Service forecast periods and active alerts for one latitude/longitude point, normalized to a compact shape. Use this when an agent needs US point weather or severe-weather alerts in a monitoring loop. US coverage only, from api.weather.gov. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: weather, nws, forecast, alerts, us
+Worked request example (fixture): `{"lat": 40.7128, "lon": -74.006}`
+Worked response example (fixture): `{"forecast": [{"name": "Tonight", "temp_f": 41, "short": "Clear", "start": "2026-12-20T18:00:00-05:00"}], "alerts": [], "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/weather-forecast (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/federal-awards — $0.03
+
+Federal Awards Lookup — USAspending contract and grant awards matching a recipient or keyword, largest first, with award id, recipient, amount, and awarding agency. Use this when an agent researches which companies win federal money or monitors a competitor's awards. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: federal, awards, usaspending, procurement, research
+Worked request example (fixture): `{"keyword": "SpaceX", "limit": 10}`
+Worked response example (fixture): `{"awards": [{"id": "80GSFC20C0044", "recipient": "Example Corp", "amount": 1000000, "agency": "NASA"}], "limits": "Award data lags obligation records.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/federal-awards (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/regulation-diff — $0.03
+
+Regulation Change Diff — Federal Register documents matching a search term and published on or after a date, with title, type, publication date, and link. Use this when a compliance or research agent watches a topic for new rules, proposals, or notices since its last check. Metadata only; not legal advice. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: regulation, federal-register, compliance, diff, monitoring
+Worked request example (fixture): `{"term": "artificial intelligence", "since": "2026-12-01"}`
+Worked response example (fixture): `{"since": "2026-12-01", "new": [{"number": "2026-25001", "title": "Example Rule", "date": "2026-12-10", "type": "Rule", "url": null}], "limits": "Publication metadata only; not legal advice.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/regulation-diff (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/trial-status-diff — $0.03
+
+Clinical Trial Status Diff — the current ClinicalTrials.gov status, phases, and last-update date for one NCT id, compared against a prior status/phase snapshot the caller supplies. Use this when a research agent monitors a trial for status or phase changes. Research data only, not medical advice. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: clinical-trials, biotech, diff, monitoring, research
+Worked request example (fixture): `{"nct_id": "NCT01234567", "prior_status": "RECRUITING"}`
+Worked response example (fixture): `{"nct_id": "NCT01234567", "current": {"status": "ACTIVE_NOT_RECRUITING", "phase": ["PHASE2"], "last_update": "2026-12-01"}, "changed": true, "disclaimer": "research data only, not medical advice", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/trial-status-diff (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/court-docket-search — $0.03
+
+Court Docket Search — CourtListener RECAP hits for a search query, with case name, court, filing date, and docket id. Use this when a legal or due-diligence agent checks litigation involving a company or person. RECAP coverage is partial; absence is not proof no filing exists. Research only, not legal advice. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: court, dockets, recap, legal, research
+Worked request example (fixture): `{"query": "Example Corp"}`
+Worked response example (fixture): `{"coverage_note": "RECAP coverage is partial; absence is not proof no filing exists", "hits": [{"case": "Example v. Sample", "court": "cand", "date_filed": "2026-01-15", "docket": 12345}], "disclaimer": "research only, not legal advice", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/court-docket-search (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/macro-latest — $0.03
+
+Macro Latest Value — the latest observation and recent tail for one FRED series (CPI, rates, employment, and thousands more), read from FRED's public fredgraph feed. Use this when a finance agent needs a current macro print on release day. Latest vintage only; revision history is not asserted. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: macro, fred, finance, data, economics
+Worked request example (fixture): `{"series_id": "CPIAUCSL"}`
+Worked response example (fixture): `{"series": "CPIAUCSL", "date": "2026-11-01", "value": "325.1", "tail": [{"date": "2026-11-01", "value": "325.1"}], "limits": "Latest vintage only; revision history requires ALFRED and is not asserted here.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/macro-latest (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/fda-recalls — $0.03
+
+FDA Recall Lookup — openFDA drug enforcement reports (recalls) for one recalling firm, with product description, reason, and report date. Use this when a supplier, equity, or due-diligence agent checks a firm's recall history. Research only; enforcement data as reported by FDA. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: fda, recalls, openfda, safety, research
+Worked request example (fixture): `{"search": "Example Pharma", "limit": 10}`
+Worked response example (fixture): `{"recalls": [{"firm": "Example Pharma", "product": "Example tablets", "reason": "Contamination", "date": "20261201"}], "disclaimer": "research only", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/fda-recalls (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/pdf-to-markdown — $0.03
+
+PDF to Markdown — send a base64-encoded PDF (max 5 MB) and get its text layer back as Markdown with a page marker and provenance comment per page. Use this when an agent ingests a document it must quote or index. Text layer only: no OCR, so an image-only PDF returns text_found=false instead of invented text. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: pdf, markdown, extraction, documents, ingest
+Worked request example (fixture): `{"pdf_base64": "JVBERi0xLjQK..."}`
+Worked response example (fixture): `{"pages": 1, "text_found": true, "ocr_used": false, "markdown": "<!-- page 1 -->\nHello world", "limits": "Text layer only; no OCR.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/pdf-to-markdown (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/deliverability-verdict — $0.03
+
+Email Deliverability Verdict — MX, SPF, and DMARC presence plus DKIM for buyer-supplied selectors, read live from public DNS. Use this when a sales-ops or IT agent checks a domain before a campaign or a deliverability audit. DNS records only; mailboxes are never probed and inbox placement is not predicted. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: email, dns, deliverability, spf, dmarc
+Worked request example (fixture): `{"domain": "example.com", "dkim_selectors": ["google"]}`
+Worked response example (fixture): `{"domain": "example.com", "checks": {"mx_present": true, "spf_present": true, "dmarc_present": false}, "issues": ["dmarc_present"], "verdict": "fix_needed", "limits": "DNS records only; mailboxes are never probed.", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/deliverability-verdict (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/tls-check — $0.03
+
+Certificate / TLS Check — one live TLS handshake to a hostname on port 443, returning the peer certificate's issuer, subject, SANs, validity window, and negotiated TLS version. Use this when a security or uptime agent watches a certificate for expiry or change. Hosts resolving to non-public addresses are refused. Handler errors unsettled.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Tags: tls, certificate, security, monitoring, expiry
+Worked request example (fixture): `{"host": "example.com"}`
+Worked response example (fixture): `{"host": "example.com", "not_after": "2027-01-01T00:00:00Z", "issuer": {"organizationName": "Example CA"}, "san": ["example.com"], "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/tls-check (schema-example; sample=true, live=false).

@@ -1,0 +1,23 @@
+{
+  "found": true,
+  "cik": 320193,
+  "name": "Apple Inc.",
+  "filings": [
+    {
+      "form": "8-K",
+      "filed": "2026-12-05",
+      "accession": "0000320193-26-000001",
+      "url": null
+    }
+  ],
+  "count": 1,
+  "limits": "Filing metadata only, from EDGAR submissions; not investment advice.",
+  "checked_at": "2026-12-20T00:00:00+00:00",
+  "sample": true,
+  "live": false,
+  "source": "schema-example",
+  "recorded_at": null,
+  "target": "schema-example fixture",
+  "route": "/v1/sec-filing-delta",
+  "sample_note": "Schema example only; not a recorded result and not live data."
+}

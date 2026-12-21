@@ -13,7 +13,7 @@ from app.services import fleetpass
 
 def test_counts_and_tables_agree():
     assert len(REMOVED_ROUTES) == 20 and len(HIDDEN_ROUTES) == 7
-    assert len(PRICE_UNITS) == len(ROUTES) == 33
+    assert len(PRICE_UNITS) == len(ROUTES) == 44
     assert set(PRICE_UNITS) == set(ROUTES)
     assert not (PRUNED_ROUTES & set(PRICE_UNITS))
     assert PRICE_UNITS["/v1/company-lookup"] == 30_000
