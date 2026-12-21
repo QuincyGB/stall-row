@@ -1697,3 +1697,13 @@ Tags: tls, certificate, security, monitoring, expiry
 Worked request example (fixture): `{"host": "example.com"}`
 Worked response example (fixture): `{"host": "example.com", "not_after": "2027-01-01T00:00:00Z", "issuer": {"organizationName": "Example CA"}, "san": ["example.com"], "checked_at": "2026-12-20T00:00:00+00:00"}`
 Free sample: https://stall-row.verdictrow.com/sample/tls-check (schema-example; sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/agent-lookup — $0.005
+
+ERC-8004 Agent Lookup — the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route. Handler errors unsettled.
+
+Price: $0.005 (5000 USDC atomic units on Base).
+Tags: erc8004, agents, identity, base, registry
+Worked request example (fixture): `{"agent_id": 97809}`
+Worked response example (fixture): `{"agent_id": 97809, "agent_uri": "https://example.com/agent.json", "note": "identity only; reputation is not asserted by this route", "checked_at": "2026-12-20T00:00:00+00:00"}`
+Free sample: https://stall-row.verdictrow.com/sample/agent-lookup (schema-example; sample=true, live=false).

@@ -1517,6 +1517,36 @@
         "expiry"
       ],
       "url": "https://stall-row.verdictrow.com/v1/tls-check"
+    },
+    {
+      "description": "ERC-8004 Agent Lookup \u2014 the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route. Handler errors unsettled.",
+      "id": "v1-agent-lookup",
+      "inputModes": [
+        "application/json"
+      ],
+      "method": "POST",
+      "name": "ERC-8004 Agent Lookup",
+      "outputModes": [
+        "application/json"
+      ],
+      "price": {
+        "amount_units": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "display": "$0.005",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.005"
+      },
+      "tags": [
+        "erc8004",
+        "agents",
+        "identity",
+        "base",
+        "registry"
+      ],
+      "url": "https://stall-row.verdictrow.com/v1/agent-lookup"
     }
   ],
   "url": "https://stall-row-production.up.railway.app",

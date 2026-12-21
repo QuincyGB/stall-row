@@ -31,6 +31,7 @@ BODIES = {
     "/v1/pdf-to-markdown": {"pdf_base64": "JVBERi0xLjQK"},
     "/v1/deliverability-verdict": {"domain": "example.com"},
     "/v1/tls-check": {"host": "example.com"},
+    "/v1/agent-lookup": {"agent_id": 97809},
     "/v1/allowance-audit": {"address": OWNER},
     "/v1/tx-decoder": {"tx_hash": "0x" + "ab" * 32},
     "/v1/gas-oracle": {},

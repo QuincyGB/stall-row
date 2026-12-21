@@ -861,6 +861,21 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://stall-row.verdictrow.com/v1/tls-check"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.005",
+              "amount_units": "5000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "ERC-8004 Agent Lookup \u2014 the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.005",
+          "resource": "https://stall-row.verdictrow.com/v1/agent-lookup"
         }
       ],
       "quickstart": {
@@ -1385,7 +1400,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 56,
+    "priced_routes": 57,
     "stalls": 5
   }
 }

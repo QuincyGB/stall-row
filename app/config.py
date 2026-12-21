@@ -153,6 +153,7 @@ _PRICE_CATALOG: dict[str, int] = {
     "/v1/pdf-to-markdown": 30_000,     # $0.03 — PDF text-layer to Markdown (deploy-all50, 2026-12-20)
     "/v1/deliverability-verdict": 30_000, # $0.03 — MX/SPF/DMARC/DKIM DNS verdict (deploy-all50, 2026-12-20)
     "/v1/tls-check": 30_000,           # $0.03 — live TLS certificate check (deploy-all50, 2026-12-20)
+    "/v1/agent-lookup": 5_000,         # $0.005 — ERC-8004 identity-only registry read (deploy-all50, 2026-12-20)
 }
 
 # --- 2026-12-11 route prune --------------------------------------------------

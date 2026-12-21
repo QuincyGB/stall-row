@@ -1903,6 +1903,20 @@ async def tls_check(req: TlsCheckRequest):
     return await _run(go)
 
 
+class AgentLookupRequest(BaseModel):
+    agent_id: int = Field(description="ERC-8004 agent id on Base")
+
+
+@app.post("/v1/agent-lookup")
+async def agent_lookup(req: AgentLookupRequest):
+    """ERC-8004 Agent Lookup ($0.005): identity-only registry read on Base. Reputation never asserted."""
+    async def go():
+        client, rpc, _ = _clients()
+        async with client:
+            return await checks2_svc.agent_lookup(rpc, agent_id=req.agent_id)
+    return await _run(go)
+
+
 @app.post("/v1/wallet-snapshot")
 async def wallet_snapshot(req: AddressRequest):
     if not is_address(req.address):

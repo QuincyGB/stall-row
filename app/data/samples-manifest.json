@@ -356,6 +356,14 @@
       "slug": "tls-check",
       "source": "schema-example",
       "target": "schema-example fixture"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/agent-lookup",
+      "slug": "agent-lookup",
+      "source": "schema-example",
+      "target": "schema-example fixture"
     }
   ],
   "service": "stall-row"

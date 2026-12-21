@@ -113,6 +113,23 @@ async def deliverability_verdict(client, *, domain: str,
             "checked_at": _now()}
 
 
+# --- #19 ERC-8004 agent lookup -----------------------------------------------------
+
+async def agent_lookup(rpc, *, agent_id: int) -> dict:
+    """Identity-only ERC-8004 registry read on Base: resolves the
+    agent's registered URI. Reputation is never asserted — the
+    registry's reputation fields are self-reported and Sybil-able.
+    Full card verification lives in the agent-card verifier service."""
+    from .agentcard import resolve_agent_uri
+    if not isinstance(agent_id, int) or agent_id < 0:
+        raise UpstreamError("agent_lookup: agent_id must be a non-negative integer")
+    uri = await resolve_agent_uri(rpc, agent_id)
+    return {"ok": True, "source": "erc8004_registry_base",
+            "agent_id": agent_id, "agent_uri": uri,
+            "note": "identity only; reputation is not asserted by this route",
+            "checked_at": _now()}
+
+
 # --- #18 TLS / certificate check ---------------------------------------------------
 
 def _tls_sync(host: str, port: int = 443, timeout: float = 6.0) -> dict:

@@ -3480,6 +3480,24 @@ _ALL_ROUTES["/v1/tls-check"] = {
     },
 }
 
+_ALL_ROUTES["/v1/agent-lookup"] = {
+    "description": (
+        "ERC-8004 Agent Lookup — the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route."
+    ),
+    "tags": ["erc8004", "agents", "identity", "base", "registry"],
+    "input_schema": _obj({"agent_id": {"type": "integer"}}, ["agent_id"]),
+    "input_example": {"agent_id": 97809},
+    "output_schema": _obj(
+        {"agent_id": {"type": "integer"}, "agent_uri": _S, "note": _S, "checked_at": _S},
+        ["agent_id", "agent_uri", "note"],
+    ),
+    "output_example": {
+        "agent_id": 97809, "agent_uri": "https://example.com/agent.json",
+        "note": "identity only; reputation is not asserted by this route",
+        "checked_at": "2026-12-20T00:00:00+00:00",
+    },
+}
+
 # Task-first routing index (deploy-all50 #46, 2026-12-20): buyer tasks
 # in plain words mapped to the route that does the job, so an agent
 # that arrives with a task (not a route name) can pick correctly. The
@@ -3500,6 +3518,7 @@ TASK_ROUTES: dict[str, str] = {
     "verify_citations_and_retractions": "/v1/citation-check",
     "check_lockfile_for_cves": "/v1/lockfile-verdict",
     "look_up_a_company": "/v1/company-lookup",
+    "look_up_an_erc8004_agent": "/v1/agent-lookup",
 }
 
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The

@@ -17,7 +17,7 @@
     "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
     "note": "Each tool is a paid POST endpoint: an unpaid call returns HTTP 402 with the payment challenge; pay the stated price in USDC on Base (x402 exact scheme) to receive the result. No API key, no signup."
   },
-  "tool_count": 44,
+  "tool_count": 45,
   "routes": [
     {
       "name": "stall_row_wallet_snapshot",
@@ -458,6 +458,16 @@
       "price_display": "$0.03",
       "price_usd": "0.03",
       "amount_units_base": "30000"
+    },
+    {
+      "name": "stall_row_agent_lookup",
+      "stall": "stall-row",
+      "path": "/v1/agent-lookup",
+      "method": "POST",
+      "resource": "https://stall-row.verdictrow.com/v1/agent-lookup",
+      "price_display": "$0.005",
+      "price_usd": "0.005",
+      "amount_units_base": "5000"
     }
   ],
   "openai": [
@@ -1505,6 +1515,24 @@
           ]
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stall_row_agent_lookup",
+        "description": "ERC-8004 Agent Lookup \u2014 the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/agent-lookup ($0.005 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "agent_id"
+          ]
+        }
+      }
     }
   ],
   "anthropic": [
@@ -2418,6 +2446,21 @@
         },
         "required": [
           "host"
+        ]
+      }
+    },
+    {
+      "name": "stall_row_agent_lookup",
+      "description": "ERC-8004 Agent Lookup \u2014 the registered agent URI for one ERC-8004 agent id on Base, read live from the identity registry. Use this when a procurement or counterparty agent checks who an agent id is before paying it. Identity only: reputation scores are self-reported and are never asserted by this route. Handler errors unsettled. Paid x402 route: POST https://stall-row.verdictrow.com/v1/agent-lookup ($0.005 USDC on Base, exact scheme). No API key; an unpaid call returns the 402 challenge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agent_id"
         ]
       }
     }

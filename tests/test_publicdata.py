@@ -140,3 +140,16 @@ def test_deliverability():
 def test_tls_refuses_bad_host():
     with pytest.raises(UpstreamError):
         asyncio.run(checks2.tls_check("not a host"))
+
+
+def test_agent_lookup_normalizes():
+    import hashlib
+    # fake Rpc: emulate eth_call returning an ABI-encoded string
+    uri = "https://example.com/agent.json"
+    raw = uri.encode()
+    enc = (32).to_bytes(32, "big") + len(raw).to_bytes(32, "big") + raw + b"\x00" * ((32 - len(raw) % 32) % 32)
+    class FakeRpc:
+        async def eth_call(s, to, data):
+            return "0x" + enc.hex()
+    o = asyncio.run(checks2.agent_lookup(FakeRpc(), agent_id=97809))
+    assert o["agent_uri"] == uri and o["agent_id"] == 97809
