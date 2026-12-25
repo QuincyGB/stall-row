@@ -306,6 +306,70 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/counterparty-watch (source: schema-example; labelled in-band sample=true, live=false).
 
+### POST https://stall-row.verdictrow.com/v1/watch-pack — $0.10
+
+Watch Pack — the fleet's watch one-shots in one call: LockSmith approval-watch and Token Verdict verdict-watch (fleet-internal paths), plus StallRow counterparty-watch and recheck in-process. Bought singly the legs total $0.095; the pack runs every supplied leg for $0.10 flat. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an agent runs several watches on one wallet, token, or URL in one pass.
+
+Price: $0.10 (100000 USDC atomic units on Base).
+Accepts: scheme exact, network eip155:8453, amount 100000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
+Tags: watch, bundle, approvals, counterparty, monitoring
+Input shape: type object; fields: chain (string|null), contract_address (string|null), recheck_url (string|null), token_address (string|null), wallet_address (string|null), watch_id (string|null)
+Output shape: type object; fields: chain (string), contract_address (string|null), legs (object, required), legs_failed (integer, required), legs_ok (integer, required), legs_skipped (integer, required), note (string, required), pack (string, required), price_units (integer, required), recheck_url (string|null), token_address (string|null), wallet_address (string|null)
+
+Worked request example (fixture):
+```json
+{
+  "recheck_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "chain": "base",
+  "contract_address": null,
+  "legs": {
+    "approval_watch": {
+      "result": {
+        "status": "baseline_established"
+      },
+      "status": "ok"
+    },
+    "counterparty_watch": {
+      "result": {
+        "status": "baseline_established"
+      },
+      "status": "ok"
+    },
+    "recheck": {
+      "result": {
+        "status": "baseline_established"
+      },
+      "status": "ok"
+    },
+    "verdict_watch": {
+      "result": {
+        "status": "baseline_established"
+      },
+      "status": "ok"
+    }
+  },
+  "legs_failed": 0,
+  "legs_ok": 4,
+  "legs_skipped": 0,
+  "note": "One call, the fleet's watch engines \u2014 the same engines and baselines as the one-shots.",
+  "pack": "watch-pack",
+  "price_units": 100000,
+  "recheck_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/watch-pack (source: schema-example; labelled in-band sample=true, live=false).
+
 ### POST https://stall-row.verdictrow.com/v1/sanctions-check — $0.03
 
 Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address.

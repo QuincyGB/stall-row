@@ -3223,6 +3223,66 @@ _ALL_ROUTES["/v1/company-lookup"] = {
 }
 
 
+_ALL_ROUTES["/v1/watch-pack"] = {
+    "description": (
+        "Watch Pack — the fleet's watch one-shots in one call: LockSmith approval-watch and Token Verdict verdict-watch (fleet-internal paths), plus StallRow counterparty-watch and recheck in-process. Bought singly the legs total $0.095; the pack runs every supplied leg for $0.10 flat. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an agent runs several watches on one wallet, token, or URL in one pass."
+    ),
+    "tags": ["watch", "bundle", "approvals", "counterparty", "monitoring"],
+    "input_schema": _obj(
+        {
+            "wallet_address": _N,
+            "contract_address": _N,
+            "token_address": _N,
+            "chain": _N,
+            "recheck_url": _N,
+            "watch_id": _N,
+        },
+        [],
+    ),
+    "input_example": {
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "recheck_url": "https://token-verdict.verdictrow.com/v1/verdict",
+    },
+    "output_schema": _obj(
+        {
+            "pack": _S,
+            "price_units": _I,
+            "wallet_address": _N,
+            "contract_address": _N,
+            "token_address": _N,
+            "chain": _S,
+            "recheck_url": _N,
+            "legs": {"type": "object"},
+            "legs_ok": _I,
+            "legs_failed": _I,
+            "legs_skipped": _I,
+            "note": _S,
+        },
+        ["pack", "price_units", "legs", "legs_ok", "legs_failed", "legs_skipped", "note"],
+    ),
+    "output_example": {
+        "pack": "watch-pack",
+        "price_units": 100000,
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "contract_address": None,
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chain": "base",
+        "recheck_url": "https://token-verdict.verdictrow.com/v1/verdict",
+        "legs": {
+            "approval_watch": {"status": "ok", "result": {"status": "baseline_established"}},
+            "verdict_watch": {"status": "ok", "result": {"status": "baseline_established"}},
+            "counterparty_watch": {"status": "ok", "result": {"status": "baseline_established"}},
+            "recheck": {"status": "ok", "result": {"status": "baseline_established"}},
+        },
+        "legs_ok": 4,
+        "legs_failed": 0,
+        "legs_skipped": 0,
+        "note": "One call, the fleet's watch engines — the same engines and baselines as the one-shots.",
+    },
+}
+
+
 _ALL_ROUTES["/v1/lockfile-verdict"] = {
     "description": (
         "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories."
@@ -3519,6 +3579,7 @@ TASK_ROUTES: dict[str, str] = {
     "check_lockfile_for_cves": "/v1/lockfile-verdict",
     "look_up_a_company": "/v1/company-lookup",
     "look_up_an_erc8004_agent": "/v1/agent-lookup",
+    "run_all_watches_in_one_call": "/v1/watch-pack",
 }
 
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The

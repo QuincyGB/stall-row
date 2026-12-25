@@ -55,6 +55,7 @@ BODIES = {
     "/v1/index/changes": {},
     "/v1/index/history": {},
     "/v1/orchestrate": {"address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "service_url": "https://www.x402.org/", "listing_url": "https://www.x402.org/"},
+    "/v1/watch-pack": {"wallet_address": OWNER, "token_address": USDC},
     "/v1/counterparty-report": {"pay_to": OWNER},
     "/v1/counterparty-report/deep": {"pay_to": OWNER},
     "/v1/counterparty-report/refresh": {"pay_to": OWNER},

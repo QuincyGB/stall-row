@@ -216,6 +216,7 @@ from .services import orchestrate_deep as orchestrate_deep_svc
 from .services import recheck_plus as recheck_plus_svc
 from .services import report_purchases as report_purchases_svc
 from .services import alertpacks as alertpacks_svc
+from .services import watchpack as watchpack_svc
 from .services import watchsubs as watchsubs_svc
 from .services import paytopin as paytopin_svc
 from .services import pretrade as pretrade_svc
@@ -2721,6 +2722,45 @@ async def counterparty_watch(req: AddressRequest):
         async with client:
             return await counterparty_watch_svc.run_watch(
                 client, rpc, scout, _index_store, _watch_store(), req.address.strip()
+            )
+
+    return await _run(go)
+
+
+class WatchPackRequest(BaseModel):
+    wallet_address: str | None = Field(default=None, description="Wallet to watch: runs LockSmith approval-watch and StallRow counterparty-watch on it")
+    contract_address: str | None = Field(default=None, description="Contract address: used as the verdict-watch target when token_address is not supplied")
+    token_address: str | None = Field(default=None, description="Token contract for Token Verdict verdict-watch")
+    chain: str | None = Field(default=None, description="Verdict-watch chain: base (default) | ethereum | solana")
+    recheck_url: str | None = Field(default=None, description="Public http(s) URL for the recheck leg (an x402 resource or a web page)")
+    watch_id: str | None = Field(default=None, description="Optional recheck watch identifier; defaults to a hash of the URL")
+
+
+@app.post("/v1/watch-pack")
+async def watch_pack(req: WatchPackRequest):
+    """Watch Pack ($0.10): the fleet's watch one-shots in one call —
+    LockSmith approval-watch + Token Verdict verdict-watch (both via
+    the fleet-internal paths), StallRow counterparty-watch + recheck
+    in-process. Every leg whose input was supplied runs; a failed
+    leg is marked in the report and the others still deliver; only
+    a total failure 502s unsettled."""
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            return await watchpack_svc.run_watch_pack(
+                client,
+                rpc=rpc,
+                scout=scout,
+                index_store=_index_store,
+                watch_store=_watch_store(),
+                recheck_store=_recheck_store,
+                wallet_address=req.wallet_address,
+                contract_address=req.contract_address,
+                token_address=req.token_address,
+                chain=req.chain,
+                recheck_url=req.recheck_url,
+                watch_id=req.watch_id,
             )
 
     return await _run(go)

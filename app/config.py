@@ -115,6 +115,7 @@ _PRICE_CATALOG: dict[str, int] = {
     "/v1/alert-pack": 100_000,         # $0.10 — 10 change alerts on one wallet/token via the index-subscription machinery (Next-20 rebuild #15)
     "/v1/watch-subscription": 300_000,  # $0.30 — 10 recurring checks of one contract/approval/verdict watch target at the $0.03 one-shot list price (Next-20 Round 2 item 16)
     "/v1/counterparty-watch": 30_000,     # $0.03 — stored-baseline delta watch (W2)
+    "/v1/watch-pack": 100_000,         # $0.10 — Watch Pack: approval-watch + verdict-watch + counterparty-watch + recheck in one call (2026-12-25)
     "/v1/sanctions-check": 30_000,        # $0.03 — OFAC SDN exact-match screen (W2)
     "/v1/wallet-ping": 5_000,             # $0.005 — wallet existence/activity ping (W2; pricing test 2026-12-08: $0.005 floor, Round 3 item 10)
     "/v1/liquidity-check": 30_000,        # $0.03 — DEX depth + slippage estimate from DexScreener pairs (W2 D2)
