@@ -198,6 +198,16 @@
    "amount": "100000",
    "endpoint": "https://stall-row.verdictrow.com/v1/watch-pack",
    "name": "/v1/watch-pack"
+  },
+  {
+   "amount": "990000",
+   "endpoint": "https://stall-row.verdictrow.com/v1/inspector-daily-pack",
+   "name": "/v1/inspector-daily-pack"
+  },
+  {
+   "amount": "250000",
+   "endpoint": "https://stall-row.verdictrow.com/v1/morning-digest",
+   "name": "/v1/morning-digest"
   }
  ],
  "skills": [
@@ -1614,6 +1624,66 @@
     "monitoring"
    ],
    "url": "https://stall-row.verdictrow.com/v1/watch-pack"
+  },
+  {
+   "description": "Inspector Daily Pack \u2014 the full inspector sweep for one target in one call: fleet-check on the endpoint, ListSmith grade on the listing, Token Verdict verdict on the token or wallet, plus wallet snapshot, allowance audit and receipt-verify in-process. One $0.99 payment instead of six separate calls. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Handler errors unsettled.",
+   "id": "v1-inspector-daily-pack",
+   "inputModes": [
+    "application/json"
+   ],
+   "method": "POST",
+   "name": "Inspector Daily Pack",
+   "outputModes": [
+    "application/json"
+   ],
+   "price": {
+    "amount_units": "990000",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "display": "$0.99",
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "protocol": "x402",
+    "scheme": "exact",
+    "usd": "0.99"
+   },
+   "tags": [
+    "inspector",
+    "bundle",
+    "sweep",
+    "grade",
+    "monitoring"
+   ],
+   "url": "https://stall-row.verdictrow.com/v1/inspector-daily-pack"
+  },
+  {
+   "description": "Morning Digest \u2014 one wallet's morning checkup in one call: Token Verdict verdict, wallet snapshot, allowance audit and ListSmith grade-wallet. One flat $0.25 instead of four separate payments. A failed leg is marked failed with its reason and the other legs still deliver. Handler errors unsettled.",
+   "id": "v1-morning-digest",
+   "inputModes": [
+    "application/json"
+   ],
+   "method": "POST",
+   "name": "Morning Digest",
+   "outputModes": [
+    "application/json"
+   ],
+   "price": {
+    "amount_units": "250000",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "display": "$0.25",
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "protocol": "x402",
+    "scheme": "exact",
+    "usd": "0.25"
+   },
+   "tags": [
+    "inspector",
+    "bundle",
+    "wallet",
+    "digest",
+    "monitoring"
+   ],
+   "url": "https://stall-row.verdictrow.com/v1/morning-digest"
   }
  ],
  "url": "https://stall-row-production.up.railway.app",

@@ -380,6 +380,22 @@
       "slug": "watch-pack",
       "source": "schema-example",
       "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/inspector-daily-pack",
+      "slug": "inspector-daily-pack",
+      "source": "schema-example",
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/morning-digest",
+      "slug": "morning-digest",
+      "source": "schema-example",
+      "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
     }
   ],
   "service": "stall-row"

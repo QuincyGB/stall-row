@@ -217,6 +217,7 @@ from .services import recheck_plus as recheck_plus_svc
 from .services import report_purchases as report_purchases_svc
 from .services import alertpacks as alertpacks_svc
 from .services import watchpack as watchpack_svc
+from .services import inspectorpacks as inspectorpacks_svc
 from .services import watchsubs as watchsubs_svc
 from .services import paytopin as paytopin_svc
 from .services import pretrade as pretrade_svc
@@ -2761,6 +2762,75 @@ async def watch_pack(req: WatchPackRequest):
                 chain=req.chain,
                 recheck_url=req.recheck_url,
                 watch_id=req.watch_id,
+            )
+
+    return await _run(go)
+
+
+class InspectorDailyPackRequest(BaseModel):
+    endpoint_url: str | None = Field(default=None, description="Target endpoint: runs the fleet-check leg on it and the ListSmith grade leg on it (or on listing_url)")
+    wallet_address: str | None = Field(default=None, description="Wallet: runs the snapshot and allowance legs, and the verdict leg when no token_address is supplied")
+    token_address: str | None = Field(default=None, description="Token contract for the Token Verdict verdict leg")
+    chain: str | None = Field(default=None, description="Verdict chain: base (default) | ethereum | solana")
+    tx_hash: str | None = Field(default=None, description="Base transaction hash for the receipt-verify leg")
+    listing_url: str | None = Field(default=None, description="Listing URL for the grade leg; defaults to endpoint_url")
+
+
+@app.post("/v1/inspector-daily-pack")
+async def inspector_daily_pack(req: InspectorDailyPackRequest):
+    """Inspector Daily Pack ($0.99): the full inspector sweep for
+    one target in one call — fleet-check + ListSmith grade + Token
+    Verdict verdict + wallet snapshot + allowance audit +
+    receipt-verify. Every leg whose input was supplied runs; a
+    failed leg is marked in the report and the others still
+    deliver; only a total failure 502s unsettled."""
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            return await inspectorpacks_svc.run_daily_pack(
+                client,
+                rpc=rpc,
+                scout=scout,
+                pay_to=settings.pay_to,
+                endpoint_url=req.endpoint_url,
+                wallet_address=req.wallet_address,
+                token_address=req.token_address,
+                chain=req.chain,
+                tx_hash=req.tx_hash,
+                listing_url=req.listing_url,
+            )
+
+    return await _run(go)
+
+
+class MorningDigestRequest(BaseModel):
+    wallet_address: str = Field(description="Wallet to check up: verdict + snapshot + allowance + grade-wallet")
+    token_address: str | None = Field(default=None, description="Token contract for the verdict leg; defaults to the wallet itself")
+    chain: str | None = Field(default=None, description="Verdict chain: base (default) | ethereum | solana")
+    listing_url: str | None = Field(default=None, description="Optional listing URL, echoed for forward compatibility")
+
+
+@app.post("/v1/morning-digest")
+async def morning_digest(req: MorningDigestRequest):
+    """Morning Digest ($0.25): one wallet's morning checkup in one
+    call — Token Verdict verdict + wallet snapshot + allowance
+    audit + ListSmith grade-wallet. A failed leg is marked in the
+    report and the others still deliver; only a total failure 502s
+    unsettled."""
+
+    async def go():
+        client, rpc, scout = _clients()
+        async with client:
+            return await inspectorpacks_svc.run_morning_digest(
+                client,
+                rpc=rpc,
+                scout=scout,
+                pay_to=settings.pay_to,
+                wallet_address=req.wallet_address,
+                token_address=req.token_address,
+                chain=req.chain,
+                listing_url=req.listing_url,
             )
 
     return await _run(go)

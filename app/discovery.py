@@ -3283,6 +3283,129 @@ _ALL_ROUTES["/v1/watch-pack"] = {
 }
 
 
+_ALL_ROUTES["/v1/inspector-daily-pack"] = {
+    "description": (
+        "Inspector Daily Pack — the full inspector sweep for one target in one call: fleet-check on the endpoint, ListSmith grade on the listing, Token Verdict verdict on the token or wallet, plus wallet snapshot, allowance audit and receipt-verify in-process. One $0.99 payment instead of six separate calls. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an inspector sweeps one target end to end."
+    ),
+    "tags": ["inspector", "bundle", "sweep", "grade", "monitoring"],
+    "input_schema": _obj(
+        {
+            "endpoint_url": _N,
+            "wallet_address": _N,
+            "token_address": _N,
+            "chain": _N,
+            "tx_hash": _N,
+            "listing_url": _N,
+        },
+        [],
+    ),
+    "input_example": {
+        "endpoint_url": "https://token-verdict.verdictrow.com/v1/verdict",
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    },
+    "output_schema": _obj(
+        {
+            "pack": _S,
+            "price_units": _I,
+            "endpoint_url": _N,
+            "wallet_address": _N,
+            "token_address": _N,
+            "chain": _S,
+            "tx_hash": _N,
+            "listing_url": _N,
+            "legs": {"type": "object"},
+            "legs_ok": _I,
+            "legs_failed": _I,
+            "legs_skipped": _I,
+            "note": _S,
+            "delivery_receipt": {"type": "object"},
+        },
+        ["pack", "price_units", "legs", "legs_ok", "legs_failed", "legs_skipped", "note", "delivery_receipt"],
+    ),
+    "output_example": {
+        "pack": "inspector-daily-pack",
+        "price_units": 990000,
+        "endpoint_url": "https://token-verdict.verdictrow.com/v1/verdict",
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chain": "base",
+        "tx_hash": None,
+        "listing_url": "https://token-verdict.verdictrow.com/v1/verdict",
+        "legs": {
+            "fleet_check": {"status": "ok", "result": {"status": "sweep_complete"}},
+            "grade": {"status": "ok", "result": {"grade": "A"}},
+            "verdict": {"status": "ok", "result": {"verdict": "ok"}},
+            "snapshot": {"status": "ok", "result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}},
+            "allowance": {"status": "ok", "result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}},
+            "receipt_verify": {"status": "skipped", "reason": "no tx_hash supplied"},
+        },
+        "legs_ok": 5,
+        "legs_failed": 0,
+        "legs_skipped": 1,
+        "note": "One call, the fleet's full inspector sweep — the same engines as the one-shots.",
+        "delivery_receipt": {"kind": "verdict-row-delivery-receipt/v1", "route": "/v1/inspector-daily-pack", "price_units": 990000, "signature_status": "unsigned_no_key_configured"},
+    },
+}
+
+
+_ALL_ROUTES["/v1/morning-digest"] = {
+    "description": (
+        "Morning Digest — one wallet's morning checkup in one call: Token Verdict verdict, wallet snapshot, allowance audit and ListSmith grade-wallet. One flat $0.25 instead of four separate payments. A failed leg is marked failed with its reason and the other legs still deliver. Use this when an agent or inspector re-checks the same wallet every day."
+    ),
+    "tags": ["inspector", "bundle", "wallet", "digest", "monitoring"],
+    "input_schema": _obj(
+        {
+            "wallet_address": _S,
+            "token_address": _N,
+            "chain": _N,
+            "listing_url": _N,
+        },
+        ["wallet_address"],
+    ),
+    "input_example": {
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    },
+    "output_schema": _obj(
+        {
+            "pack": _S,
+            "price_units": _I,
+            "wallet_address": _S,
+            "token_address": _N,
+            "chain": _S,
+            "listing_url": _N,
+            "legs": {"type": "object"},
+            "legs_ok": _I,
+            "legs_failed": _I,
+            "legs_skipped": _I,
+            "note": _S,
+            "delivery_receipt": {"type": "object"},
+        },
+        ["pack", "price_units", "legs", "legs_ok", "legs_failed", "legs_skipped", "note", "delivery_receipt"],
+    ),
+    "output_example": {
+        "pack": "morning-digest",
+        "price_units": 250000,
+        "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chain": "base",
+        "listing_url": None,
+        "legs": {
+            "verdict": {"status": "ok", "result": {"verdict": "ok"}},
+            "snapshot": {"status": "ok", "result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}},
+            "allowance": {"status": "ok", "result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}},
+            "grade": {"status": "ok", "result": {"grade": "A"}},
+        },
+        "legs_ok": 4,
+        "legs_failed": 0,
+        "legs_skipped": 0,
+        "note": "One wallet's morning checkup — the same engines as the one-shots.",
+        "delivery_receipt": {"kind": "verdict-row-delivery-receipt/v1", "route": "/v1/morning-digest", "price_units": 250000, "signature_status": "unsigned_no_key_configured"},
+    },
+}
+
+
 _ALL_ROUTES["/v1/lockfile-verdict"] = {
     "description": (
         "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories."
@@ -3580,6 +3703,8 @@ TASK_ROUTES: dict[str, str] = {
     "look_up_a_company": "/v1/company-lookup",
     "look_up_an_erc8004_agent": "/v1/agent-lookup",
     "run_all_watches_in_one_call": "/v1/watch-pack",
+    "run_a_full_inspector_sweep_in_one_call": "/v1/inspector-daily-pack",
+    "get_a_wallets_morning_checkup_in_one_call": "/v1/morning-digest",
 }
 
 # 2026-12-11 prune: sale/discovery carry only unpruned routes. The

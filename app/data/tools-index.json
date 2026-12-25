@@ -179,7 +179,7 @@
    "name": "stall-row",
    "network": "eip155:8453",
    "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-   "priced_route_count": 47,
+   "priced_route_count": 49,
    "priced_routes": [
     {
      "accepts": [
@@ -906,6 +906,36 @@
      "method": "POST",
      "price_display": "$0.10",
      "resource": "https://stall-row.verdictrow.com/v1/watch-pack"
+    },
+    {
+     "accepts": [
+      {
+       "amount_decimal": "0.99",
+       "amount_units": "990000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "network": "eip155:8453",
+       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+      }
+     ],
+     "description": "Inspector Daily Pack \u2014 the full inspector sweep for one target in one call: fleet-check on the endpoint, ListSmith grade on the listing, Token Verdict verdict on the token or wallet, plus wallet snapshot, allowance audit and receipt-verify in-process. One $0.99 payment instead of six separate calls. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Handler errors unsettled.",
+     "method": "POST",
+     "price_display": "$0.99",
+     "resource": "https://stall-row.verdictrow.com/v1/inspector-daily-pack"
+    },
+    {
+     "accepts": [
+      {
+       "amount_decimal": "0.25",
+       "amount_units": "250000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "network": "eip155:8453",
+       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+      }
+     ],
+     "description": "Morning Digest \u2014 one wallet's morning checkup in one call: Token Verdict verdict, wallet snapshot, allowance audit and ListSmith grade-wallet. One flat $0.25 instead of four separate payments. A failed leg is marked failed with its reason and the other legs still deliver. Handler errors unsettled.",
+     "method": "POST",
+     "price_display": "$0.25",
+     "resource": "https://stall-row.verdictrow.com/v1/morning-digest"
     }
    ],
    "quickstart": {
@@ -1475,7 +1505,7 @@
  ],
  "title": "Verdict Row \u2014 Tools Index",
  "totals": {
-  "priced_routes": 62,
+  "priced_routes": 64,
   "stalls": 5
  }
 }

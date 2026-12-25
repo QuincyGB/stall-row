@@ -370,6 +370,107 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/watch-pack (source: schema-example; labelled in-band sample=true, live=false).
 
+### POST https://stall-row.verdictrow.com/v1/inspector-daily-pack — $0.99
+
+Inspector Daily Pack — the full inspector sweep for one target in one call: fleet-check on the endpoint, ListSmith grade on the listing, Token Verdict verdict on the token or wallet, plus wallet snapshot, allowance audit and receipt-verify in-process. One $0.99 payment instead of six separate calls. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an inspector sweeps one target end to end.
+
+Price: $0.99 (990000 USDC atomic units on Base).
+Accepts: scheme exact, network eip155:8453, amount 990000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
+Tags: inspector, bundle, sweep, grade, monitoring
+Input shape: type object; fields: chain (string|null), endpoint_url (string|null), listing_url (string|null), token_address (string|null), tx_hash (string|null), wallet_address (string|null)
+Output shape: type object; fields: chain (string), delivery_receipt (object, required), endpoint_url (string|null), legs (object, required), legs_failed (integer, required), legs_ok (integer, required), legs_skipped (integer, required), listing_url (string|null), note (string, required), pack (string, required), price_units (integer, required), token_address (string|null), tx_hash (string|null), wallet_address (string|null)
+
+Worked request example (fixture):
+```json
+{
+  "endpoint_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "chain": "base",
+  "delivery_receipt": {
+    "kind": "verdict-row-delivery-receipt/v1",
+    "price_units": 990000,
+    "route": "/v1/inspector-daily-pack",
+    "signature_status": "unsigned_no_key_configured"
+  },
+  "endpoint_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "legs": {
+    "allowance": {"result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}, "status": "ok"},
+    "fleet_check": {"result": {"status": "sweep_complete"}, "status": "ok"},
+    "grade": {"result": {"grade": "A"}, "status": "ok"},
+    "receipt_verify": {"reason": "no tx_hash supplied", "status": "skipped"},
+    "snapshot": {"result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}, "status": "ok"},
+    "verdict": {"result": {"verdict": "ok"}, "status": "ok"}
+  },
+  "legs_failed": 0,
+  "legs_ok": 5,
+  "legs_skipped": 1,
+  "listing_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "note": "One call, the fleet's full inspector sweep — the same engines as the one-shots.",
+  "pack": "inspector-daily-pack",
+  "price_units": 990000,
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "tx_hash": null,
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/inspector-daily-pack (source: schema-example; labelled in-band sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/morning-digest — $0.25
+
+Morning Digest — one wallet's morning checkup in one call: Token Verdict verdict, wallet snapshot, allowance audit and ListSmith grade-wallet. One flat $0.25 instead of four separate payments. A failed leg is marked failed with its reason and the other legs still deliver. Use this when an agent or inspector re-checks the same wallet every day.
+
+Price: $0.25 (250000 USDC atomic units on Base).
+Accepts: scheme exact, network eip155:8453, amount 250000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
+Tags: inspector, bundle, wallet, digest, monitoring
+Input shape: type object; fields: chain (string|null), listing_url (string|null), token_address (string|null), wallet_address (string, required)
+Output shape: type object; fields: chain (string), delivery_receipt (object, required), legs (object, required), legs_failed (integer, required), legs_ok (integer, required), legs_skipped (integer, required), listing_url (string|null), note (string, required), pack (string, required), price_units (integer, required), token_address (string|null), wallet_address (string, required)
+
+Worked request example (fixture):
+```json
+{
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "chain": "base",
+  "delivery_receipt": {
+    "kind": "verdict-row-delivery-receipt/v1",
+    "price_units": 250000,
+    "route": "/v1/morning-digest",
+    "signature_status": "unsigned_no_key_configured"
+  },
+  "legs": {
+    "allowance": {"result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}, "status": "ok"},
+    "grade": {"result": {"grade": "A"}, "status": "ok"},
+    "snapshot": {"result": {"address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"}, "status": "ok"},
+    "verdict": {"result": {"verdict": "ok"}, "status": "ok"}
+  },
+  "legs_failed": 0,
+  "legs_ok": 4,
+  "legs_skipped": 0,
+  "listing_url": null,
+  "note": "One wallet's morning checkup — the same engines as the one-shots.",
+  "pack": "morning-digest",
+  "price_units": 250000,
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+}
+```
+
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/morning-digest (source: schema-example; labelled in-band sample=true, live=false).
+
 ### POST https://stall-row.verdictrow.com/v1/sanctions-check — $0.03
 
 Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address.
