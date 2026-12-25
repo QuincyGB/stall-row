@@ -149,8 +149,13 @@ async def weather_forecast(client, *, lat: float, lon: float) -> dict:
 # --- #15 Federal awards (USAspending) ------------------------------------------
 
 async def federal_awards(client, *, keyword: str, limit: int = 25) -> dict:
+    # USAspending requires filters.award_type_codes (422 without it,
+    # verified live 2026-12-25) and the codes must all come from ONE
+    # award-type group. Contract awards (A-D) are this route's group;
+    # the scope is stated in `limits` rather than hidden.
     payload = {
         "filters": {"keywords": [keyword],
+                    "award_type_codes": ["A", "B", "C", "D"],
                     "time_period": [{"start_date": "2007-10-01",
                                      "end_date": "2100-01-01"}]},
         "fields": ["Award ID", "Recipient Name", "Award Amount",
@@ -172,7 +177,9 @@ async def federal_awards(client, *, keyword: str, limit: int = 25) -> dict:
                         "recipient": x.get("Recipient Name"),
                         "amount": x.get("Award Amount"),
                         "agency": x.get("Awarding Agency")} for x in results],
-            "limits": "Award data lags obligation records; amounts are "
+            "limits": "Contract awards only (USAspending award types "
+                      "A-D; grants, loans and IDVs are out of scope). "
+                      "Award data lags obligation records; amounts are "
                       "as reported by the awarding agency.",
             "checked_at": _now()}
 
@@ -297,10 +304,21 @@ async def fda_recalls(client, *, search: str, limit: int = 25) -> dict:
     term = (search or "").strip().replace('"', "")
     if not term:
         raise UpstreamError("fda_recalls: search term required")
-    r = _checked(await client.get(
+    r = await client.get(
         "https://api.fda.gov/drug/enforcement.json",
         params={"search": f'recalling_firm:"{term}"',
-                "limit": min(limit, 99)}, headers=UA), "openfda")
+                "limit": min(limit, 99)}, headers=UA)
+    if r.status_code == 404:
+        # openFDA answers a search with no matches as 404 NOT_FOUND
+        # ("No matches found!") — that is a legitimate empty answer
+        # for this firm, not an upstream failure (verified live
+        # 2026-12-25). Deliver it; a firm with no recalls is exactly
+        # what a buyer of this route is checking for.
+        return {"ok": True, "source": "open.fda.gov", "recalls": [],
+                "note": "No FDA drug enforcement reports (recalls) "
+                        "matched that recalling firm in openFDA.",
+                "disclaimer": "research only", "checked_at": _now()}
+    _checked(r, "openfda")
     try:
         results = r.json().get("results")
     except ValueError as e:

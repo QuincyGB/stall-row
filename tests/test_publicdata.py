@@ -100,6 +100,32 @@ def test_fda_shape():
     assert o["recalls"][0]["firm"] == "F"
 
 
+def test_fda_no_match_404_is_an_empty_answer():
+    # openFDA's no-match response is 404 NOT_FOUND; the route must
+    # deliver an empty recall list, not fail the paid call (fix4,
+    # 2026-12-25 — this 404 is what made the route unseedable).
+    c = C({"api.fda.gov": R(404, {"error": {"code": "NOT_FOUND",
+                                            "message": "No matches found!"}})})
+    o = asyncio.run(pd.fda_recalls(c, search="No Such Firm"))
+    assert o["ok"] is True and o["recalls"] == [] and "note" in o
+
+
+def test_federal_awards_sends_required_award_type_codes():
+    # USAspending 422s without filters.award_type_codes (fix4,
+    # 2026-12-25); capture the payload the route actually sends.
+    captured = {}
+
+    class Cap(C):
+        async def post(s, u, **k):
+            captured.update(k.get("json") or {})
+            return await super().post(u, **k)
+
+    c = Cap({"usaspending": {"results": []}})
+    asyncio.run(pd.federal_awards(c, keyword="Co"))
+    codes = captured["filters"]["award_type_codes"]
+    assert codes == ["A", "B", "C", "D"]
+
+
 def test_upstream_429_hard_stop():
     c = C({"api.fda.gov": R(429, {})})
     with pytest.raises(UpstreamError):
