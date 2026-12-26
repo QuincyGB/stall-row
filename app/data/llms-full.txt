@@ -471,6 +471,225 @@ Worked response example (fixture):
 
 Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/morning-digest (source: schema-example; labelled in-band sample=true, live=false).
 
+### POST https://stall-row.verdictrow.com/v1/preflight — $0.005
+
+Preflight — the GO / CAUTION / AVOID an agent reads before paying an x402 endpoint: the live 402 quote and price, liveness, the payTo flag screen, live presence in CDP Bazaar, PayAI and Settled, and the delivery-proof summary from our records. Unexamined targets cap at CAUTION; the only probe inside is unpaid. Use this when your agent is about to pay an endpoint it has not paid before.
+
+Price: $0.005 (5000 USDC atomic units on Base).
+Accepts: scheme exact, network eip155:8453, amount 5000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
+Tags: x402, inspector, pre-pay, preflight, trust-verdict, buyer
+Input shape: type object; fields: origin (string|null), url (string|null)
+Output shape: type object; fields: delivery_proof (object, required), limits (string, required), liveness (object, required), payto_flag (object|null), presence (object, required), quote (object|null), reasons (array, required), target (object, required), verdict (string, required)
+
+Worked request example (fixture):
+```json
+{
+  "url": "https://token-verdict.verdictrow.com/v1/verdict"
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "delivery_proof": {
+    "by_status": {},
+    "checks_recorded": 0,
+    "first_checked_at": null,
+    "has_data": false,
+    "last_checked_at": null,
+    "patrol_open_defect_count": 0,
+    "patrol_open_defects": [],
+    "patrol_provenance": null,
+    "patrol_receipt_ids": [],
+    "patrol_recoveries": [],
+    "patrol_recovery_count": 0
+  },
+  "limits": "One unpaid probe plus live catalogue lookups and this service's own records, at call time.",
+  "liveness": {
+    "challenge_found": true,
+    "defects": [],
+    "http_status": 402,
+    "sdk_compat": {
+      "python": {
+        "failures": [],
+        "parses": true
+      },
+      "typescript": {
+        "failures": [],
+        "parses": true
+      }
+    },
+    "x402_version": 2
+  },
+  "payto_flag": null,
+  "presence": {
+    "catalogues": {
+      "cdp_bazaar": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "payai": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "settled": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "x402scan": {
+        "detail": "x402scan publishes no public per-resource lookup",
+        "last_called_at": null,
+        "status": "not_covered",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      }
+    },
+    "limits": "Live lookups at call time; a failed lookup reads unknown, never not listed.",
+    "listed_count": 0,
+    "listed_in": [],
+    "resource": "https://example.com/v1/verdict"
+  },
+  "quote": {
+    "amount_atomic": "10000",
+    "amount_decimal": "0.01",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "description": "A target service.",
+    "max_timeout_seconds": 300,
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "resource": "https://example.com/v1/verdict",
+    "scheme": "exact"
+  },
+  "reasons": [
+    {
+      "code": "no_delivery_proof",
+      "detail": "no recorded checks, patrol rows, or measured catalogue listing for this target \u2014 unexamined is never called safe"
+    }
+  ],
+  "target": {
+    "type": "url",
+    "value": "https://example.com/v1/verdict"
+  },
+  "verdict": "CAUTION"
+}
+```
+
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/preflight (source: schema-example; labelled in-band sample=true, live=false).
+
+### POST https://stall-row.verdictrow.com/v1/seller-check — $0.03
+
+Seller Check — a seller's self-audit of their own origin: every endpoint probed unpaid and graded, live-402 price consistency against your own discovery declaration, live presence per catalogue (CDP Bazaar, PayAI, Settled), and your delivery-check status from our records. Use this when you sell x402 endpoints and want to see your stall the way buyers and catalogues see it.
+
+Price: $0.03 (30000 USDC atomic units on Base).
+Accepts: scheme exact, network eip155:8453, amount 30000 units, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5, maxTimeoutSeconds 300
+Tags: x402, inspector, seller, audit, catalogue-presence, monitoring
+Input shape: type object; fields: origin (string, required), resources (array|null)
+Output shape: type object; fields: checked_at (string, required), delivery_check (object, required), grade (object|null), limits (string, required), origin (string, required), origins (array, required), presence_summary (object, required), price_consistency (object, required), resources (array, required), summary (object, required)
+
+Worked request example (fixture):
+```json
+{
+  "origin": "https://example.com"
+}
+```
+
+Worked response example (fixture):
+```json
+{
+  "checked_at": "2026-12-25T12:00:00Z",
+  "delivery_check": {
+    "patrol_open_defect_count": 0,
+    "patrol_open_defects": [],
+    "patrol_provenance": null,
+    "patrol_receipt_ids": [],
+    "patrol_recoveries": [],
+    "patrol_recovery_count": 0,
+    "recorded_changed_count": 0,
+    "recorded_checks": 0,
+    "recorded_resources": 0
+  },
+  "grade": {
+    "degraded": 0,
+    "down": 0,
+    "ok": 1,
+    "origin": "https://example.com",
+    "resources": 1,
+    "score": 100,
+    "verdict": "TRUSTED"
+  },
+  "limits": "Unpaid probes and live catalogue lookups at call time.",
+  "origin": "https://example.com",
+  "origins": [
+    {
+      "degraded": 0,
+      "down": 0,
+      "ok": 1,
+      "origin": "https://example.com",
+      "resources": 1,
+      "score": 100,
+      "verdict": "TRUSTED"
+    }
+  ],
+  "presence_summary": {
+    "listed_in_counts": {
+      "cdp_bazaar": 0,
+      "payai": 0,
+      "settled": 0
+    },
+    "resources_cap": 10,
+    "resources_checked": 1,
+    "x402scan": "not_covered \u2014 no public per-resource lookup exists"
+  },
+  "price_consistency": {
+    "amount_mismatches": 0,
+    "note": "Mismatches are the sweep's declared-vs-live defects.",
+    "payto_mismatches": 0,
+    "resources_declared_in_discovery": 1
+  },
+  "resources": [
+    {
+      "accepts": [
+        {
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "network": "eip155:8453",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "scheme": "exact"
+        }
+      ],
+      "alive": true,
+      "challenge_ok": true,
+      "declared_in_discovery": true,
+      "defects": [],
+      "http_status": 402,
+      "origin": "https://example.com",
+      "presence": null,
+      "url": "https://example.com/v1/verdict",
+      "verdict": "OK"
+    }
+  ],
+  "summary": {
+    "degraded": 0,
+    "down": 0,
+    "ok": 1,
+    "origins": 1,
+    "resources": 1,
+    "truncated": 0
+  }
+}
+```
+
+Free sample of this route's response shape: https://stall-row.verdictrow.com/sample/seller-check (source: schema-example; labelled in-band sample=true, live=false).
+
 ### POST https://stall-row.verdictrow.com/v1/sanctions-check — $0.03
 
 Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address.

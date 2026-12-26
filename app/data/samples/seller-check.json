@@ -1,0 +1,111 @@
+{
+  "changes_since_last_check": {
+    "baseline": {
+      "patrol_provenance": null,
+      "recorded_checks": 0,
+      "recorded_fingerprint_changes": 0,
+      "recorded_first_checked_at": null,
+      "recorded_last_checked_at": null
+    },
+    "new_incident_count": 0,
+    "new_incidents": [],
+    "note": "no recorded checks or patrol rows for this origin \u2014 this response is the first baseline; future checks diff against the recorded-check store and the patrol snapshot",
+    "patrol_defects_not_reproduced_count": 0,
+    "patrol_defects_not_reproduced_live": [],
+    "state": "no_baseline_first_check"
+  },
+  "checked_at": "2026-12-25T12:00:00Z",
+  "delivery_check": {
+    "patrol_open_defect_count": 0,
+    "patrol_open_defects": [],
+    "patrol_provenance": null,
+    "patrol_receipt_ids": [],
+    "patrol_recoveries": [],
+    "patrol_recovery_count": 0,
+    "recorded_changed_count": 0,
+    "recorded_checks": 0,
+    "recorded_resources": 0
+  },
+  "grade": {
+    "degraded": 0,
+    "down": 0,
+    "ok": 1,
+    "origin": "https://example.com",
+    "resources": 1,
+    "score": 100,
+    "verdict": "TRUSTED"
+  },
+  "limits": "Unpaid probes and live catalogue lookups at call time.",
+  "live": false,
+  "origin": "https://example.com",
+  "origins": [
+    {
+      "degraded": 0,
+      "down": 0,
+      "ok": 1,
+      "origin": "https://example.com",
+      "resources": 1,
+      "score": 100,
+      "verdict": "TRUSTED"
+    }
+  ],
+  "presence_summary": {
+    "listed_in_counts": {
+      "cdp_bazaar": 0,
+      "payai": 0,
+      "settled": 0
+    },
+    "resources_cap": 10,
+    "resources_checked": 1,
+    "x402scan": "not_covered \u2014 no public per-resource lookup exists"
+  },
+  "price_consistency": {
+    "amount_mismatches": 0,
+    "note": "Mismatches are the sweep's declared-vs-live defects.",
+    "payto_mismatches": 0,
+    "resources_declared_in_discovery": 1
+  },
+  "recorded_at": null,
+  "resources": [
+    {
+      "accepts": [
+        {
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "network": "eip155:8453",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "scheme": "exact"
+        }
+      ],
+      "alive": true,
+      "challenge_ok": true,
+      "declared_in_discovery": true,
+      "defects": [],
+      "http_status": 402,
+      "origin": "https://example.com",
+      "presence": null,
+      "url": "https://example.com/v1/verdict",
+      "verdict": "OK"
+    }
+  ],
+  "route": "/v1/seller-check",
+  "sample": true,
+  "sample_note": "Shape example built from this route's documented output example (validated against its outputSchema) with real fleet subjects \u2014 not a recorded result. Buy the route for live data.",
+  "settlement_tests": {
+    "budget_rule": "a paid settlement test is never bundled into this check and never runs without its own named price and a cost ceiling set below the value of the monitoring that commissions it \u2014 testing must never cost more than the check it supports",
+    "included_in_price": false,
+    "note": "every probe in this check is an unpaid 402 read; settlement-backed delivery testing is a separate, separately priced product",
+    "performed": false,
+    "priced_separately": true
+  },
+  "source": "schema-example",
+  "summary": {
+    "degraded": 0,
+    "down": 0,
+    "ok": 1,
+    "origins": 1,
+    "resources": 1,
+    "truncated": 0
+  },
+  "target": "POST /v1/seller-check on this stall (fleet's own service as subject)"
+}

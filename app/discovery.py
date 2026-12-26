@@ -3406,6 +3406,208 @@ _ALL_ROUTES["/v1/morning-digest"] = {
 }
 
 
+_ALL_ROUTES["/v1/preflight"] = {
+    "description": (
+        "Preflight — the GO / CAUTION / AVOID an agent reads before paying an x402 endpoint: the live 402 quote and price, liveness, the payTo flag screen, live presence in CDP Bazaar, PayAI and Settled, and the delivery-proof summary from our records. Unexamined targets cap at CAUTION; the only probe inside is unpaid. Use this when your agent is about to pay an endpoint it has not paid before."
+    ),
+    "tags": ["x402", "inspector", "pre-pay", "preflight", "trust-verdict", "buyer"],
+    "input_schema": _obj(
+        {"url": _N, "origin": _N},
+        [],
+    ),
+    "input_example": {"url": "https://token-verdict.verdictrow.com/v1/verdict"},
+    "output_schema": _obj(
+        {
+            "target": {"type": "object"},
+            "verdict": _S,
+            "decision": _S,
+            "reason_codes": {"type": "array", "items": {"type": "string"}},
+            "evidence": {"type": "object"},
+            "tier": {"type": "object"},
+            "payment_made_by_this_check": {"type": "boolean"},
+            "reasons": {"type": "array", "items": {"type": "object"}},
+            "quote": {"type": ["object", "null"]},
+            "liveness": {"type": "object"},
+            "payto_flag": {"type": ["object", "null"]},
+            "presence": {"type": "object"},
+            "delivery_proof": {"type": "object"},
+            "limits": _S,
+        },
+        ["target", "verdict", "decision", "reason_codes", "evidence", "liveness", "presence", "delivery_proof", "limits"],
+    ),
+    "output_example": {
+        "target": {"type": "url", "value": "https://example.com/v1/verdict"},
+        "verdict": "CAUTION",
+        "decision": "CAUTION",
+        "reason_codes": ["no_delivery_proof"],
+        "evidence": {
+            "observations": 0,
+            "evidence_as_of": None,
+            "evidence_age_seconds": None,
+            "evidence_state": "insufficient_evidence",
+            "confidence": "low",
+        },
+        "tier": {
+            "name": "standard_live",
+            "price_usd": 0.005,
+            "note": "the standard live check; cached-evidence and batch tiers are designed but not yet built",
+        },
+        "payment_made_by_this_check": False,
+        "reasons": [
+            {
+                "code": "no_delivery_proof",
+                "detail": "no recorded checks, patrol rows, or measured catalogue listing for this target — unexamined is never called safe",
+            }
+        ],
+        "quote": {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "amount_atomic": "10000",
+            "amount_decimal": "0.01",
+            "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+            "max_timeout_seconds": 300,
+            "resource": "https://example.com/v1/verdict",
+            "description": "A target service.",
+        },
+        "liveness": {
+            "http_status": 402,
+            "challenge_found": True,
+            "x402_version": 2,
+            "sdk_compat": {
+                "python": {"parses": True, "failures": []},
+                "typescript": {"parses": True, "failures": []},
+            },
+            "defects": [],
+        },
+        "payto_flag": None,
+        "presence": {
+            "resource": "https://example.com/v1/verdict",
+            "catalogues": {
+                "cdp_bazaar": {"status": "unknown", "unique_payers_30d": None, "total_calls_30d": None, "last_called_at": None, "detail": "lookup unavailable in this example"},
+                "payai": {"status": "unknown", "unique_payers_30d": None, "total_calls_30d": None, "last_called_at": None, "detail": "lookup unavailable in this example"},
+                "settled": {"status": "unknown", "unique_payers_30d": None, "total_calls_30d": None, "last_called_at": None, "detail": "lookup unavailable in this example"},
+                "x402scan": {"status": "not_covered", "unique_payers_30d": None, "total_calls_30d": None, "last_called_at": None, "detail": "x402scan publishes no public per-resource lookup"},
+            },
+            "listed_in": [],
+            "listed_count": 0,
+            "limits": "Live lookups at call time; a failed lookup reads unknown, never not listed.",
+        },
+        "delivery_proof": {
+            "checks_recorded": 0,
+            "by_status": {},
+            "first_checked_at": None,
+            "last_checked_at": None,
+            "patrol_open_defects": [],
+            "patrol_open_defect_count": 0,
+            "patrol_recoveries": [],
+            "patrol_recovery_count": 0,
+            "patrol_receipt_ids": [],
+            "patrol_provenance": None,
+            "has_data": False,
+        },
+        "limits": "One unpaid probe plus live catalogue lookups and this service's own records, at call time.",
+    },
+}
+
+
+_ALL_ROUTES["/v1/seller-check"] = {
+    "description": (
+        "Seller Check — a seller's self-audit: every endpoint probed unpaid and graded, live-402 price consistency against your own discovery declaration, live catalogue presence (CDP Bazaar, PayAI, Settled), delivery-check status, and a changes-since-last-check delta with stable incident ids. Settlement tests are never bundled — priced separately under a cost ceiling. Use this when you sell x402 endpoints and want your stall as buyers see it."
+    ),
+    "tags": ["x402", "inspector", "seller", "audit", "catalogue-presence", "monitoring"],
+    "input_schema": _obj(
+        {"origin": _S, "resources": {"type": ["array", "null"], "items": {"type": "string"}}},
+        ["origin"],
+    ),
+    "input_example": {"origin": "https://example.com"},
+    "output_schema": _obj(
+        {
+            "origin": _S,
+            "checked_at": _S,
+            "grade": {"type": ["object", "null"]},
+            "origins": {"type": "array", "items": {"type": "object"}},
+            "summary": {"type": "object"},
+            "resources": {"type": "array", "items": {"type": "object"}},
+            "price_consistency": {"type": "object"},
+            "presence_summary": {"type": "object"},
+            "delivery_check": {"type": "object"},
+            "changes_since_last_check": {"type": "object"},
+            "settlement_tests": {"type": "object"},
+            "limits": _S,
+        },
+        ["origin", "checked_at", "origins", "summary", "resources", "price_consistency", "presence_summary", "delivery_check", "changes_since_last_check", "settlement_tests", "limits"],
+    ),
+    "output_example": {
+        "origin": "https://example.com",
+        "checked_at": "2026-12-25T12:00:00Z",
+        "grade": {"origin": "https://example.com", "ok": 1, "degraded": 0, "down": 0, "resources": 1, "score": 100, "verdict": "TRUSTED"},
+        "origins": [{"origin": "https://example.com", "ok": 1, "degraded": 0, "down": 0, "resources": 1, "score": 100, "verdict": "TRUSTED"}],
+        "summary": {"resources": 1, "ok": 1, "degraded": 0, "down": 0, "origins": 1, "truncated": 0},
+        "resources": [
+            {
+                "url": "https://example.com/v1/verdict",
+                "origin": "https://example.com",
+                "verdict": "OK",
+                "alive": True,
+                "http_status": 402,
+                "challenge_ok": True,
+                "accepts": [{"scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5", "amount": "10000"}],
+                "defects": [],
+                "declared_in_discovery": True,
+                "presence": None,
+            }
+        ],
+        "price_consistency": {
+            "resources_declared_in_discovery": 1,
+            "amount_mismatches": 0,
+            "payto_mismatches": 0,
+            "note": "Mismatches are the sweep's declared-vs-live defects.",
+        },
+        "presence_summary": {
+            "resources_checked": 1,
+            "resources_cap": 10,
+            "listed_in_counts": {"cdp_bazaar": 0, "payai": 0, "settled": 0},
+            "x402scan": "not_covered — no public per-resource lookup exists",
+        },
+        "delivery_check": {
+            "recorded_checks": 0,
+            "recorded_resources": 0,
+            "recorded_changed_count": 0,
+            "patrol_open_defects": [],
+            "patrol_open_defect_count": 0,
+            "patrol_recoveries": [],
+            "patrol_recovery_count": 0,
+            "patrol_receipt_ids": [],
+            "patrol_provenance": None,
+        },
+        "changes_since_last_check": {
+            "state": "no_baseline_first_check",
+            "baseline": {
+                "recorded_checks": 0,
+                "recorded_first_checked_at": None,
+                "recorded_last_checked_at": None,
+                "recorded_fingerprint_changes": 0,
+                "patrol_provenance": None,
+            },
+            "new_incidents": [],
+            "new_incident_count": 0,
+            "patrol_defects_not_reproduced_live": [],
+            "patrol_defects_not_reproduced_count": 0,
+            "note": "no recorded checks or patrol rows for this origin — this response is the first baseline",
+        },
+        "settlement_tests": {
+            "included_in_price": False,
+            "performed": False,
+            "priced_separately": True,
+            "budget_rule": "a paid settlement test is never bundled into this check and never runs without its own named price and a cost ceiling below the value of the monitoring that commissions it",
+            "note": "every probe in this check is an unpaid 402 read; settlement-backed delivery testing is separate and separately priced",
+        },
+        "limits": "Unpaid probes and live catalogue lookups at call time.",
+    },
+}
+
+
 _ALL_ROUTES["/v1/lockfile-verdict"] = {
     "description": (
         "Lockfile Verdict — check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories."
@@ -3704,6 +3906,8 @@ TASK_ROUTES: dict[str, str] = {
     "look_up_an_erc8004_agent": "/v1/agent-lookup",
     "run_all_watches_in_one_call": "/v1/watch-pack",
     "run_a_full_inspector_sweep_in_one_call": "/v1/inspector-daily-pack",
+    "preflight_an_endpoint_before_paying_it": "/v1/preflight",
+    "audit_my_own_stall_like_a_buyer": "/v1/seller-check",
     "get_a_wallets_morning_checkup_in_one_call": "/v1/morning-digest",
 }
 

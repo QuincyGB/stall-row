@@ -218,6 +218,8 @@ from .services import report_purchases as report_purchases_svc
 from .services import alertpacks as alertpacks_svc
 from .services import watchpack as watchpack_svc
 from .services import inspectorpacks as inspectorpacks_svc
+from .services import preflight as preflight_svc
+from .services import sellercheck as sellercheck_svc
 from .services import watchsubs as watchsubs_svc
 from .services import paytopin as paytopin_svc
 from .services import pretrade as pretrade_svc
@@ -2832,6 +2834,60 @@ async def morning_digest(req: MorningDigestRequest):
                 chain=req.chain,
                 listing_url=req.listing_url,
             )
+
+    return await _run(go)
+
+
+class PreflightRequest(BaseModel):
+    url: str | None = Field(default=None, description="Public http(s) URL of the x402 endpoint you are about to pay (exactly one of url / origin)")
+    origin: str | None = Field(default=None, description="Seller origin (scheme + host) to preflight instead of one endpoint (exactly one of url / origin)")
+
+
+@app.post("/v1/preflight")
+async def preflight(req: PreflightRequest):
+    """Preflight ($0.005): the GO / CAUTION / AVOID an agent reads
+    before paying an endpoint — the live 402 quote and liveness,
+    the payTo flag screen, live per-catalogue presence (CDP
+    Bazaar / PayAI / Settled; a failed lookup reads unknown,
+    never not listed), and the delivery-proof summary from our
+    records. Unexamined targets cap at CAUTION. The only probe
+    inside is unpaid."""
+
+    async def go():
+        return await preflight_svc.preflight(
+            _fetch_client(),
+            _recheck_store,
+            _index_store,
+            url=req.url,
+            origin=req.origin,
+        )
+
+    return await _run(go)
+
+
+class SellerCheckRequest(BaseModel):
+    origin: str = Field(description="Your seller origin (scheme + host) to audit")
+    resources: list[str] | None = Field(default=None, description="Optional extra resource URLs of yours to include (max 40 across the sweep); the origin's /.well-known/x402 priced resources always join")
+
+
+@app.post("/v1/seller-check")
+async def seller_check(req: SellerCheckRequest):
+    """Seller Check ($0.03): a seller's self-audit — the
+    fleet-check sweep of your own origin (live-402 price
+    consistency against your own discovery declaration included),
+    live per-catalogue presence per resource, and your
+    delivery-check status from our records. Every probe and
+    lookup inside is unpaid; a route that cannot be probed is a
+    DOWN row in the table, never a failed call."""
+
+    async def go():
+        return await sellercheck_svc.seller_check(
+            _fetch_client(),
+            _recheck_store,
+            _index_store,
+            origin=req.origin,
+            resources=req.resources,
+        )
 
     return await _run(go)
 

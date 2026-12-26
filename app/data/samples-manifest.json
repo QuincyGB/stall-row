@@ -396,6 +396,22 @@
       "slug": "morning-digest",
       "source": "schema-example",
       "target": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/preflight",
+      "slug": "preflight",
+      "source": "schema-example",
+      "target": "https://token-verdict.verdictrow.com/v1/verdict"
+    },
+    {
+      "pulled_from": "app/discovery.py output example for this route (schema-validated)",
+      "recorded_at": null,
+      "route": "/v1/seller-check",
+      "slug": "seller-check",
+      "source": "schema-example",
+      "target": "POST /v1/seller-check on this stall (fleet's own service as subject)"
     }
   ],
   "service": "stall-row"

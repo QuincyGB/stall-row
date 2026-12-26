@@ -116,6 +116,8 @@ _PRICE_CATALOG: dict[str, int] = {
     "/v1/watch-subscription": 300_000,  # $0.30 — 10 recurring checks of one contract/approval/verdict watch target at the $0.03 one-shot list price (Next-20 Round 2 item 16)
     "/v1/counterparty-watch": 30_000,     # $0.03 — stored-baseline delta watch (W2)
     "/v1/watch-pack": 100_000,         # $0.10 — Watch Pack: approval-watch + verdict-watch + counterparty-watch + recheck in one call (2026-12-25)
+    "/v1/preflight": 5_000,            # $0.005 — Preflight: live quote + liveness + catalogue presence + delivery-proof summary + GO/CAUTION/AVOID before paying an endpoint (2026-12-25)
+    "/v1/seller-check": 30_000,        # $0.03 — Seller Check: a seller's self-audit — sweep + price consistency + per-catalogue presence + delivery-check status (2026-12-25)
     "/v1/inspector-daily-pack": 990_000,  # $0.99 — Inspector Daily Pack: fleet-check + grade + verdict + snapshot + allowance + receipt-verify in one call (2026-12-25)
     "/v1/morning-digest": 250_000,     # $0.25 — Morning Digest: verdict + snapshot + allowance + grade-wallet for one wallet in one call (2026-12-25)
     "/v1/sanctions-check": 30_000,        # $0.03 — OFAC SDN exact-match screen (W2)

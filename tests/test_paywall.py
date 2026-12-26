@@ -58,6 +58,8 @@ BODIES = {
     "/v1/watch-pack": {"wallet_address": OWNER, "token_address": USDC},
     "/v1/inspector-daily-pack": {"endpoint_url": "https://www.x402.org/", "wallet_address": OWNER, "token_address": USDC},
     "/v1/morning-digest": {"wallet_address": OWNER, "token_address": USDC},
+    "/v1/preflight": {"url": "https://www.x402.org/"},
+    "/v1/seller-check": {"origin": "https://www.x402.org"},
     "/v1/counterparty-report": {"pay_to": OWNER},
     "/v1/counterparty-report/deep": {"pay_to": OWNER},
     "/v1/counterparty-report/refresh": {"pay_to": OWNER},

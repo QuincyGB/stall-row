@@ -1,0 +1,111 @@
+{
+  "decision": "CAUTION",
+  "delivery_proof": {
+    "by_status": {},
+    "checks_recorded": 0,
+    "first_checked_at": null,
+    "has_data": false,
+    "last_checked_at": null,
+    "patrol_open_defect_count": 0,
+    "patrol_open_defects": [],
+    "patrol_provenance": null,
+    "patrol_receipt_ids": [],
+    "patrol_recoveries": [],
+    "patrol_recovery_count": 0
+  },
+  "evidence": {
+    "confidence": "low",
+    "evidence_age_seconds": null,
+    "evidence_as_of": null,
+    "evidence_state": "insufficient_evidence",
+    "observations": 0
+  },
+  "limits": "One unpaid probe plus live catalogue lookups and this service's own records, at call time.",
+  "live": false,
+  "liveness": {
+    "challenge_found": true,
+    "defects": [],
+    "http_status": 402,
+    "sdk_compat": {
+      "python": {
+        "failures": [],
+        "parses": true
+      },
+      "typescript": {
+        "failures": [],
+        "parses": true
+      }
+    },
+    "x402_version": 2
+  },
+  "payment_made_by_this_check": false,
+  "payto_flag": null,
+  "presence": {
+    "catalogues": {
+      "cdp_bazaar": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "payai": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "settled": {
+        "detail": "lookup unavailable in this example",
+        "last_called_at": null,
+        "status": "unknown",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      },
+      "x402scan": {
+        "detail": "x402scan publishes no public per-resource lookup",
+        "last_called_at": null,
+        "status": "not_covered",
+        "total_calls_30d": null,
+        "unique_payers_30d": null
+      }
+    },
+    "limits": "Live lookups at call time; a failed lookup reads unknown, never not listed.",
+    "listed_count": 0,
+    "listed_in": [],
+    "resource": "https://example.com/v1/verdict"
+  },
+  "quote": {
+    "amount_atomic": "10000",
+    "amount_decimal": "0.01",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "description": "A target service.",
+    "max_timeout_seconds": 300,
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "resource": "https://example.com/v1/verdict",
+    "scheme": "exact"
+  },
+  "reason_codes": [
+    "no_delivery_proof"
+  ],
+  "reasons": [
+    {
+      "code": "no_delivery_proof",
+      "detail": "no recorded checks, patrol rows, or measured catalogue listing for this target \u2014 unexamined is never called safe"
+    }
+  ],
+  "recorded_at": null,
+  "route": "/v1/preflight",
+  "sample": true,
+  "sample_note": "Shape example built from this route's documented output example (validated against its outputSchema) with real fleet subjects \u2014 not a recorded result. Buy the route for live data.",
+  "source": "schema-example",
+  "target": "https://token-verdict.verdictrow.com/v1/verdict",
+  "tier": {
+    "name": "standard_live",
+    "note": "the standard live check; cached-evidence and batch tiers are designed but not yet built",
+    "price_usd": 0.005
+  },
+  "verdict": "CAUTION"
+}

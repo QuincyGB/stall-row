@@ -208,6 +208,16 @@
    "amount": "250000",
    "endpoint": "https://stall-row.verdictrow.com/v1/morning-digest",
    "name": "/v1/morning-digest"
+  },
+  {
+   "amount": "5000",
+   "endpoint": "https://stall-row.verdictrow.com/v1/preflight",
+   "name": "/v1/preflight"
+  },
+  {
+   "amount": "30000",
+   "endpoint": "https://stall-row.verdictrow.com/v1/seller-check",
+   "name": "/v1/seller-check"
   }
  ],
  "skills": [
@@ -1684,6 +1694,68 @@
     "monitoring"
    ],
    "url": "https://stall-row.verdictrow.com/v1/morning-digest"
+  },
+  {
+   "description": "Preflight \u2014 the GO / CAUTION / AVOID an agent reads before paying an x402 endpoint: the live 402 quote and price, liveness, the payTo flag screen, live presence in CDP Bazaar, PayAI and Settled, and the delivery-proof summary from our records. Unexamined targets cap at CAUTION; the only probe inside is unpaid. Handler errors unsettled.",
+   "id": "v1-preflight",
+   "inputModes": [
+    "application/json"
+   ],
+   "method": "POST",
+   "name": "Preflight",
+   "outputModes": [
+    "application/json"
+   ],
+   "price": {
+    "amount_units": "5000",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "display": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "protocol": "x402",
+    "scheme": "exact",
+    "usd": "0.005"
+   },
+   "tags": [
+    "x402",
+    "inspector",
+    "pre-pay",
+    "preflight",
+    "trust-verdict",
+    "buyer"
+   ],
+   "url": "https://stall-row.verdictrow.com/v1/preflight"
+  },
+  {
+   "description": "Seller Check \u2014 a seller's self-audit of their own origin: every endpoint probed unpaid and graded, live-402 price consistency against your own discovery declaration, live presence per catalogue (CDP Bazaar, PayAI, Settled), and your delivery-check status from our records. Handler errors unsettled.",
+   "id": "v1-seller-check",
+   "inputModes": [
+    "application/json"
+   ],
+   "method": "POST",
+   "name": "Seller Check",
+   "outputModes": [
+    "application/json"
+   ],
+   "price": {
+    "amount_units": "30000",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "display": "$0.03",
+    "network": "eip155:8453",
+    "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+    "protocol": "x402",
+    "scheme": "exact",
+    "usd": "0.03"
+   },
+   "tags": [
+    "x402",
+    "inspector",
+    "seller",
+    "audit",
+    "catalogue-presence",
+    "monitoring"
+   ],
+   "url": "https://stall-row.verdictrow.com/v1/seller-check"
   }
  ],
  "url": "https://stall-row-production.up.railway.app",

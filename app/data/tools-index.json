@@ -179,7 +179,7 @@
    "name": "stall-row",
    "network": "eip155:8453",
    "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-   "priced_route_count": 49,
+   "priced_route_count": 51,
    "priced_routes": [
     {
      "accepts": [
@@ -936,6 +936,36 @@
      "method": "POST",
      "price_display": "$0.25",
      "resource": "https://stall-row.verdictrow.com/v1/morning-digest"
+    },
+    {
+     "accepts": [
+      {
+       "amount_decimal": "0.005",
+       "amount_units": "5000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "network": "eip155:8453",
+       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+      }
+     ],
+     "description": "Preflight \u2014 the GO / CAUTION / AVOID an agent reads before paying an x402 endpoint: the live 402 quote and price, liveness, the payTo flag screen, live presence in CDP Bazaar, PayAI and Settled, and the delivery-proof summary from our records. Unexamined targets cap at CAUTION; the only probe inside is unpaid. Handler errors unsettled.",
+     "method": "POST",
+     "price_display": "$0.005",
+     "resource": "https://stall-row.verdictrow.com/v1/preflight"
+    },
+    {
+     "accepts": [
+      {
+       "amount_decimal": "0.03",
+       "amount_units": "30000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "network": "eip155:8453",
+       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+      }
+     ],
+     "description": "Seller Check \u2014 a seller's self-audit of their own origin: every endpoint probed unpaid and graded, live-402 price consistency against your own discovery declaration, live presence per catalogue (CDP Bazaar, PayAI, Settled), and your delivery-check status from our records. Handler errors unsettled.",
+     "method": "POST",
+     "price_display": "$0.03",
+     "resource": "https://stall-row.verdictrow.com/v1/seller-check"
     }
    ],
    "quickstart": {
@@ -1505,7 +1535,7 @@
  ],
  "title": "Verdict Row \u2014 Tools Index",
  "totals": {
-  "priced_routes": 64,
+  "priced_routes": 66,
   "stalls": 5
  }
 }
