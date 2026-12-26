@@ -9,8 +9,13 @@ time. These two routes sell that same work wholesale, in one call:
       (the target listing) + Token Verdict verdict (token/wallet) +
       wallet snapshot + allowance audit + receipt-verify (when a
       tx_hash is supplied). The six legs bought singly on the row
-      and its siblings total $0.205+ of list price and six separate
-      payments; the pack is one payment, one report.
+      and its siblings total $0.092 of list price (fleet-check
+      $0.03 + grade $0.03 + verdict $0.02 + snapshot $0.005 +
+      allowance $0.005 + receipt-verify $0.002, verified against
+      the live price catalog 2026-12-25) and six separate
+      payments; the pack is one payment, one report — a
+      convenience bundle priced above the singles total, not a
+      discount.
   POST /v1/morning-digest       $0.25 — one wallet's morning
       checkup: Token Verdict verdict + wallet snapshot + allowance
       audit + ListSmith grade-wallet (via ListSmith's fleet-internal

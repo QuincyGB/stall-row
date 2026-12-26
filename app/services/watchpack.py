@@ -1,6 +1,8 @@
 """Watch Pack: POST /v1/watch-pack ($0.10) — the fleet's watch
-one-shots in one call, at a discount vs buying them singly
-(2026-12-25).
+one-shots in one call (2026-12-25). NOT a discount: the four
+one-shots bought singly total $0.095, so the pack carries a
+$0.005 convenience premium for one payment and one report —
+published as exactly that wherever the comparison appears.
 
 The legs are the fleet's existing watch engines, called exactly the
 way the fleet's compositions already call them — the sibling legs
@@ -17,9 +19,10 @@ in-process through their own services:
   recheck             <- StallRow services/recheck.recheck
                          on recheck_url              (one-shot $0.005)
 
-The four one-shots bought singly total $0.095 of engine work plus a
-second sub-$0.01 recheck — the pack is one $0.10 call that runs
-every leg whose input the buyer supplied. A leg whose input was
+The four one-shots bought singly total $0.095 ($0.03 + $0.03 +
+$0.03 + $0.005); the pack is one $0.10 call — a $0.005 premium
+over the singles — that runs every leg whose input the buyer
+supplied. A leg whose input was
 not supplied is reported "skipped" with the reason, never silently
 dropped; a leg whose engine fails is reported "failed" with the
 reason and the other legs still deliver (the fleet's partial-report

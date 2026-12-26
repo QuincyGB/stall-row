@@ -3225,7 +3225,7 @@ _ALL_ROUTES["/v1/company-lookup"] = {
 
 _ALL_ROUTES["/v1/watch-pack"] = {
     "description": (
-        "Watch Pack — the fleet's watch one-shots in one call: LockSmith approval-watch and Token Verdict verdict-watch (fleet-internal paths), plus StallRow counterparty-watch and recheck in-process. Bought singly the legs total $0.095; the pack runs every supplied leg for $0.10 flat. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an agent runs several watches on one wallet, token, or URL in one pass."
+        "Watch Pack — the fleet's watch one-shots in one call: LockSmith approval-watch, Token Verdict verdict-watch (fleet-internal), StallRow counterparty-watch and recheck in-process. Legs total $0.095 singly; the pack is $0.10 flat — a $0.005 convenience premium, not a discount. Legs with no input are marked skipped, failed legs marked failed, the rest deliver. Use this when an agent runs several watches in one pass."
     ),
     "tags": ["watch", "bundle", "approvals", "counterparty", "monitoring"],
     "input_schema": _obj(
