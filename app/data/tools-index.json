@@ -1,6 +1,6 @@
 {
   "contact": "patrol@verdictrow.com",
-  "generated_at": "2026-12-21T14:37:31Z",
+  "generated_at": "2026-12-28T14:42:35Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "html": "https://stall-row-production.up.railway.app/tools",
@@ -179,7 +179,7 @@
       "name": "stall-row",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 45,
+      "priced_route_count": 51,
       "priced_routes": [
         {
           "accepts": [
@@ -453,6 +453,21 @@
               "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
             }
           ],
+          "description": "One web page's declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count \u2014 fetched through the same SSRF-guarded pipeline as page-to-markdown. Use this when an agent needs a page's identity and shape before deciding whether the full content is worth fetching. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.005",
+          "resource": "https://stall-row.verdictrow.com/v1/page-metadata"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.005",
+              "amount_units": "5000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
           "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one. Handler errors unsettled.",
           "method": "POST",
           "price_display": "$0.005",
@@ -666,6 +681,81 @@
           "method": "POST",
           "price_display": "$0.03",
           "resource": "https://stall-row.verdictrow.com/v1/company-lookup"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.1",
+              "amount_units": "100000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Watch Pack \u2014 the fleet's watch one-shots in one call: LockSmith approval-watch, Token Verdict verdict-watch (fleet-internal), StallRow counterparty-watch and recheck in-process. Legs total $0.095 singly; the pack is $0.10 flat \u2014 a $0.005 convenience premium, not a discount. Legs with no input are marked skipped, failed legs marked failed, the rest deliver. Use this when an agent runs several watches in one pass. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.1",
+          "resource": "https://stall-row.verdictrow.com/v1/watch-pack"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.99",
+              "amount_units": "990000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Inspector Daily Pack \u2014 the full inspector sweep for one target in one call: fleet-check on the endpoint, ListSmith grade on the listing, Token Verdict verdict on the token or wallet, plus wallet snapshot, allowance audit and receipt-verify in-process. One $0.99 payment instead of six separate calls. A leg with no input is marked skipped, a failed leg is marked failed, the rest still deliver. Use this when an inspector sweeps one target end to end. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.99",
+          "resource": "https://stall-row.verdictrow.com/v1/inspector-daily-pack"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.25",
+              "amount_units": "250000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Morning Digest \u2014 one wallet's morning checkup in one call: Token Verdict verdict, wallet snapshot, allowance audit and ListSmith grade-wallet. One flat $0.25 instead of four separate payments. A failed leg is marked failed with its reason and the other legs still deliver. Use this when an agent or inspector re-checks the same wallet every day. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.25",
+          "resource": "https://stall-row.verdictrow.com/v1/morning-digest"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.005",
+              "amount_units": "5000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Preflight \u2014 the GO / CAUTION / AVOID an agent reads before paying an x402 endpoint: the live 402 quote and price, liveness, the payTo flag screen, live presence in CDP Bazaar, PayAI and Settled, and the delivery-proof summary from our records. Unexamined targets cap at CAUTION; the only probe inside is unpaid. Use this when your agent is about to pay an endpoint it has not paid before. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.005",
+          "resource": "https://stall-row.verdictrow.com/v1/preflight"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Seller Check \u2014 a seller's self-audit: every endpoint probed unpaid and graded, live-402 price consistency against your own discovery declaration, live catalogue presence (CDP Bazaar, PayAI, Settled), delivery-check status, and a changes-since-last-check delta with stable incident ids. Settlement tests are never bundled \u2014 priced separately under a cost ceiling. Use this when you sell x402 endpoints and want your stall as buyers see it. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://stall-row.verdictrow.com/v1/seller-check"
         },
         {
           "accepts": [
@@ -1152,7 +1242,7 @@
     },
     {
       "base_url": "https://list-smith-production.up.railway.app",
-      "description": "Listing grades and repairs for x402 services. /v1/grade ($0.03) itemizes what is broken in a route's Bazaar discovery metadata \u2014 hollow schemas, failed SDK validation, over-500-char descriptions, wrong asset addresses. /v1/fix ($0.10) returns a repaired, validator-passed discovery package inferred from one real sample output. Use this when you operate an x402 route and need it discoverable, valid, and honestly described.",
+      "description": "Listing grades and repairs for x402 services. /v1/grade ($0.03) itemizes what is broken in a route's Bazaar discovery metadata \u2014 hollow schemas, failed validation, wrong asset addresses. The grade family (same price) scores a Base wallet, GitHub repo, or Base contract. /v1/fix ($0.10) returns a repaired, validator-passed discovery package inferred from one real sample output. Use this when you operate an x402 route and need it discoverable, valid, and honestly described.",
       "free_surfaces": [
         {
           "label": "GET https://list-smith.verdictrow.com/quote \u2014 free (Free price quote for the paid endpoints)",
@@ -1201,7 +1291,7 @@
       "name": "list-smith",
       "network": "eip155:8453",
       "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
-      "priced_route_count": 2,
+      "priced_route_count": 5,
       "priced_routes": [
         {
           "accepts": [
@@ -1232,6 +1322,51 @@
           "method": "POST",
           "price_display": "$0.10",
           "resource": "https://list-smith.verdictrow.com/v1/fix"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Grade one Base wallet's on-chain trust signals from Blockscout: transaction and token-transfer counts, balance, contract-vs-wallet, itemized defects with severities, and a 0-100 grade in the /v1/grade shape. Use this when you want a wallet's history scored before trusting it. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://list-smith.verdictrow.com/v1/grade-wallet"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Grade one public GitHub repository's health from the GitHub API: maintenance recency, license, archived/disabled state, adoption signals, itemized defects with severities, and a 0-100 grade in the /v1/grade shape. Use this when you want a repo scored before depending on it. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://list-smith.verdictrow.com/v1/grade-repo"
+        },
+        {
+          "accepts": [
+            {
+              "amount_decimal": "0.03",
+              "amount_units": "30000",
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "network": "eip155:8453",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+            }
+          ],
+          "description": "Grade one Base contract's verification posture from Blockscout: source verification (full, partial, or none), published ABI, changed-bytecode and unverified-proxy-implementation flags, itemized defects with severities, and a 0-100 grade in the /v1/grade shape. Use this when you want to know whether a contract's code can actually be read before interacting with it. Handler errors unsettled.",
+          "method": "POST",
+          "price_display": "$0.03",
+          "resource": "https://list-smith.verdictrow.com/v1/grade-contract"
         }
       ],
       "quickstart": {
@@ -1400,7 +1535,7 @@
   ],
   "title": "Verdict Row \u2014 Tools Index",
   "totals": {
-    "priced_routes": 57,
+    "priced_routes": 66,
     "stalls": 5
   }
 }

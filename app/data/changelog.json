@@ -3,6 +3,132 @@
   "entries": [
     {
       "after": {
+        "amount_units": "100000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:efe2549615638ae61949",
+      "kind": "route_added",
+      "route": "/v1/watch-pack",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/watch-pack at 100000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:d5ca03bea97ac60ffc05",
+      "kind": "route_added",
+      "route": "/v1/grade-contract",
+      "source": "checker-expectations",
+      "stall": "list-smith",
+      "summary": "list-smith: route entered the standing checker's expectations \u2014 /v1/grade-contract at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "5000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:bbd86a68b01724c82b40",
+      "kind": "route_added",
+      "route": "/v1/preflight",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/preflight at 5000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:8e16666af733e2dec35e",
+      "kind": "route_added",
+      "route": "/v1/grade-wallet",
+      "source": "checker-expectations",
+      "stall": "list-smith",
+      "summary": "list-smith: route entered the standing checker's expectations \u2014 /v1/grade-wallet at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "5000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:662817cb246040395e98",
+      "kind": "route_added",
+      "route": "/v1/page-metadata",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/page-metadata at 5000 units."
+    },
+    {
+      "after": {
+        "amount_units": "250000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:64bae1dddbc5f1becd11",
+      "kind": "route_added",
+      "route": "/v1/morning-digest",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/morning-digest at 250000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:56595839b7fc1db14b99",
+      "kind": "route_added",
+      "route": "/v1/grade-repo",
+      "source": "checker-expectations",
+      "stall": "list-smith",
+      "summary": "list-smith: route entered the standing checker's expectations \u2014 /v1/grade-repo at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "30000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:0f8e67c7b686dd9df3ef",
+      "kind": "route_added",
+      "route": "/v1/seller-check",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/seller-check at 30000 units."
+    },
+    {
+      "after": {
+        "amount_units": "990000"
+      },
+      "at": "2026-12-28T14:42:45Z",
+      "at_precision": "exact",
+      "before": null,
+      "id": "urn:verdict-row:changelog:05774832bc8b133a0ec0",
+      "kind": "route_added",
+      "route": "/v1/inspector-daily-pack",
+      "source": "checker-expectations",
+      "stall": "stall-row",
+      "summary": "stall-row: route entered the standing checker's expectations \u2014 /v1/inspector-daily-pack at 990000 units."
+    },
+    {
+      "after": {
         "amount_units": "30000"
       },
       "at": "2026-12-21T14:37:40Z",
@@ -6826,7 +6952,7 @@
       "summary": "Pre-Trade Guard launched: POST /v1/guard at $0.01 (10000 units) on StallRow."
     }
   ],
-  "generated_at": "2026-12-21T14:37:40Z",
+  "generated_at": "2026-12-28T14:42:45Z",
   "generated_by": "Ren, Verdict Row Patrol \u2014 patrol@verdictrow.com",
   "host": {
     "atom": "https://stall-row-production.up.railway.app/changelog.atom",
@@ -6836,6 +6962,6 @@
   "kind": "verdict-row-changelog/v1",
   "title": "Verdict Row \u2014 Public Changelog",
   "totals": {
-    "entries": 333
+    "entries": 342
   }
 }
