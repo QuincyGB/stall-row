@@ -7649,6 +7649,14 @@ async def aipaygen_verify():
     return settings.pay_to
 
 
+@app.get("/.well-known/x402-trust.txt", response_class=PlainTextResponse)
+async def x402_trust_verify():
+    # x402 Trust provider verification: serves the operator public key
+    # line (EC P-256, SPKI base64url). The private key stays off-host;
+    # the matching claim was filed by the operator on 2027-01-01.
+    return "x402-trust-verification=v1:MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENnzJtYIINeMKHfwPHSiUzDwAQbpF3M6PAlLa0BJwn21JMCECXnaGDFACS5zJdwzQ3U7J1bV4t6xUycU7KDfWvw"
+
+
 @app.get("/.well-known/agent-card.json")
 async def agent_card_document(request: Request):
     return JSONResponse(agent_card(settings, settings.canonical_base_url))
